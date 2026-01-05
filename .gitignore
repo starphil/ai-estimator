@@ -1,0 +1,13 @@
+.c9/
+.cloud9/
+.aws/
+*.pem
+*.key
+.env
+__pycache__/
+*.pyc
+venv/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

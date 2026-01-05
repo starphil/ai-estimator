@@ -1,0 +1,49 @@
+{
+  "presentation": {
+    "title": "Platform Foundation for Sky Data\nAI Architecture",
+    "subtitle": "Hierarchical Component Block Diagram",
+    "slide_width_cm": 29.7,
+    "slide_height_cm": 21.0
+  },
+  "styling": {
+    "use_colors": false,
+    "colors": {
+      "white": [255, 255, 255],
+      "black": [0, 0, 0],
+      "gray_light": [240, 240, 240],
+      "gray_medium": [200, 200, 200]
+    },
+    "default_border_color": "black",
+    "default_fill_color": "white"
+  },
+  "block_sizes": {
+    "standard_width_cm": 2.2,
+    "standard_height_cm": 0.65
+  },
+  "fonts": {
+    "title": {"size": 16, "bold": true},
+    "layer_header": {"size": 11, "bold": true},
+    "area_header": {"size": 8, "bold": true},
+    "component": {"size": 5, "bold": false}
+  },
+  "slides": [
+    {
+      "slide_number": 1,
+      "type": "title",
+      "enabled": true
+    },
+    {
+      "slide_number": 2,
+      "type": "block_diagram",
+      "enabled": true,
+      "title": "Sky Data Capabilities - Hierarchical Block Diagram",
+      "data_source": "sky_data_capabilities",
+      "config": {
+        "group_by": ["layer", "area"],
+        "spacing_cm": 0.05,
+        "padding_cm": 0.15,
+        "page_margin_cm": 0.5
+      }
+    }
+  ]
+}
