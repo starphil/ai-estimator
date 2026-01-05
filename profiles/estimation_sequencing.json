@@ -1,0 +1,3324 @@
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1200,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 800,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 850,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 900,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 700,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 650,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 950,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 800,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    },
+    "Security Engineer": {
+      "day_rate": 950,
+      "description": "Security assessment, compliance, RAI implementation"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.5,
+    "llm_output_default": 10.0,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 15,
+    "security_assessment_days": 10,
+    "compliance_documentation_days": 8,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 20,
+      "Phase 2": 30,
+      "Phase 3": 35
+    }
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [1000000, 4000000, 10000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [50000, 200000, 500000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "Cleansing and Filtering Setup",
+      "capability_type": "Enabler",
+      "domain": "Data Ingestion",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Establish data cleansing and filtering patterns for ingestion pipelines using GCP native services",
+      "key_features": [
+        "Data quality rules definition",
+        "Filtering criteria patterns",
+        "Validation framework",
+        "Quality metrics dashboard"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Dataflow with Cloud Storage and BigQuery",
+          "deployment": "GCP managed services",
+          "base_effort_days": 10,
+          "roles": {
+            "Data Engineer": 6,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native", "No additional licensing", "Reusable patterns"],
+          "cons": ["Basic features"]
+        },
+        "Balanced": {
+          "tools": "Cloud Dataflow with Cloud Storage and BigQuery",
+          "deployment": "GCP managed services",
+          "base_effort_days": 12,
+          "roles": {
+            "Data Engineer": 8,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native", "No additional licensing", "Reusable patterns"],
+          "cons": ["Requires enforcement"]
+        },
+        "Best-in-Class": {
+          "tools": "Cloud Dataflow with Cloud Storage and BigQuery and Data Quality",
+          "deployment": "GCP managed services with monitoring",
+          "base_effort_days": 15,
+          "roles": {
+            "Data Engineer": 10,
+            "ML Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Full quality framework", "Automated validation"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - effort only"
+    },
+    {
+      "id": 2,
+      "name": "New Data Sources Integration",
+      "capability_type": "Enabler",
+      "domain": "Data Ingestion",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Identify and connect new data sources for GenAI platform using GCP connectivity",
+      "key_features": [
+        "Data source inventory",
+        "Connection patterns",
+        "Schema documentation",
+        "Access provisioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage with Pub/Sub and BigQuery",
+          "deployment": "GCP native connectivity",
+          "base_effort_days": 14,
+          "roles": {
+            "Data Engineer": 10,
+            "Platform Engineer": 3,
+            "Security Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native", "Scalable connectors"],
+          "cons": ["Manual configuration"]
+        },
+        "Balanced": {
+          "tools": "Cloud Storage with Pub/Sub and BigQuery and Dataflow",
+          "deployment": "GCP native connectivity",
+          "base_effort_days": 18,
+          "roles": {
+            "Data Engineer": 12,
+            "Platform Engineer": 4,
+            "Security Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native", "Scalable connectors", "Stream support"],
+          "cons": ["Incremental ongoing effort"]
+        },
+        "Best-in-Class": {
+          "tools": "Cloud Storage with Pub/Sub and BigQuery and Dataflow and Data Fusion",
+          "deployment": "GCP managed ETL",
+          "base_effort_days": 22,
+          "roles": {
+            "Data Engineer": 14,
+            "Platform Engineer": 5,
+            "Security Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Visual ETL", "Many connectors"],
+          "cons": ["Higher complexity"]
+        }
+      },
+      "dependencies": [1],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - incremental"
+    },
+    {
+      "id": 3,
+      "name": "Metadata Tagging Framework",
+      "capability_type": "Enabler",
+      "domain": "Data Ingestion",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Define metadata tagging standards and automation using GCP services",
+      "key_features": [
+        "Tagging taxonomy",
+        "Auto-tagging rules",
+        "Quality validation",
+        "Governance process"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Dataplex with BigQuery",
+          "deployment": "GCP managed metadata",
+          "base_effort_days": 8,
+          "roles": {
+            "Data Engineer": 4,
+            "ML Engineer": 2,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Native metadata management", "Integrated with BigQuery"],
+          "cons": ["Basic auto-tagging"]
+        },
+        "Balanced": {
+          "tools": "Dataplex with BigQuery and Cloud Functions",
+          "deployment": "GCP managed with automation",
+          "base_effort_days": 10,
+          "roles": {
+            "Data Engineer": 5,
+            "ML Engineer": 3,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Automated tagging", "GCP native"],
+          "cons": ["Adoption enforcement needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Dataplex with BigQuery and Cloud Functions and Vertex AI",
+          "deployment": "GCP managed with ML tagging",
+          "base_effort_days": 14,
+          "roles": {
+            "Data Engineer": 7,
+            "ML Engineer": 4,
+            "GenAI Architect": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["ML-powered tagging", "High accuracy"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [1],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - effort only"
+    },
+    {
+      "id": 4,
+      "name": "Vector DB Evaluation",
+      "capability_type": "Enabler",
+      "domain": "Vectorization",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Evaluate vector database options for semantic search and RAG using GCP options",
+      "key_features": [
+        "Evaluation criteria document",
+        "GCP options comparison",
+        "POC results and recommendations",
+        "Final selection report"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Vector Search vs BigQuery Vector Search evaluation",
+          "deployment": "GCP evaluation environment",
+          "base_effort_days": 12,
+          "roles": {
+            "GenAI Architect": 4,
+            "ML Engineer": 5,
+            "Data Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native options", "No licensing"],
+          "cons": ["Limited to GCP"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Vector Search vs BigQuery Vector Search evaluation",
+          "deployment": "GCP evaluation environment",
+          "base_effort_days": 15,
+          "roles": {
+            "GenAI Architect": 5,
+            "ML Engineer": 6,
+            "Data Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native options", "Thorough POC"],
+          "cons": ["Blocks Vector Store implementation"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Vector Search vs BigQuery Vector Search with performance testing",
+          "deployment": "GCP evaluation with benchmarks",
+          "base_effort_days": 20,
+          "roles": {
+            "GenAI Architect": 6,
+            "ML Engineer": 8,
+            "Data Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Full benchmark suite", "Production-ready recommendation"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - critical path item"
+    },
+    {
+      "id": 5,
+      "name": "BI Chatbot MVP Evaluation",
+      "capability_type": "Enabler",
+      "domain": "Conversational Tooling",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Evaluate options for BI chatbot MVP using GCP and Looker capabilities",
+      "key_features": [
+        "Requirements document",
+        "GCP and Looker options comparison",
+        "POC scope definition",
+        "Go or no-go recommendation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Looker with Vertex AI evaluation",
+          "deployment": "GCP evaluation",
+          "base_effort_days": 6,
+          "roles": {
+            "GenAI Architect": 2,
+            "ML Engineer": 2,
+            "Technical Product Owner": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Quick evaluation", "GCP native"],
+          "cons": ["Limited scope"]
+        },
+        "Balanced": {
+          "tools": "Looker with Vertex AI and BigQuery evaluation",
+          "deployment": "GCP evaluation",
+          "base_effort_days": 8,
+          "roles": {
+            "GenAI Architect": 3,
+            "ML Engineer": 3,
+            "Technical Product Owner": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Informs implementation approach", "Risk reduction"],
+          "cons": ["Delays Conv BI start"]
+        },
+        "Best-in-Class": {
+          "tools": "Looker with Vertex AI and BigQuery with working POC",
+          "deployment": "GCP evaluation with prototype",
+          "base_effort_days": 12,
+          "roles": {
+            "GenAI Architect": 4,
+            "ML Engineer": 5,
+            "Technical Product Owner": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Working prototype", "Clear recommendation"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [10],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - effort only"
+    },
+    {
+      "id": 6,
+      "name": "Virtualization Setup Starburst",
+      "capability_type": "Enabler",
+      "domain": "Semantic Layer",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Set up data virtualization layer using Starburst existing license",
+      "key_features": [
+        "Starburst configuration",
+        "Data source connectors",
+        "Query optimization",
+        "Access policies"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Starburst existing license",
+          "deployment": "Configuration only",
+          "base_effort_days": 12,
+          "roles": {
+            "Data Engineer": 6,
+            "Platform Engineer": 4,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Existing investment", "Quick setup"],
+          "cons": ["Basic configuration"]
+        },
+        "Balanced": {
+          "tools": "Starburst existing license",
+          "deployment": "Configuration with optimization",
+          "base_effort_days": 15,
+          "roles": {
+            "Data Engineer": 8,
+            "Platform Engineer": 5,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Federated data access", "Existing investment"],
+          "cons": ["Configuration complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Starburst existing license with full optimization",
+          "deployment": "Production-ready configuration",
+          "base_effort_days": 20,
+          "roles": {
+            "Data Engineer": 12,
+            "Platform Engineer": 6,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Optimized queries", "Full connector setup"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - leverages existing Starburst license"
+    },
+    {
+      "id": 7,
+      "name": "Semantic Data Layer AtScale",
+      "capability_type": "Enabler",
+      "domain": "Semantic Layer",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Configure AtScale semantic layer for BI and analytics using existing license",
+      "key_features": [
+        "Semantic model design",
+        "Metric definitions",
+        "Dimension hierarchies",
+        "BI tool integration"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "AtScale existing license",
+          "deployment": "Basic configuration",
+          "base_effort_days": 14,
+          "roles": {
+            "Data Engineer": 8,
+            "GenAI Architect": 3,
+            "Backend Developer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Existing investment", "Quick setup"],
+          "cons": ["Basic models"]
+        },
+        "Balanced": {
+          "tools": "AtScale existing license",
+          "deployment": "Full model configuration",
+          "base_effort_days": 18,
+          "roles": {
+            "Data Engineer": 10,
+            "GenAI Architect": 4,
+            "Backend Developer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Foundation for Conv BI", "Semantic consistency"],
+          "cons": ["Model complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "AtScale existing license with full optimization",
+          "deployment": "Enterprise semantic layer",
+          "base_effort_days": 24,
+          "roles": {
+            "Data Engineer": 14,
+            "GenAI Architect": 5,
+            "Backend Developer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Full semantic coverage", "Optimized performance"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [6],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - leverages existing AtScale license"
+    },
+    {
+      "id": 8,
+      "name": "Data Catalog Atlan Darwin",
+      "capability_type": "Enabler",
+      "domain": "Semantic Layer",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Integrate with existing Atlan data catalog from Darwin",
+      "key_features": [
+        "Integration design",
+        "API connections",
+        "Metadata sync",
+        "User access setup"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Atlan existing license via Darwin",
+          "deployment": "Basic integration",
+          "base_effort_days": 6,
+          "roles": {
+            "Data Engineer": 3,
+            "Platform Engineer": 2,
+            "GenAI Architect": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Existing investment", "Quick integration"],
+          "cons": ["Basic sync"]
+        },
+        "Balanced": {
+          "tools": "Atlan existing license via Darwin",
+          "deployment": "Full integration",
+          "base_effort_days": 8,
+          "roles": {
+            "Data Engineer": 4,
+            "Platform Engineer": 3,
+            "GenAI Architect": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Leverages existing investment", "Full metadata sync"],
+          "cons": ["Depends on Darwin team"]
+        },
+        "Best-in-Class": {
+          "tools": "Atlan existing license with full automation",
+          "deployment": "Automated sync and governance",
+          "base_effort_days": 12,
+          "roles": {
+            "Data Engineer": 6,
+            "Platform Engineer": 4,
+            "GenAI Architect": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Automated governance", "Full lineage"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - leverages existing Atlan license"
+    },
+    {
+      "id": 9,
+      "name": "Graph DB Evaluation",
+      "capability_type": "Enabler",
+      "domain": "Graph Analytics",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Evaluate graph database options using GCP Spanner Graph",
+      "key_features": [
+        "Evaluation criteria document",
+        "Spanner Graph vs alternatives",
+        "POC with sample data",
+        "Recommendation report"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Spanner Graph evaluation",
+          "deployment": "GCP evaluation environment",
+          "base_effort_days": 10,
+          "roles": {
+            "GenAI Architect": 3,
+            "Data Engineer": 4,
+            "ML Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP native", "No licensing"],
+          "cons": ["Limited features vs Neo4j"]
+        },
+        "Balanced": {
+          "tools": "Spanner Graph evaluation",
+          "deployment": "GCP evaluation environment",
+          "base_effort_days": 12,
+          "roles": {
+            "GenAI Architect": 4,
+            "Data Engineer": 5,
+            "ML Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Informs Knowledge Graph implementation", "GCP native"],
+          "cons": ["Requires before Knowledge Graph work"]
+        },
+        "Best-in-Class": {
+          "tools": "Spanner Graph with full POC",
+          "deployment": "GCP evaluation with benchmarks",
+          "base_effort_days": 18,
+          "roles": {
+            "GenAI Architect": 5,
+            "Data Engineer": 8,
+            "ML Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Full benchmark", "Production recommendation"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - effort only"
+    },
+    {
+      "id": 10,
+      "name": "Graph Use Case Definition",
+      "capability_type": "Enabler",
+      "domain": "Graph Analytics",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Define and document graph use cases for the platform",
+      "key_features": [
+        "Use case catalogue",
+        "Data model requirements",
+        "Integration patterns",
+        "Priority ranking"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Internal workshops and documentation",
+          "deployment": "Planning only",
+          "base_effort_days": 8,
+          "roles": {
+            "GenAI Architect": 3,
+            "Technical Product Owner": 3,
+            "Data Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Quick definition", "Stakeholder alignment"],
+          "cons": ["Basic coverage"]
+        },
+        "Balanced": {
+          "tools": "Internal workshops and documentation",
+          "deployment": "Planning only",
+          "base_effort_days": 10,
+          "roles": {
+            "GenAI Architect": 4,
+            "Technical Product Owner": 4,
+            "Data Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Clarifies requirements", "Enables prioritization"],
+          "cons": ["Stakeholder alignment needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Workshops with detailed modeling",
+          "deployment": "Full use case framework",
+          "base_effort_days": 15,
+          "roles": {
+            "GenAI Architect": 6,
+            "Technical Product Owner": 5,
+            "Data Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Complete use case framework", "Detailed data models"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [9],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - effort only"
+    },
+    {
+      "id": 11,
+      "name": "Upskilling Program",
+      "capability_type": "Enabler",
+      "domain": "Team Enablement",
+      "phase": "Phase 1",
+      "period": "Q3/4 25",
+      "description": "Team training on GenAI technologies frameworks and GCP services",
+      "key_features": [
+        "Training curriculum",
+        "Workshop materials",
+        "Certification tracking",
+        "Knowledge base documentation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "GCP training and internal resources",
+          "deployment": "Training program",
+          "base_effort_days": 15,
+          "roles": {
+            "GenAI Architect": 6,
+            "ML Engineer": 6,
+            "Technical Product Owner": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["GCP certifications", "Internal knowledge"],
+          "cons": ["Basic coverage"]
+        },
+        "Balanced": {
+          "tools": "GCP training and internal resources",
+          "deployment": "Training program",
+          "base_effort_days": 20,
+          "roles": {
+            "GenAI Architect": 8,
+            "ML Engineer": 8,
+            "Technical Product Owner": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Simple",
+          "pros": ["Builds team capability", "Reduces future risk"],
+          "cons": ["Ongoing effort required"]
+        },
+        "Best-in-Class": {
+          "tools": "GCP training with external workshops",
+          "deployment": "Comprehensive training program",
+          "base_effort_days": 28,
+          "roles": {
+            "GenAI Architect": 10,
+            "ML Engineer": 12,
+            "Technical Product Owner": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 0,
+          "complexity": "Medium",
+          "pros": ["Full certification program", "Expert workshops"],
+          "cons": ["Higher investment"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Enabler - ongoing activity"
+    },
+    {
+      "id": 12,
+      "name": "LLM Runtime",
+      "capability_type": "MVP",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Hosted LLM runtime environment providing secure governed access to language models",
+      "key_features": [
+        "Multi-model support via Model Garden",
+        "Secure API endpoints",
+        "Usage tracking and metering",
+        "Model versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI with Model Garden and Cloud Functions",
+          "deployment": "Serverless GCP",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 10,
+            "Platform Engineer": 6,
+            "DevOps Engineer": 2,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Lower cost", "Serverless scaling", "Simple setup"],
+          "cons": ["Cold start latency", "Limited customization"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Model Garden and Cloud Run",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 12,
+            "Platform Engineer": 8,
+            "DevOps Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["GCP native", "Multi-model access", "Enterprise support"],
+          "cons": ["Model Garden limitations", "Regional availability"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Model Garden and GKE",
+          "deployment": "Enterprise GKE deployment",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 16,
+            "Platform Engineer": 12,
+            "DevOps Engineer": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Complex",
+          "pros": ["Maximum control", "Custom routing", "Best performance"],
+          "cons": ["Higher cost", "More ops overhead"]
+        }
+      },
+      "dependencies": [],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "LLM costs scale with token usage"
+    },
+    {
+      "id": 13,
+      "name": "LLMOps Control Plane",
+      "capability_type": "MVP",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Centralized control plane for LLM operations configuration and governance",
+      "key_features": [
+        "Model configuration management",
+        "Deployment orchestration",
+        "Version control and rollback",
+        "Access control and policies"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Build with Artifact Registry and IAM",
+          "deployment": "GCP native minimal",
+          "base_effort_days": 18,
+          "roles": {
+            "MLOps Engineer": 8,
+            "Platform Engineer": 5,
+            "DevOps Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 200,
+          "complexity": "Medium",
+          "pros": ["Low cost", "Simple setup"],
+          "cons": ["Limited automation", "Manual processes"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Cloud Build and Artifact Registry",
+          "deployment": "GCP native CI/CD",
+          "base_effort_days": 22,
+          "roles": {
+            "MLOps Engineer": 10,
+            "Platform Engineer": 6,
+            "DevOps Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Native GCP integration", "GitOps patterns", "Audit trails"],
+          "cons": ["Custom development needed", "Learning curve"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Cloud Deploy and Policy Controller",
+          "deployment": "Enterprise GitOps",
+          "base_effort_days": 30,
+          "roles": {
+            "MLOps Engineer": 14,
+            "Platform Engineer": 10,
+            "DevOps Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 700,
+          "complexity": "Complex",
+          "pros": ["Full automation", "Policy enforcement", "Best governance"],
+          "cons": ["Higher complexity", "More setup time"]
+        }
+      },
+      "dependencies": [12],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Control plane overhead is minimal"
+    },
+    {
+      "id": 14,
+      "name": "AI Guardrails",
+      "capability_type": "MVP",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Budget controls usage limits and cost management for AI services",
+      "key_features": [
+        "Budget thresholds and alerts",
+        "Usage quotas per user and team",
+        "Cost attribution",
+        "Automatic throttling"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Billing with Custom alerts",
+          "deployment": "GCP native minimal",
+          "base_effort_days": 18,
+          "roles": {
+            "Platform Engineer": 8,
+            "Backend Developer": 6,
+            "MLOps Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 100,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Simple setup"],
+          "cons": ["Limited granularity", "Manual processes"]
+        },
+        "Balanced": {
+          "tools": "Cloud Billing with Custom policies and Pub/Sub",
+          "deployment": "GCP native with custom logic",
+          "base_effort_days": 22,
+          "roles": {
+            "Platform Engineer": 10,
+            "Backend Developer": 8,
+            "MLOps Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 200,
+          "complexity": "Medium",
+          "pros": ["Prevents cost overruns", "Granular control", "Real-time alerts"],
+          "cons": ["Custom development", "Policy maintenance"]
+        },
+        "Best-in-Class": {
+          "tools": "Cloud Billing with Policy Controller and ML forecasting",
+          "deployment": "Enterprise with ML",
+          "base_effort_days": 30,
+          "roles": {
+            "Platform Engineer": 14,
+            "Backend Developer": 10,
+            "MLOps Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Complex",
+          "pros": ["Predictive controls", "Best governance"],
+          "cons": ["Higher effort", "ML model maintenance"]
+        }
+      },
+      "dependencies": [13],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Critical for cost control"
+    },
+    {
+      "id": 15,
+      "name": "Security and Policy Filtering",
+      "capability_type": "MVP",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Content filtering PII detection and security policy enforcement",
+      "key_features": [
+        "Input and output filtering",
+        "PII detection and redaction",
+        "Policy rule engine",
+        "Audit logging"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud DLP with Custom filters",
+          "deployment": "Serverless",
+          "base_effort_days": 22,
+          "roles": {
+            "Security Engineer": 10,
+            "ML Engineer": 8,
+            "Backend Developer": 2,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Basic coverage"],
+          "cons": ["Limited features", "Manual rules"]
+        },
+        "Balanced": {
+          "tools": "Cloud DLP with Vertex AI Safety",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 28,
+          "roles": {
+            "Security Engineer": 12,
+            "ML Engineer": 10,
+            "Backend Developer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["GCP native", "Comprehensive coverage", "Compliance ready"],
+          "cons": ["Custom rules needed", "Latency impact"]
+        },
+        "Best-in-Class": {
+          "tools": "Cloud DLP with Vertex AI Safety and Custom ML",
+          "deployment": "Enterprise with ML",
+          "base_effort_days": 38,
+          "roles": {
+            "Security Engineer": 16,
+            "ML Engineer": 14,
+            "Backend Developer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Best coverage", "Adaptive filtering"],
+          "cons": ["Higher effort", "Model maintenance"]
+        }
+      },
+      "dependencies": [14],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "PII detection costs 0.002 GBP per KB"
+    },
+    {
+      "id": 16,
+      "name": "Logging and Observability",
+      "capability_type": "MVP",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Comprehensive observability for metrics logs traces and cost tracking",
+      "key_features": [
+        "Distributed tracing",
+        "GenAI quality metrics",
+        "Real-time cost tracking",
+        "Custom dashboards"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Monitoring with Cloud Logging and Cloud Trace",
+          "deployment": "GCP native",
+          "base_effort_days": 35,
+          "roles": {
+            "MLOps Engineer": 20,
+            "DevOps Engineer": 12,
+            "ML Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Native GCP", "Good baseline"],
+          "cons": ["Custom quality metrics", "Manual dashboards"]
+        },
+        "Balanced": {
+          "tools": "Cloud Operations Suite with Looker",
+          "deployment": "Managed GCP with BI layer",
+          "base_effort_days": 30,
+          "roles": {
+            "MLOps Engineer": 16,
+            "DevOps Engineer": 10,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["Enterprise dashboards", "Advanced analytics", "Good visualization"],
+          "cons": ["Looker licensing", "Custom evaluation logic"]
+        },
+        "Best-in-Class": {
+          "tools": "Cloud Operations with Vertex AI Model Monitoring and Looker",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 25,
+          "roles": {
+            "MLOps Engineer": 13,
+            "DevOps Engineer": 8,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Full integration", "Drift detection", "Best dashboards"],
+          "cons": ["Highest cost", "Complex setup"]
+        }
+      },
+      "dependencies": [13],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Telemetry generates 5 to 10GB per day in logs"
+    },
+    {
+      "id": 17,
+      "name": "Multimodal Content Ingestion",
+      "capability_type": "MVP",
+      "domain": "Data Ingestion",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Enterprise document processing pipeline with multi-format support",
+      "key_features": [
+        "Multi-format parsing including PDF DOCX HTML",
+        "Intelligent semantic chunking",
+        "Automatic metadata extraction",
+        "Quality validation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage with Cloud Functions and Document AI",
+          "deployment": "Serverless GCP",
+          "base_effort_days": 55,
+          "roles": {
+            "Data Engineer": 30,
+            "ML Engineer": 18,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["No licensing costs", "Serverless", "Flexible"],
+          "cons": ["Custom chunking logic", "Manual tuning"]
+        },
+        "Balanced": {
+          "tools": "Document AI with Dataflow and BigQuery",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 42,
+          "roles": {
+            "Data Engineer": 22,
+            "ML Engineer": 14,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 18000,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Medium",
+          "pros": ["Best in class parsing", "Handles complex layouts", "Proven patterns"],
+          "cons": ["Third party API dependency", "Per page costs"]
+        },
+        "Best-in-Class": {
+          "tools": "Document AI Enterprise with Dataflow and BigQuery",
+          "deployment": "Fully managed GCP Enterprise",
+          "base_effort_days": 38,
+          "roles": {
+            "Data Engineer": 18,
+            "ML Engineer": 14,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 35000,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Enterprise SLA", "Custom processors", "Advanced OCR"],
+          "cons": ["Highest cost", "Enterprise agreement needed"]
+        }
+      },
+      "dependencies": [1],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Document AI costs 1.50 GBP per 1000 pages"
+    },
+    {
+      "id": 18,
+      "name": "NLP Processing",
+      "capability_type": "MVP",
+      "domain": "Data Ingestion",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Natural language processing for text analysis cleaning and enrichment",
+      "key_features": [
+        "Language detection",
+        "Text normalization",
+        "Named entity recognition",
+        "Sentiment analysis"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Natural Language API with Custom Python",
+          "deployment": "Serverless",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 12,
+            "Data Engineer": 6,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Quick setup"],
+          "cons": ["Limited customization", "API rate limits"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Cloud Natural Language API",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "Data Engineer": 8,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["GCP native", "Pre-trained models", "Customizable"],
+          "cons": ["API costs at scale", "Custom model training time"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Custom NLP models",
+          "deployment": "Custom models with managed serving",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 24,
+            "Data Engineer": 10,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Full customization", "Domain specific models"],
+          "cons": ["Higher effort", "Model maintenance"]
+        }
+      },
+      "dependencies": [17],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "NLP API costs 1 GBP per 1000 text records"
+    },
+    {
+      "id": 19,
+      "name": "Semantic Chunking",
+      "capability_type": "MVP",
+      "domain": "Data Ingestion",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Intelligent document chunking optimized for retrieval",
+      "key_features": [
+        "Semantic boundary detection",
+        "Configurable chunk sizes",
+        "Overlap management",
+        "Metadata preservation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom Python with Cloud Functions",
+          "deployment": "Serverless",
+          "base_effort_days": 15,
+          "roles": {
+            "ML Engineer": 9,
+            "Data Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 150,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Simple implementation"],
+          "cons": ["Basic features", "Manual optimization"]
+        },
+        "Balanced": {
+          "tools": "LangChain with Custom logic and Vertex AI",
+          "deployment": "Cloud Run with Dataflow",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 12,
+            "Data Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["Flexible strategies", "RAG optimized", "Low cost"],
+          "cons": ["OSS approval for LangChain", "Tuning required"]
+        },
+        "Best-in-Class": {
+          "tools": "Custom ML chunking with Vertex AI",
+          "deployment": "Managed with ML optimization",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 18,
+            "Data Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Complex",
+          "pros": ["Best quality", "Adaptive chunking"],
+          "cons": ["Higher effort", "Model maintenance"]
+        }
+      },
+      "dependencies": [17, 18],
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain"],
+      "scaling_notes": "Processing scales linearly with document volume"
+    },
+    {
+      "id": 20,
+      "name": "Embedding Service",
+      "capability_type": "MVP",
+      "domain": "Vectorization",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "High performance embedding generation service for semantic search",
+      "key_features": [
+        "Multi-model embedding support",
+        "Automatic batching",
+        "Intelligent caching",
+        "Model versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Text Embeddings API with Cloud Functions",
+          "deployment": "Serverless",
+          "base_effort_days": 18,
+          "roles": {
+            "ML Engineer": 10,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 450,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Simple setup"],
+          "cons": ["No caching", "Cold starts"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Text Embeddings API with Memorystore",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 14,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 700,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Auto scaling", "Caching reduces costs"],
+          "cons": ["API costs", "Regional constraints"]
+        },
+        "Best-in-Class": {
+          "tools": "Multi-model embeddings with Advanced caching",
+          "deployment": "GKE with optimization",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 18,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Best performance", "Model flexibility"],
+          "cons": ["Higher cost", "More complexity"]
+        }
+      },
+      "dependencies": [19, 4],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Embeddings cost 0.025 GBP per 1M tokens"
+    },
+    {
+      "id": 21,
+      "name": "Vector Store MVP",
+      "capability_type": "MVP",
+      "domain": "Vectorization",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Production vector database for semantic search and retrieval",
+      "key_features": [
+        "Sub 100ms p95 search latency",
+        "Metadata filtering",
+        "Multi-tenancy support",
+        "Real-time index updates"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Vector Search with Memorystore",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 45,
+          "roles": {
+            "ML Engineer": 25,
+            "Data Engineer": 12,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Auto scaling", "Good performance"],
+          "cons": ["Limited hybrid search", "Regional constraints"]
+        },
+        "Balanced": {
+          "tools": "BigQuery Vector Search with Vertex AI",
+          "deployment": "Unified GCP data platform",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 11,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Unified with BigQuery", "SQL interface", "Native hybrid search"],
+          "cons": ["Higher infrastructure cost", "Complex pricing"]
+        },
+        "Best-in-Class": {
+          "tools": "BigQuery Vector Search with BI Engine",
+          "deployment": "Enterprise with acceleration",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 17,
+            "Data Engineer": 9,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Simple",
+          "pros": ["Best performance", "Enterprise SLA", "In-memory acceleration"],
+          "cons": ["Highest cost", "Requires expertise"]
+        }
+      },
+      "dependencies": [20, 4],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "500GB corpus equals approximately 4TB vector storage"
+    },
+    {
+      "id": 22,
+      "name": "Prompt Caching",
+      "capability_type": "MVP",
+      "domain": "Vectorization",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Multi-tier caching for LLM responses to reduce costs and latency",
+      "key_features": [
+        "Exact match caching",
+        "Semantic similarity caching",
+        "Configurable TTL",
+        "Cost savings analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Memorystore for Redis with Custom matching",
+          "deployment": "Managed Redis",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 10,
+            "Platform Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Good performance", "Cost effective"],
+          "cons": ["Custom semantic matching", "Manual tuning"]
+        },
+        "Balanced": {
+          "tools": "Memorystore with BigQuery Vector Search",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 13,
+            "Backend Developer": 7,
+            "Platform Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Native GCP", "Excellent semantic matching", "Unified platform"],
+          "cons": ["Two systems to manage", "Vector cache overhead"]
+        },
+        "Best-in-Class": {
+          "tools": "Memorystore with Vertex AI Context Caching",
+          "deployment": "Fully managed with native features",
+          "base_effort_days": 18,
+          "roles": {
+            "ML Engineer": 11,
+            "Backend Developer": 5,
+            "Platform Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Simple",
+          "pros": ["Native prompt caching", "Best integration", "Automatic optimization"],
+          "cons": ["Highest cost", "Newer service"]
+        }
+      },
+      "dependencies": [21],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Target 40 to 60 percent hit rate"
+    },
+    {
+      "id": 23,
+      "name": "RAG Orchestration Framework",
+      "capability_type": "MVP",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "End-to-end retrieval augmented generation pipeline",
+      "key_features": [
+        "Multi-stage retrieval pipeline",
+        "Dynamic prompt assembly",
+        "Token budget management",
+        "Model fallback chains",
+        "Streaming response support"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain with FastAPI and Cloud Run",
+          "deployment": "Serverless with OSS",
+          "base_effort_days": 65,
+          "roles": {
+            "ML Engineer": 38,
+            "Backend Developer": 18,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Flexible", "Community support"],
+          "cons": ["OSS approval needed", "Higher maintenance"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Cloud Functions and LangChain",
+          "deployment": "Fully managed GCP with framework",
+          "base_effort_days": 52,
+          "roles": {
+            "ML Engineer": 30,
+            "Backend Developer": 14,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Balanced cost and features", "Native GCP", "Good observability"],
+          "cons": ["OSS approval for LangChain", "Moderate complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder with Vertex AI Search",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 24,
+            "Backend Developer": 10,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Simple",
+          "pros": ["Fastest time to value", "Full support", "Low code"],
+          "cons": ["Highest cost", "GCP lock-in"]
+        }
+      },
+      "dependencies": [12, 21, 20],
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain"],
+      "scaling_notes": "RAG queries represent 70 to 80 percent of LLM requests"
+    },
+    {
+      "id": 24,
+      "name": "Query Intent Router",
+      "capability_type": "MVP",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Intelligent routing of queries to appropriate handlers",
+      "key_features": [
+        "Intent classification",
+        "Multi-handler routing",
+        "Fallback handling",
+        "Analytics and logging"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom classifier with Cloud Functions",
+          "deployment": "Serverless",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 5,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Simple"],
+          "cons": ["Limited accuracy", "Manual updates"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Custom classifiers and Cloud Run",
+          "deployment": "Serverless GCP",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 7,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Good accuracy", "Customizable", "Reduces LLM calls"],
+          "cons": ["Training data needed", "Maintenance"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Fine-tuned classifier",
+          "deployment": "Managed with ML optimization",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 8,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["Best accuracy", "Adaptive routing"],
+          "cons": ["Higher effort", "Model maintenance"]
+        }
+      },
+      "dependencies": [23],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Router adds less than 50ms latency"
+    },
+    {
+      "id": 25,
+      "name": "Semantic Search Service",
+      "capability_type": "MVP",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Production semantic search API combining vector and keyword search",
+      "key_features": [
+        "Hybrid search with vector and BM25",
+        "Query expansion",
+        "Relevance scoring",
+        "Access control integration"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Vector Search with Cloud Search",
+          "deployment": "Serverless with orchestration",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 22,
+            "Backend Developer": 12,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Cost effective", "Flexible fusion"],
+          "cons": ["Custom logic required", "Two systems"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Search with BigQuery Vector Search",
+          "deployment": "Managed GCP with unified search",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 17,
+            "Backend Developer": 10,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Native hybrid search", "Built-in tuning", "Enterprise features"],
+          "cons": ["Higher cost", "Learning curve"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Search Enterprise with Agent Builder",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 7,
+            "Platform Engineer": 2,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 45000,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Simple",
+          "pros": ["Fastest deployment", "Best relevance", "Full support"],
+          "cons": ["Highest cost", "GCP lock-in"]
+        }
+      },
+      "dependencies": [21, 24],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Hybrid search improves relevance 15 to 25 percent"
+    },
+    {
+      "id": 26,
+      "name": "Model Selection Gateway",
+      "capability_type": "MVP",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Unified gateway for multi-model LLM access with intelligent routing",
+      "key_features": [
+        "Multi-provider routing",
+        "Cost-based selection",
+        "Automatic fallbacks",
+        "Usage analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Functions with Vertex AI Model Garden",
+          "deployment": "Serverless GCP",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 14,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Approved stack", "Flexible", "Cost effective"],
+          "cons": ["Custom routing needed", "Limited analytics"]
+        },
+        "Balanced": {
+          "tools": "Apigee API Gateway with Vertex AI",
+          "deployment": "Enterprise API management",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 10,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["Enterprise features", "Advanced analytics", "Policy enforcement"],
+          "cons": ["Apigee licensing", "Setup complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Apigee with Vertex AI Agent Builder",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 8,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Full governance", "Best monitoring", "ML optimized routing"],
+          "cons": ["Highest cost", "Complex setup"]
+        }
+      },
+      "dependencies": [12, 23],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Intelligent routing reduces LLM costs 25 to 35 percent"
+    },
+    {
+      "id": 27,
+      "name": "Prompt Catalog",
+      "capability_type": "MVP",
+      "domain": "Semantic Layer",
+      "phase": "Phase 2",
+      "period": "Q1-Q2 26",
+      "description": "Centralized prompt template repository with versioning and testing",
+      "key_features": [
+        "Template versioning",
+        "Variable substitution",
+        "A/B testing",
+        "Performance analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage with Firestore",
+          "deployment": "GCP native minimal",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 200,
+          "complexity": "Simple",
+          "pros": ["Simple", "Low cost", "Version controlled"],
+          "cons": ["Basic features", "Custom UI needed"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Prompt Management with Firestore",
+          "deployment": "Managed GCP with framework",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 7,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 350,
+          "complexity": "Simple",
+          "pros": ["Native GCP features", "Good A/B testing", "Moderate cost"],
+          "cons": ["OSS approval for LangChain"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Generative AI Studio with Prompt Optimizer",
+          "deployment": "Fully managed",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 4,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Simple",
+          "pros": ["Auto optimization", "Native analytics", "Lowest maintenance"],
+          "cons": ["Higher cost", "Less flexibility"]
+        }
+      },
+      "dependencies": [23, 8],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "50 templates growing to 300 over time"
+    },
+    {
+      "id": 28,
+      "name": "Agentic Evals",
+      "capability_type": "Target",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Evaluation framework for agent performance and safety",
+      "key_features": [
+        "Task completion metrics",
+        "Safety evaluation",
+        "Comparative testing",
+        "Regression detection"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom eval framework with BigQuery",
+          "deployment": "Custom with storage",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 18,
+            "MLOps Engineer": 6,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Medium",
+          "pros": ["Flexible", "Low cost"],
+          "cons": ["Custom development", "Manual benchmarks"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Experiments with Custom eval framework",
+          "deployment": "Managed with custom evaluation",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 20,
+            "MLOps Engineer": 8,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Complex",
+          "pros": ["Comprehensive coverage", "Automated testing", "CI/CD integration"],
+          "cons": ["Eval design complexity", "Benchmark creation"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Advanced evals and Custom ML",
+          "deployment": "Enterprise with ML",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 26,
+            "MLOps Engineer": 10,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["Best coverage", "Predictive quality"],
+          "cons": ["Highest effort", "Complex setup"]
+        }
+      },
+      "dependencies": [35, 16],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Eval runs scale with agent complexity"
+    },
+    {
+      "id": 29,
+      "name": "RAI Services",
+      "capability_type": "Target",
+      "domain": "Gen AI Ops",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Responsible AI framework for bias detection fairness and compliance",
+      "key_features": [
+        "Bias detection",
+        "Fairness metrics",
+        "Explainability tools",
+        "Compliance reporting"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Safety with Cloud DLP",
+          "deployment": "GCP native",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 18,
+            "Security Engineer": 10,
+            "Backend Developer": 4,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["GCP native", "Basic coverage"],
+          "cons": ["Limited features"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Responsible AI Toolkit with Cloud DLP",
+          "deployment": "Managed GCP with controls",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 18,
+            "Security Engineer": 12,
+            "Backend Developer": 5,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Native RAI toolkit", "Pre-built detectors", "Enterprise patterns"],
+          "cons": ["Some custom development", "Policy maintenance"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI RAI Enterprise with Model Cards",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 15,
+            "Security Engineer": 10,
+            "Backend Developer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Most comprehensive", "Automated compliance"],
+          "cons": ["Highest cost"]
+        }
+      },
+      "dependencies": [15, 16],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Applied to all requests"
+    },
+    {
+      "id": 30,
+      "name": "Entity Extraction",
+      "capability_type": "Target",
+      "domain": "Data Ingestion",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Advanced entity extraction and linking for knowledge graph population",
+      "key_features": [
+        "Named entity recognition",
+        "Entity linking and disambiguation",
+        "Relationship extraction",
+        "Custom entity types"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Natural Language API with Custom post-processing",
+          "deployment": "Serverless",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 18,
+            "Data Engineer": 7,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Low cost", "Quick setup"],
+          "cons": ["Limited entity types", "No custom models"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with Custom NER models",
+          "deployment": "Managed with custom models",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 22,
+            "Data Engineer": 10,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["Custom entity types", "High accuracy", "Graph-ready output"],
+          "cons": ["Training data needed", "Model maintenance"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Fine-tuned models and Advanced linking",
+          "deployment": "Enterprise with ML optimization",
+          "base_effort_days": 45,
+          "roles": {
+            "ML Engineer": 30,
+            "Data Engineer": 12,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Best accuracy", "Advanced linking"],
+          "cons": ["Highest effort", "Significant training data"]
+        }
+      },
+      "dependencies": [18, 19],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "50 to 100 entities per document"
+    },
+    {
+      "id": 31,
+      "name": "Vector Store Target",
+      "capability_type": "Target",
+      "domain": "Vectorization",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Enhanced vector store with advanced features and optimizations",
+      "key_features": [
+        "Advanced indexing algorithms",
+        "Multi-vector support",
+        "Improved query performance",
+        "Cost optimization"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "BigQuery Vector Search with Optimization",
+          "deployment": "Managed GCP",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 12,
+            "Data Engineer": 5,
+            "Platform Engineer": 2,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Simple",
+          "pros": ["Lower cost", "Good improvement"],
+          "cons": ["Limited acceleration"]
+        },
+        "Balanced": {
+          "tools": "BigQuery Vector Search Enterprise with BI Engine",
+          "deployment": "Fully managed with acceleration",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 14,
+            "Data Engineer": 7,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Medium",
+          "pros": ["Best performance", "In-memory acceleration", "Enterprise SLA"],
+          "cons": ["Highest infrastructure cost"]
+        },
+        "Best-in-Class": {
+          "tools": "BigQuery Enterprise with BI Engine and Custom optimization",
+          "deployment": "Enterprise with full optimization",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 18,
+            "Data Engineer": 9,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Maximum performance", "Full customization"],
+          "cons": ["Highest cost", "Complex tuning"]
+        }
+      },
+      "dependencies": [21],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "BI Engine adds 2000 GBP per month"
+    },
+    {
+      "id": 32,
+      "name": "Reranker",
+      "capability_type": "Target",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Advanced reranking using cross-encoders for improved retrieval relevance",
+      "key_features": [
+        "Cross-encoder reranking",
+        "LLM-as-judge option",
+        "Configurable strategies",
+        "Quality evaluation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom cross-encoder with Cloud Run",
+          "deployment": "Custom model serving",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 20,
+            "MLOps Engineer": 8,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 450,
+          "complexity": "Medium",
+          "pros": ["Cost effective", "Customizable models"],
+          "cons": ["OSS approval needed", "Model management"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Ranking API with Custom LLM reranker",
+          "deployment": "Fully managed with extension",
+          "base_effort_days": 24,
+          "roles": {
+            "ML Engineer": 15,
+            "MLOps Engineer": 6,
+            "Platform Engineer": 2,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 700,
+          "complexity": "Medium",
+          "pros": ["High quality results", "Managed infrastructure", "Flexible fallback"],
+          "cons": ["API usage costs", "Latency overhead"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Ranking API with Gemini Pro reranking",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 13,
+            "MLOps Engineer": 5,
+            "Platform Engineer": 1,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Best accuracy", "Fully managed", "Enterprise SLA"],
+          "cons": ["Highest cost", "LLM costs"]
+        }
+      },
+      "dependencies": [25],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Applied to 30 to 40 percent of queries"
+    },
+    {
+      "id": 33,
+      "name": "GraphRAG",
+      "capability_type": "Target",
+      "domain": "Graph Analytics",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Unified retrieval combining vector search with knowledge graph traversal",
+      "key_features": [
+        "Vector plus graph retrieval",
+        "Multi-hop reasoning",
+        "Explainable results",
+        "Dynamic subgraph extraction"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "BigQuery Vector with Spanner Graph",
+          "deployment": "GCP unified with custom code",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 38,
+            "Data Engineer": 24,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Fully approved GCP", "SQL interface", "Unified billing"],
+          "cons": ["Complex integration", "Limited graph query language"]
+        },
+        "Balanced": {
+          "tools": "BigQuery Vector Search with Spanner Graph and Vertex AI",
+          "deployment": "Managed multi-platform",
+          "base_effort_days": 58,
+          "roles": {
+            "ML Engineer": 30,
+            "Data Engineer": 20,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["GCP native", "Good integration"],
+          "cons": ["Multi-platform complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "BigQuery Enterprise with Vertex AI and Custom GraphRAG",
+          "deployment": "Fully managed GCP enterprise",
+          "base_effort_days": 72,
+          "roles": {
+            "ML Engineer": 38,
+            "Data Engineer": 25,
+            "Platform Engineer": 7,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Fully approved stack", "Best GCP integration", "Enterprise SLA"],
+          "cons": ["Highest cost", "Custom framework needed"]
+        }
+      },
+      "dependencies": [42, 25],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "GraphRAG used for 30 to 40 percent of complex queries"
+    },
+    {
+      "id": 34,
+      "name": "Agentic Workflow",
+      "capability_type": "Target",
+      "domain": "Agentic AI",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Framework for defining and executing agent-based workflows",
+      "key_features": [
+        "Workflow definition language",
+        "Step orchestration",
+        "Error handling and recovery",
+        "Audit trails"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph with Cloud Functions",
+          "deployment": "Serverless with OSS",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Complex",
+          "pros": ["Flexible", "Low cost"],
+          "cons": ["OSS approval", "Complex debugging"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI with LangGraph and Cloud Workflows",
+          "deployment": "Managed GCP with framework",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 24,
+            "Backend Developer": 10,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Flexible workflows", "Good observability", "GCP integration"],
+          "cons": ["OSS approval for LangGraph", "Complex debugging"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder with Cloud Workflows",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 48,
+          "roles": {
+            "ML Engineer": 28,
+            "Backend Developer": 12,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Best tooling", "Enterprise support"],
+          "cons": ["Highest effort", "GCP lock-in"]
+        }
+      },
+      "dependencies": [23, 26],
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph"],
+      "scaling_notes": "Agent workflows 50K per month to 500K per month"
+    },
+    {
+      "id": 35,
+      "name": "Agentic AI Framework",
+      "capability_type": "Target",
+      "domain": "Agentic AI",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Framework for building AI agents with tool use and planning",
+      "key_features": [
+        "Tool and function calling",
+        "ReAct-style planning",
+        "Memory management",
+        "Safety guardrails"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph with Vertex AI and Cloud Functions",
+          "deployment": "Serverless with OSS",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 42,
+            "Backend Developer": 18,
+            "Platform Engineer": 7,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Complex",
+          "pros": ["Highly flexible", "No licensing", "Full customization"],
+          "cons": ["OSS approval needed", "Complex development"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Agent Builder with LangGraph",
+          "deployment": "Managed GCP with extensions",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 32,
+            "Backend Developer": 14,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Native GCP integration", "Faster development", "Proven patterns"],
+          "cons": ["OSS approval for LangGraph", "Moderate complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder Enterprise with Extensions",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 45,
+          "roles": {
+            "ML Engineer": 26,
+            "Backend Developer": 12,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Fastest deployment", "Full support", "Built-in safety"],
+          "cons": ["Highest cost", "GCP lock-in"]
+        }
+      },
+      "dependencies": [34],
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph"],
+      "scaling_notes": "Tool execution adds 200 to 500ms per step"
+    },
+    {
+      "id": 36,
+      "name": "Agent Memory",
+      "capability_type": "Target",
+      "domain": "Agentic AI",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Persistent memory systems for agent context and learning",
+      "key_features": [
+        "Short-term conversation memory",
+        "Long-term knowledge storage",
+        "Memory retrieval and summarization",
+        "Cross-session persistence"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Firestore with Custom memory manager",
+          "deployment": "Managed Firestore",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 7,
+            "Data Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["Simple storage", "Low cost"],
+          "cons": ["Limited retrieval", "No vector search"]
+        },
+        "Balanced": {
+          "tools": "Firestore with BigQuery Vector Search",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 8,
+            "Data Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Scalable storage", "Fast retrieval", "Flexible schemas"],
+          "cons": ["Memory management complexity", "Cost at scale"]
+        },
+        "Best-in-Class": {
+          "tools": "Firestore with BigQuery and Vertex AI memory features",
+          "deployment": "Enterprise with native features",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 22,
+            "Backend Developer": 10,
+            "Data Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Best retrieval", "Automatic summarization"],
+          "cons": ["Higher cost", "Complex setup"]
+        }
+      },
+      "dependencies": [35, 21],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Memory storage grows with user interactions"
+    },
+    {
+      "id": 37,
+      "name": "Tools Integration MCP",
+      "capability_type": "Target",
+      "domain": "Agentic AI",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Integration framework for agent tools using Model Context Protocol",
+      "key_features": [
+        "Standardized tool interface",
+        "Tool discovery and registration",
+        "Sandboxed execution",
+        "Tool versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom tool framework with Cloud Run",
+          "deployment": "Serverless custom",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 12,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["Flexible", "Low cost"],
+          "cons": ["Custom development", "No MCP standard"]
+        },
+        "Balanced": {
+          "tools": "Custom MCP implementation with Cloud Run",
+          "deployment": "Serverless with registry",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 12,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Complex",
+          "pros": ["Standardized interface", "Easy tool addition", "Good isolation"],
+          "cons": ["MCP is evolving", "Custom implementation"]
+        },
+        "Best-in-Class": {
+          "tools": "MCP framework with Cloud Run and Security",
+          "deployment": "Enterprise with security",
+          "base_effort_days": 42,
+          "roles": {
+            "ML Engineer": 22,
+            "Backend Developer": 14,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["Best security", "Full standardization"],
+          "cons": ["Highest effort", "Complex setup"]
+        }
+      },
+      "dependencies": [35],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Tool library grows over time"
+    },
+    {
+      "id": 38,
+      "name": "Agent Definition",
+      "capability_type": "Target",
+      "domain": "Agentic AI",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "System for defining configuring and managing agent personas",
+      "key_features": [
+        "Agent persona configuration",
+        "Capability assignment",
+        "Behavior constraints",
+        "Testing framework"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Firestore with Custom config system",
+          "deployment": "Simple managed",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 6,
+            "Technical Product Owner": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 150,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Simple"],
+          "cons": ["Limited features", "Custom testing"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Agent Builder with Custom config",
+          "deployment": "Managed with custom layer",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 8,
+            "Technical Product Owner": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["Declarative definitions", "Version control", "Testing support"],
+          "cons": ["Schema design complexity", "Migration management"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder with Full config management",
+          "deployment": "Enterprise with CI/CD",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10,
+            "Technical Product Owner": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 450,
+          "complexity": "Medium",
+          "pros": ["Best governance", "Full testing"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [35, 37],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Agent definitions 10 to 50 initially"
+    },
+    {
+      "id": 39,
+      "name": "Conversational BI and Text2SQL",
+      "capability_type": "Target",
+      "domain": "Conversational Tooling",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Natural language interface to business data with automatic SQL generation",
+      "key_features": [
+        "Natural language to SQL",
+        "Context-aware queries",
+        "Visualization recommendations",
+        "Query explanation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "BigQuery with Vertex AI and Custom NL2SQL",
+          "deployment": "GCP native custom",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 15,
+            "Data Engineer": 12,
+            "QA/Test Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Cost effective", "Full control"],
+          "cons": ["Custom NL2SQL", "70 to 75 percent accuracy", "High maintenance"]
+        },
+        "Balanced": {
+          "tools": "BigQuery with Vertex AI Gemini and Looker",
+          "deployment": "Fully managed GCP with BI",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 10,
+            "Data Engineer": 10,
+            "Platform Engineer": 2,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Native integration", "80 to 85 percent accuracy", "Enterprise dashboards"],
+          "cons": ["Looker licensing separate", "Semantic layer setup"]
+        },
+        "Best-in-Class": {
+          "tools": "BigQuery with Gemini Pro and Looker and BI Engine",
+          "deployment": "Fully managed with acceleration",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 7,
+            "Data Engineer": 8,
+            "Platform Engineer": 1,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Simple",
+          "pros": ["Best accuracy 85 to 90 percent", "Fastest deployment", "Native features"],
+          "cons": ["Highest cost", "Looker licensing separate"]
+        }
+      },
+      "dependencies": [25, 7],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "BI queries represent 5 to 10 percent of GenAI requests"
+    },
+    {
+      "id": 40,
+      "name": "Feature Model Store",
+      "capability_type": "Target",
+      "domain": "Data Science",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Centralized feature and model storage with versioning",
+      "key_features": [
+        "Feature versioning",
+        "Model lineage",
+        "Feature serving",
+        "Data validation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Feature Store with BigQuery",
+          "deployment": "Managed minimal",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 14,
+            "Data Engineer": 8,
+            "MLOps Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Simple",
+          "pros": ["Quick setup", "Basic features"],
+          "cons": ["Limited serving options"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Feature Store with Model Registry",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 16,
+            "Data Engineer": 12,
+            "MLOps Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Native integration", "Low-latency serving", "Lineage tracking"],
+          "cons": ["Storage costs", "Feature engineering overhead"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Feature Store with Advanced serving",
+          "deployment": "Enterprise with optimization",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 15,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Best serving", "Full optimization"],
+          "cons": ["Higher cost", "Complex setup"]
+        }
+      },
+      "dependencies": [43, 44],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Feature storage grows with entities and features"
+    },
+    {
+      "id": 41,
+      "name": "Data Marketplace",
+      "capability_type": "Target",
+      "domain": "Semantic Layer",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Unified marketplace for data products prompts and AI assets",
+      "key_features": [
+        "Asset discovery",
+        "Usage analytics",
+        "Access management",
+        "Quality ratings"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Dataplex with BigQuery",
+          "deployment": "Managed with custom frontend",
+          "base_effort_days": 35,
+          "roles": {
+            "Backend Developer": 16,
+            "Data Engineer": 10,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Lower cost", "Basic discovery"],
+          "cons": ["Limited features", "Custom UI needed"]
+        },
+        "Balanced": {
+          "tools": "Dataplex with Custom UI and BigQuery",
+          "deployment": "Managed GCP with custom layer",
+          "base_effort_days": 40,
+          "roles": {
+            "Backend Developer": 18,
+            "Data Engineer": 12,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 700,
+          "complexity": "Medium",
+          "pros": ["Unified discovery", "Self-service access", "Usage tracking"],
+          "cons": ["Custom UI development", "Governance complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Dataplex with Advanced UI and Analytics",
+          "deployment": "Enterprise marketplace",
+          "base_effort_days": 50,
+          "roles": {
+            "Backend Developer": 22,
+            "Data Engineer": 15,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Complex",
+          "pros": ["Best UX", "Full analytics"],
+          "cons": ["Highest effort"]
+        }
+      },
+      "dependencies": [27, 8],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Asset count grows over time"
+    },
+    {
+      "id": 42,
+      "name": "Knowledge Graph",
+      "capability_type": "Target",
+      "domain": "Graph Analytics",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Graph database for entities and relationships enabling advanced reasoning",
+      "key_features": [
+        "Entity relationship storage",
+        "Ontology management",
+        "Graph traversal",
+        "Provenance tracking"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Spanner Graph with BigQuery",
+          "deployment": "GCP native",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 22,
+            "Data Engineer": 25,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["GCP native", "No licensing", "SQL compatible"],
+          "cons": ["Less mature graph features"]
+        },
+        "Balanced": {
+          "tools": "Spanner Graph with BigQuery and Vertex AI",
+          "deployment": "Managed GCP with ML",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 22,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["GCP native", "Good integration", "Enterprise SLA"],
+          "cons": ["Graph query limitations"]
+        },
+        "Best-in-Class": {
+          "tools": "Spanner Graph Enterprise with full optimization",
+          "deployment": "Fully managed GCP enterprise",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 25,
+            "Data Engineer": 25,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Complex",
+          "pros": ["Fully approved GCP stack", "SQL interface", "Enterprise SLA"],
+          "cons": ["Highest infra cost"]
+        }
+      },
+      "dependencies": [30, 9, 10],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Year 2 500K nodes and 2M edges"
+    },
+    {
+      "id": 43,
+      "name": "ML AutoML Platform",
+      "capability_type": "Target",
+      "domain": "Data Science",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Platform for traditional ML and AutoML capabilities",
+      "key_features": [
+        "AutoML training",
+        "Custom model development",
+        "Feature engineering",
+        "Model registry"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI AutoML with Workbench",
+          "deployment": "Managed minimal",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "Data Engineer": 8,
+            "MLOps Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Simple",
+          "pros": ["Quick setup", "AutoML capabilities"],
+          "cons": ["Limited customization"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI AutoML with Workbench and Feature Store",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 10,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Native GCP", "AutoML capabilities", "Integrated tools"],
+          "cons": ["Training costs", "Some limitations vs custom"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Custom ML platform",
+          "deployment": "Enterprise ML platform",
+          "base_effort_days": 45,
+          "roles": {
+            "ML Engineer": 26,
+            "Data Engineer": 14,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Full flexibility", "Best tooling"],
+          "cons": ["Higher effort", "More complexity"]
+        }
+      },
+      "dependencies": [12, 8],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Training costs scale with compute"
+    },
+    {
+      "id": 44,
+      "name": "Evaluation Framework",
+      "capability_type": "Target",
+      "domain": "Data Science",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Comprehensive model evaluation and benchmarking framework",
+      "key_features": [
+        "Multi-metric evaluation",
+        "A/B testing",
+        "Statistical significance",
+        "Regression testing"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Experiments with BigQuery",
+          "deployment": "Managed minimal",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 12,
+            "MLOps Engineer": 6,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Basic coverage"],
+          "cons": ["Limited metrics", "Manual benchmarks"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Experiments with Custom metrics and BigQuery",
+          "deployment": "Managed with custom extensions",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "MLOps Engineer": 8,
+            "QA/Test Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Native experiments", "Good visualization", "CI/CD integration"],
+          "cons": ["Custom metrics needed", "Benchmark curation"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI with Advanced evaluation and Custom ML",
+          "deployment": "Enterprise with ML",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 20,
+            "MLOps Engineer": 10,
+            "QA/Test Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 700,
+          "complexity": "Complex",
+          "pros": ["Best coverage", "Predictive quality"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [43, 16],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Evaluation frequency continuous for deployed models"
+    },
+    {
+      "id": 45,
+      "name": "Role-based Copilot",
+      "capability_type": "Target",
+      "domain": "Data Science",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Role-specific AI assistants tailored to different user personas",
+      "key_features": [
+        "Role-specific personas",
+        "Custom tool access",
+        "Context awareness",
+        "Personalized responses"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom personas with Cloud Run",
+          "deployment": "Simple custom",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 8,
+            "Technical Product Owner": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Flexible", "Low cost"],
+          "cons": ["Manual persona management"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Agent Builder with Custom personas",
+          "deployment": "Managed with custom configuration",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 10,
+            "Technical Product Owner": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Tailored experiences", "Better adoption", "Governed access"],
+          "cons": ["Persona design complexity", "Maintenance overhead"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder with Advanced personas",
+          "deployment": "Enterprise with CI/CD",
+          "base_effort_days": 42,
+          "roles": {
+            "ML Engineer": 22,
+            "Backend Developer": 12,
+            "Technical Product Owner": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Best personalization", "Full governance"],
+          "cons": ["Highest effort"]
+        }
+      },
+      "dependencies": [35, 39],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Copilot personas 5 to 10 initially"
+    },
+    {
+      "id": 46,
+      "name": "Model Fine-tuning LLM",
+      "capability_type": "Target",
+      "domain": "Data Science",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Pipeline for supervised fine-tuning of LLMs for domain specialization",
+      "key_features": [
+        "Supervised fine-tuning",
+        "Training data management",
+        "Hyperparameter optimization",
+        "Model evaluation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Training with Custom scripts",
+          "deployment": "Managed training custom code",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 35,
+            "MLOps Engineer": 12,
+            "Data Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Full control", "Cost effective for small models"],
+          "cons": ["High GPU costs", "Custom evaluation needed"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Model Tuning with Pipelines",
+          "deployment": "Fully managed tuning service",
+          "base_effort_days": 42,
+          "roles": {
+            "ML Engineer": 26,
+            "MLOps Engineer": 10,
+            "Data Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Medium",
+          "pros": ["Native GCP", "Managed infrastructure", "Built-in evaluation"],
+          "cons": ["High GPU costs", "Limited model architectures"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Model Tuning Enterprise with AutoML",
+          "deployment": "Fully managed with optimization",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 22,
+            "MLOps Engineer": 8,
+            "Data Engineer": 3,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 6000,
+          "complexity": "Medium",
+          "pros": ["Best automation", "Enterprise support", "Fastest iteration"],
+          "cons": ["Highest cost", "Premium compute required"]
+        }
+      },
+      "dependencies": [43, 40],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Training requires 10 to 50 GPU hours per run"
+    },
+    {
+      "id": 47,
+      "name": "Agent Catalog",
+      "capability_type": "Target",
+      "domain": "Semantic Layer",
+      "phase": "Phase 3",
+      "period": "Q3-Q4 26",
+      "description": "Catalog for discovering and deploying AI agents",
+      "key_features": [
+        "Agent discovery",
+        "Deployment templates",
+        "Usage analytics",
+        "Version management"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Artifact Registry with Firestore",
+          "deployment": "Simple with registry",
+          "base_effort_days": 22,
+          "roles": {
+            "Backend Developer": 12,
+            "ML Engineer": 6,
+            "Platform Engineer": 3,
+            "QA/Test Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Simple",
+          "pros": ["Low cost", "Basic catalog"],
+          "cons": ["Limited features"]
+        },
+        "Balanced": {
+          "tools": "Custom catalog with Artifact Registry and Firestore",
+          "deployment": "Serverless with registry",
+          "base_effort_days": 28,
+          "roles": {
+            "Backend Developer": 14,
+            "ML Engineer": 8,
+            "Platform Engineer": 4,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["Self-service agents", "Template reuse", "Governance"],
+          "cons": ["Custom development", "Catalog maintenance"]
+        },
+        "Best-in-Class": {
+          "tools": "Advanced catalog with Full governance",
+          "deployment": "Enterprise catalog",
+          "base_effort_days": 35,
+          "roles": {
+            "Backend Developer": 18,
+            "ML Engineer": 10,
+            "Platform Engineer": 5,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Best governance", "Full analytics"],
+          "cons": ["Higher effort"]
+        }
+      },
+      "dependencies": [41, 35, 38],
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Agent catalog 10 to 50 agents"
+    }
+  ],
+  "_metadata": {
+    "last_modified": "2025-01-15T10:00:00.000000",
+    "profile_name": "Sky Data GenAI Platform - Three Phase Delivery",
+    "description": "Estimation profile with Phase 1 Enablers Phase 2 MVP and Phase 3 Target capabilities",
+    "selected_capabilities": [
+      {"id": 1, "name": "Cleansing and Filtering Setup", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 2, "name": "New Data Sources Integration", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 3, "name": "Metadata Tagging Framework", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 4, "name": "Vector DB Evaluation", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 5, "name": "BI Chatbot MVP Evaluation", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 6, "name": "Virtualization Setup Starburst", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 7, "name": "Semantic Data Layer AtScale", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 8, "name": "Data Catalog Atlan Darwin", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 9, "name": "Graph DB Evaluation", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 10, "name": "Graph Use Case Definition", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 11, "name": "Upskilling Program", "included": true, "capability_type": "Enabler", "implementation_option": "Balanced"},
+      {"id": 12, "name": "LLM Runtime", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 13, "name": "LLMOps Control Plane", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 14, "name": "AI Guardrails", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 15, "name": "Security and Policy Filtering", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 16, "name": "Logging and Observability", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 17, "name": "Multimodal Content Ingestion", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 18, "name": "NLP Processing", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 19, "name": "Semantic Chunking", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 20, "name": "Embedding Service", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 21, "name": "Vector Store MVP", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 22, "name": "Prompt Caching", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 23, "name": "RAG Orchestration Framework", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 24, "name": "Query Intent Router", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 25, "name": "Semantic Search Service", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 26, "name": "Model Selection Gateway", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 27, "name": "Prompt Catalog", "included": true, "capability_type": "MVP", "implementation_option": "Balanced"},
+      {"id": 28, "name": "Agentic Evals", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 29, "name": "RAI Services", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 30, "name": "Entity Extraction", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 31, "name": "Vector Store Target", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 32, "name": "Reranker", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 33, "name": "GraphRAG", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 34, "name": "Agentic Workflow", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 35, "name": "Agentic AI Framework", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 36, "name": "Agent Memory", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 37, "name": "Tools Integration MCP", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 38, "name": "Agent Definition", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 39, "name": "Conversational BI and Text2SQL", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 40, "name": "Feature Model Store", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 41, "name": "Data Marketplace", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 42, "name": "Knowledge Graph", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 43, "name": "ML AutoML Platform", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 44, "name": "Evaluation Framework", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 45, "name": "Role-based Copilot", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 46, "name": "Model Fine-tuning LLM", "included": true, "capability_type": "Target", "implementation_option": "Balanced"},
+      {"id": 47, "name": "Agent Catalog", "included": true, "capability_type": "Target", "implementation_option": "Balanced"}
+    ],
+    "phases_included": {
+      "Phase 1": true,
+      "Phase 2": true,
+      "Phase 3": true
+    },
+    "cost_types_included": {
+      "delivery": true,
+      "licensing": true,
+      "infrastructure": true,
+      "llm_api": true,
+      "support_maintenance": true
+    },
+    "phase_summary": {
+      "Phase 1": {
+        "name": "Enablers",
+        "capabilities": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "description": "Preparatory tasks using existing vendors Starburst AtScale Atlan and GCP native services"
+      },
+      "Phase 2": {
+        "name": "MVP Platform Foundation",
+        "capabilities": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+        "description": "Core GenAI platform capabilities including LLM runtime RAG and semantic search"
+      },
+      "Phase 3": {
+        "name": "Target Advanced Capabilities",
+        "capabilities": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+        "description": "Advanced capabilities including agentic AI GraphRAG and specialized tools"
+      }
+    }
+  }
+}

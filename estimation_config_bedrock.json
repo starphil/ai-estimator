@@ -1,0 +1,2173 @@
+{
+  "_metadata": {
+    "version": "4.1",
+    "platform": "AWS Bedrock",
+    "description": "Risk-based estimation with intervals for AWS Bedrock enterprise deployment",
+    "last_updated": "2025-01-01",
+    "platform_notes": "AWS Bedrock provides fully managed foundation models with enterprise security, VPC integration, and native AWS service connectivity. Estimates include AWS-specific configurations, VPC Endpoints, and managed services.",
+    "effort_adjustment": "30% increase over base OSS estimates for enterprise AWS integration",
+    "risk_level_definitions": {
+      "Low Level of Risk": "Well-understood scope, proven AWS patterns, minimal unknowns. Multiplier: 1.0x, Variance: ±10%",
+      "Average Level of Risk": "Typical AWS enterprise implementation with some unknowns. Multiplier: 1.5x, Variance: ±20%",
+      "High Level of Risk": "Significant unknowns, complex AWS integration, compliance requirements. Multiplier: 2.0x, Variance: ±35%"
+    }
+  },
+  "roles": {
+    "Solution Architect": {
+      "day_rate": 1200,
+      "description": "Technical design and AWS architecture"
+    },
+    "Senior ML Engineer": {
+      "day_rate": 1100,
+      "description": "ML/AI implementation with AWS AI services"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "ML development and SageMaker integration"
+    },
+    "Senior Platform Engineer": {
+      "day_rate": 1000,
+      "description": "AWS infrastructure and DevOps"
+    },
+    "Platform Engineer": {
+      "day_rate": 800,
+      "description": "AWS cloud infrastructure"
+    },
+    "Data Engineer": {
+      "day_rate": 850,
+      "description": "AWS data pipelines and integration"
+    },
+    "Security Engineer": {
+      "day_rate": 950,
+      "description": "AWS security and compliance"
+    },
+    "QA Engineer": {
+      "day_rate": 700,
+      "description": "Testing and quality assurance"
+    },
+    "Technical Writer": {
+      "day_rate": 600,
+      "description": "Documentation"
+    },
+    "Project Manager": {
+      "day_rate": 900,
+      "description": "Project coordination"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.048,
+    "storage_gb_month": 0.023,
+    "vector_db_gb_month": 0.16,
+    "llm_input_default": 3.0,
+    "llm_output_default": 15.0,
+    "support_maintenance_pct": 0.15,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.3,
+      "Complex": 1.6
+    },
+    "phase_overheads": {
+      "Phase 1": 32,
+      "Phase 2": 26,
+      "Phase 3": 20
+    },
+    "risk_multipliers": {
+      "Low Level of Risk": 1.0,
+      "Average Level of Risk": 1.5,
+      "High Level of Risk": 2.0
+    },
+    "infrastructure_setup_days": 20,
+    "llm_provisioning_days": 3,
+    "security_assessment_days": 7,
+    "compliance_documentation_days": 5
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 30000],
+    "requests_per_month": [1000000, 3000000, 6000000],
+    "document_corpus_gb": [500, 1500, 3000],
+    "documents_per_day": [500, 1500, 3000],
+    "avg_prompt_tokens": [1500, 2000, 2500],
+    "avg_completion_tokens": [500, 750, 1000],
+    "agent_workflows_per_month": [10000, 50000, 100000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "AWS Bedrock Gateway & Model Router",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Enterprise gateway for AWS Bedrock API management with intelligent routing, AWS API Gateway integration, and CloudWatch observability.",
+      "key_features": [
+        "Multi-model routing (Claude, Titan, Llama, Mistral, Cohere)",
+        "AWS API Gateway integration for enterprise governance",
+        "VPC Endpoints for private connectivity",
+        "CloudWatch integration for observability",
+        "IAM authentication and fine-grained access control",
+        "Guardrails for Amazon Bedrock content filtering",
+        "Provisioned Throughput management",
+        "Cross-region model invocation"
+      ],
+      "standard_tooling": "Amazon Bedrock + AWS API Gateway + AWS Lambda + Amazon CloudWatch + AWS PrivateLink",
+      "global_assumptions": [
+        "AWS Bedrock model access is approved",
+        "AWS account with appropriate permissions",
+        "VPC infrastructure exists",
+        "IAM policies are defined",
+        "Guardrails policies are determined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock + AWS API Gateway + AWS Lambda + Amazon CloudWatch + AWS PrivateLink",
+          "deployment": "Amazon EKS with standard configuration",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["Proven AWS patterns", "Clear requirements", "AWS support available"],
+          "cons": ["Limited scope for customization"],
+          "assumptions": [
+            "Team has prior AWS Bedrock experience",
+            "Infrastructure patterns are established",
+            "Requirements are stable and documented",
+            "AWS environments are ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock + AWS API Gateway + AWS Lambda + Amazon CloudWatch + AWS PrivateLink",
+          "deployment": "Amazon EKS with HA configuration",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["Balanced approach", "Standard enterprise AWS patterns"],
+          "cons": ["Some unknowns to resolve"],
+          "assumptions": [
+            "Team will need ramp-up on AWS Bedrock",
+            "API Gateway policies need customization",
+            "Multi-region requirements exist",
+            "Provisioned Throughput planning needed"
+          ],
+          "risk_factors": [
+            "AWS Bedrock model availability by region",
+            "API Gateway throttling configuration",
+            "VPC Endpoint networking challenges",
+            "Guardrails configuration complexity"
+          ],
+          "mitigation_strategies": [
+            "Early model access requests",
+            "API Gateway capacity planning",
+            "Network architecture review",
+            "Guardrails POC"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock + AWS API Gateway + AWS Lambda + Amazon CloudWatch + AWS PrivateLink",
+          "deployment": "Amazon EKS with full HA and DR",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["Full enterprise capability"],
+          "cons": ["Significant unknowns", "Higher effort required"],
+          "assumptions": [
+            "Team is new to AWS Bedrock",
+            "Complex compliance requirements (SOC2, HIPAA, FedRAMP)",
+            "Multi-region, multi-tenant architecture",
+            "Custom guardrails required",
+            "High availability SLAs required"
+          ],
+          "risk_factors": [
+            "AWS Bedrock regional availability",
+            "Model access quotas and limits",
+            "Guardrails effectiveness",
+            "Provisioned Throughput capacity",
+            "Cost management complexity",
+            "IAM policy complexity",
+            "VPC security group configuration"
+          ],
+          "mitigation_strategies": [
+            "Extended discovery phase with AWS",
+            "Quota planning in advance",
+            "Guardrails tuning process",
+            "Provisioned vs on-demand analysis",
+            "Cost monitoring dashboards",
+            "IAM workshop with AWS"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "RAG Pipeline with Amazon Bedrock Knowledge Bases",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "End-to-end pipeline for document ingestion using Amazon Bedrock Knowledge Bases with automatic chunking, embedding, and retrieval.",
+      "key_features": [
+        "Amazon Bedrock Knowledge Bases for managed RAG",
+        "Amazon Textract for document parsing",
+        "Titan Embeddings for vector generation",
+        "Amazon OpenSearch Serverless for vector storage",
+        "Automatic chunking strategies",
+        "S3 data source integration",
+        "Hybrid search capabilities"
+      ],
+      "standard_tooling": "Amazon Bedrock Knowledge Bases + Amazon Textract + Amazon OpenSearch Serverless + Amazon S3 + AWS Lambda",
+      "global_assumptions": [
+        "Document formats are supported by Textract",
+        "OpenSearch Serverless is available in region",
+        "Embedding model quotas are available",
+        "S3 buckets are provisioned"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock Knowledge Bases + Amazon Textract + Amazon OpenSearch Serverless + Amazon S3 + AWS Lambda",
+          "deployment": "AWS managed services",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["AWS-native integration", "Fully managed"],
+          "cons": ["Limited flexibility"],
+          "assumptions": [
+            "Document types are well-defined",
+            "Default chunking is sufficient",
+            "Standard retrieval works",
+            "Test corpus is available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock Knowledge Bases + Amazon Textract + Amazon OpenSearch Serverless + Amazon S3 + AWS Lambda",
+          "deployment": "AWS managed services with customization",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["Full AWS integration", "Managed scaling"],
+          "cons": ["Custom chunking needed", "Retrieval optimization"],
+          "assumptions": [
+            "Custom chunking strategies",
+            "Multiple knowledge bases",
+            "Advanced retrieval tuning",
+            "Multi-language support"
+          ],
+          "risk_factors": [
+            "Textract accuracy for complex documents",
+            "OpenSearch performance tuning",
+            "Embedding quota limits",
+            "Retrieval relevance"
+          ],
+          "mitigation_strategies": [
+            "Document analysis POC",
+            "OpenSearch optimization testing",
+            "Embedding batch processing",
+            "Retrieval evaluation framework"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock Knowledge Bases + Amazon Textract + Amazon OpenSearch Serverless + Amazon S3 + AWS Lambda",
+          "deployment": "Enterprise AWS deployment",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["Full AWS ecosystem"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Complex document types",
+            "Multi-region knowledge bases",
+            "High query volume",
+            "Custom parsing pipelines",
+            "Real-time sync requirements"
+          ],
+          "risk_factors": [
+            "Textract limitations for specialized formats",
+            "OpenSearch scaling costs",
+            "Query latency at scale",
+            "Cross-region sync complexity",
+            "Custom pipeline development",
+            "Embedding model changes"
+          ],
+          "mitigation_strategies": [
+            "Extended document analysis",
+            "Capacity planning with AWS",
+            "Performance testing program",
+            "Multi-region architecture review",
+            "Custom parsing POCs"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Amazon OpenSearch Vector Store",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "High-performance vector storage using Amazon OpenSearch Serverless with k-NN capabilities.",
+      "key_features": [
+        "Amazon OpenSearch Serverless vector collections",
+        "k-NN search with multiple distance functions",
+        "Hybrid search (vector + full-text)",
+        "Auto-scaling compute and storage",
+        "Fine-grained access control",
+        "Cross-account access patterns"
+      ],
+      "standard_tooling": "Amazon OpenSearch Serverless + Amazon ElastiCache + Amazon DynamoDB",
+      "global_assumptions": [
+        "OpenSearch Serverless is available in region",
+        "Vector dimensions match embedding model",
+        "Query patterns are understood",
+        "Multi-tenancy approach is determined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon OpenSearch Serverless + Amazon ElastiCache + Amazon DynamoDB",
+          "deployment": "OpenSearch Serverless standard collection",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Auto-scaling"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Standard collection is sufficient",
+            "Index schema is defined",
+            "Query patterns are known",
+            "Team has OpenSearch experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon OpenSearch Serverless + Amazon ElastiCache + Amazon DynamoDB",
+          "deployment": "OpenSearch Serverless with caching",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Managed scaling", "Low ops overhead"],
+          "cons": ["Cost optimization needed"],
+          "assumptions": [
+            "Multi-collection strategy",
+            "Advanced k-NN tuning",
+            "Caching layer needed",
+            "Performance tuning required"
+          ],
+          "risk_factors": [
+            "OCU consumption patterns",
+            "Query latency requirements",
+            "Collection limits",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Capacity planning",
+            "Query optimization testing",
+            "Collection strategy",
+            "Cost monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon OpenSearch Serverless + Amazon ElastiCache + Amazon DynamoDB",
+          "deployment": "Enterprise OpenSearch deployment",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Full enterprise capability"],
+          "cons": ["High complexity", "Cost intensive"],
+          "assumptions": [
+            "Multi-region deployment",
+            "Complex tenant isolation",
+            "High availability SLAs",
+            "Advanced security requirements",
+            "Large-scale vector storage"
+          ],
+          "risk_factors": [
+            "Cross-region latency",
+            "OCU cost at scale",
+            "Query complexity",
+            "Tenant isolation",
+            "Failover complexity"
+          ],
+          "mitigation_strategies": [
+            "Multi-region POC",
+            "Cost modeling",
+            "Performance benchmarking",
+            "Tenant isolation design",
+            "DR testing"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Prompt Management with Amazon Bedrock",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Systematic prompt development using Amazon Bedrock Prompt Management and flows.",
+      "key_features": [
+        "Amazon Bedrock Prompt Management",
+        "Prompt versioning and variables",
+        "Amazon Bedrock Flows for orchestration",
+        "A/B testing with inference profiles",
+        "CloudWatch metrics for performance",
+        "Integration with CodePipeline"
+      ],
+      "standard_tooling": "Amazon Bedrock Prompt Management + Amazon Bedrock Flows + AWS CodePipeline + Amazon CloudWatch",
+      "global_assumptions": [
+        "Prompt patterns are transferable",
+        "Version control workflow is established",
+        "Evaluation criteria are defined",
+        "Team understands prompt engineering"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock Prompt Management + Amazon Bedrock Flows + AWS CodePipeline + Amazon CloudWatch",
+          "deployment": "Bedrock managed prompts",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["AWS-native tooling", "Integrated versioning"],
+          "cons": ["Basic features only"],
+          "assumptions": [
+            "Prompt patterns are established",
+            "Evaluation metrics are defined",
+            "Team understands Bedrock",
+            "CodePipeline is available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock Prompt Management + Amazon Bedrock Flows + AWS CodePipeline + Amazon CloudWatch",
+          "deployment": "Bedrock prompts with CI/CD",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Full Bedrock integration"],
+          "cons": ["Customization needed"],
+          "assumptions": [
+            "Custom evaluation metrics",
+            "Multiple user personas",
+            "CI/CD integration needed",
+            "Audit requirements"
+          ],
+          "risk_factors": [
+            "Prompt flow learning curve",
+            "CI/CD complexity",
+            "Evaluation alignment",
+            "User adoption"
+          ],
+          "mitigation_strategies": [
+            "Bedrock Flows training",
+            "CI/CD templates",
+            "Metric validation",
+            "User pilot"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock Prompt Management + Amazon Bedrock Flows + AWS CodePipeline + Amazon CloudWatch",
+          "deployment": "Enterprise prompt platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Full customization"],
+          "cons": ["Complex requirements"],
+          "assumptions": [
+            "Novel prompt approaches",
+            "Complex approval workflows",
+            "Multi-team collaboration",
+            "Compliance requirements"
+          ],
+          "risk_factors": [
+            "Feature limitations",
+            "Complex governance",
+            "Multi-team coordination",
+            "Evaluation complexity"
+          ],
+          "mitigation_strategies": [
+            "Prompt engineering CoE",
+            "Phased rollout",
+            "Governance framework",
+            "Change management"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Conversation Management with DynamoDB",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Multi-turn conversation handling using Amazon DynamoDB and ElastiCache for session management.",
+      "key_features": [
+        "Amazon DynamoDB for conversation history",
+        "Amazon ElastiCache for session state",
+        "DynamoDB Streams for real-time updates",
+        "Global Tables for multi-region",
+        "TTL for automatic cleanup",
+        "On-demand and provisioned capacity"
+      ],
+      "standard_tooling": "Amazon DynamoDB + Amazon ElastiCache + AWS Lambda + Amazon API Gateway",
+      "global_assumptions": [
+        "Session duration requirements defined",
+        "DynamoDB partition key strategy determined",
+        "Data retention policies established",
+        "Privacy requirements understood"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon DynamoDB + Amazon ElastiCache + AWS Lambda + Amazon API Gateway",
+          "deployment": "DynamoDB on-demand with standard ElastiCache",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Auto-scaling"],
+          "cons": ["Basic features"],
+          "assumptions": [
+            "Session patterns understood",
+            "Partition key straightforward",
+            "Scale requirements modest",
+            "Team has DynamoDB experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon DynamoDB + Amazon ElastiCache + AWS Lambda + Amazon API Gateway",
+          "deployment": "DynamoDB provisioned with ElastiCache cluster",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Predictable performance"],
+          "cons": ["Cost optimization needed"],
+          "assumptions": [
+            "Complex partition strategies",
+            "Multiple conversation types",
+            "Integration with auth",
+            "Performance monitoring"
+          ],
+          "risk_factors": [
+            "Hot partition issues",
+            "WCU/RCU consumption spikes",
+            "Session recovery complexity",
+            "Cross-partition queries"
+          ],
+          "mitigation_strategies": [
+            "Partition key analysis",
+            "Capacity monitoring",
+            "Failover testing",
+            "GSI optimization"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon DynamoDB + Amazon ElastiCache + AWS Lambda + Amazon API Gateway",
+          "deployment": "DynamoDB Global Tables with Enterprise ElastiCache",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Global scale capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Multi-region consistency",
+            "High availability SLAs",
+            "Global distribution",
+            "Complex privacy requirements"
+          ],
+          "risk_factors": [
+            "Global Tables replication lag",
+            "Cross-region latency",
+            "Cost at global scale",
+            "Conflict resolution",
+            "Data residency"
+          ],
+          "mitigation_strategies": [
+            "Replication analysis",
+            "Multi-region POC",
+            "Cost modeling",
+            "Conflict resolution design",
+            "Compliance review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "AWS Security & Governance",
+      "domain": "Security & Governance",
+      "phase": "Phase 1",
+      "description": "Comprehensive security framework using IAM, Secrets Manager, VPC Endpoints, and AWS Config for GenAI systems.",
+      "key_features": [
+        "IAM authentication and fine-grained policies",
+        "AWS Secrets Manager for credentials",
+        "VPC Endpoints for all services",
+        "AWS Config for compliance",
+        "Amazon GuardDuty integration",
+        "AWS CloudTrail for audit",
+        "Security groups and NACLs"
+      ],
+      "standard_tooling": "AWS IAM + AWS Secrets Manager + AWS Config + Amazon GuardDuty + AWS PrivateLink",
+      "global_assumptions": [
+        "AWS Organizations is configured",
+        "Security policies are documented",
+        "Compliance requirements are known",
+        "Network architecture is defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "AWS IAM + AWS Secrets Manager + AWS Config + Amazon GuardDuty + AWS PrivateLink",
+          "deployment": "Standard AWS security deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1300,
+          "complexity": "Complex",
+          "pros": ["AWS-native security", "AWS support"],
+          "cons": ["Standard controls only"],
+          "assumptions": [
+            "IAM integration straightforward",
+            "RBAC model defined",
+            "Security team available",
+            "Compliance requirements standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "AWS IAM + AWS Secrets Manager + AWS Config + Amazon GuardDuty + AWS PrivateLink",
+          "deployment": "Enterprise AWS security deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1300,
+          "complexity": "Complex",
+          "pros": ["Comprehensive AWS security"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Cross-account access patterns",
+            "Custom Config rules",
+            "Audit compliance needs",
+            "VPC Endpoint for all services"
+          ],
+          "risk_factors": [
+            "IAM policy complexity",
+            "Config rule evaluation impact",
+            "VPC Endpoint costs",
+            "Secret rotation automation"
+          ],
+          "mitigation_strategies": [
+            "IAM architecture review",
+            "Config rule testing",
+            "Network cost analysis",
+            "Secret rotation setup"
+          ]
+        },
+        "high_risk": {
+          "tools": "AWS IAM + AWS Secrets Manager + AWS Config + Amazon GuardDuty + AWS PrivateLink",
+          "deployment": "Full compliance security stack",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1300,
+          "complexity": "Complex",
+          "pros": ["Full compliance capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Multiple compliance frameworks",
+            "Complex account architecture",
+            "Zero-trust network model",
+            "Regular penetration testing",
+            "FedRAMP requirements"
+          ],
+          "risk_factors": [
+            "Regulatory interpretation",
+            "Multi-account security",
+            "Certification timeline",
+            "Third-party assessment",
+            "GuardDuty finding management"
+          ],
+          "mitigation_strategies": [
+            "Compliance expert engagement",
+            "Account architecture review",
+            "Certification roadmap",
+            "Third-party audit planning",
+            "Finding triage process"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "AWS Observability Stack",
+      "domain": "Operations",
+      "phase": "Phase 1",
+      "description": "Comprehensive monitoring using Amazon CloudWatch, X-Ray, and CloudWatch Logs for GenAI systems.",
+      "key_features": [
+        "Amazon CloudWatch metrics and dashboards",
+        "AWS X-Ray for distributed tracing",
+        "CloudWatch Logs for centralized logging",
+        "Bedrock runtime metrics",
+        "Custom LLM metrics",
+        "CloudWatch Alarms and SNS",
+        "CloudWatch Insights for analytics"
+      ],
+      "standard_tooling": "Amazon CloudWatch + AWS X-Ray + CloudWatch Logs + Amazon SNS + AWS Lambda",
+      "global_assumptions": [
+        "CloudWatch is configured",
+        "Alert routing is defined",
+        "On-call processes exist",
+        "Log retention requirements known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon CloudWatch + AWS X-Ray + CloudWatch Logs + Amazon SNS + AWS Lambda",
+          "deployment": "Standard AWS observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["AWS-native integration", "Pre-built dashboards"],
+          "cons": ["Basic dashboards"],
+          "assumptions": [
+            "Metrics well-defined",
+            "Alert thresholds known",
+            "Team has CloudWatch experience",
+            "Standard log retention"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon CloudWatch + AWS X-Ray + CloudWatch Logs + Amazon SNS + AWS Lambda",
+          "deployment": "Enterprise AWS observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Comprehensive coverage"],
+          "cons": ["Custom metrics needed"],
+          "assumptions": [
+            "Custom metric filters needed",
+            "Multiple dashboards required",
+            "Integration with ITSM tools",
+            "Cost tracking integration"
+          ],
+          "risk_factors": [
+            "CloudWatch costs",
+            "Alert fatigue",
+            "Logs Insights query limits",
+            "Data export requirements"
+          ],
+          "mitigation_strategies": [
+            "Log sampling strategy",
+            "Alert tuning process",
+            "Query optimization",
+            "Export automation"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon CloudWatch + AWS X-Ray + CloudWatch Logs + Amazon SNS + AWS Lambda",
+          "deployment": "Full enterprise observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Full AWS ecosystem visibility"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Cross-account observability",
+            "Custom LLM observability metrics",
+            "Real-time alerting SLAs",
+            "Multi-team dashboards",
+            "Compliance logging"
+          ],
+          "risk_factors": [
+            "CloudWatch cost explosion",
+            "Cross-account complexity",
+            "Custom metric cardinality",
+            "Multi-team coordination",
+            "Audit log requirements"
+          ],
+          "mitigation_strategies": [
+            "Log ingestion governance",
+            "Account architecture",
+            "Metric cardinality limits",
+            "Platform team setup",
+            "Audit log retention"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework with Amazon Bedrock Agents",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous AI agents using Amazon Bedrock Agents with action groups.",
+      "key_features": [
+        "Amazon Bedrock Agents orchestration",
+        "Action groups with Lambda functions",
+        "Knowledge base integration",
+        "Session management",
+        "Guardrails integration",
+        "Human-in-the-loop with return control"
+      ],
+      "standard_tooling": "Amazon Bedrock Agents + AWS Lambda + Amazon Bedrock Knowledge Bases + AWS Step Functions",
+      "global_assumptions": [
+        "Use cases for agents are defined",
+        "Lambda functions are available",
+        "Human oversight requirements clear",
+        "Agent boundaries established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock Agents + AWS Lambda + Amazon Bedrock Knowledge Bases + AWS Step Functions",
+          "deployment": "Bedrock Agents with standard actions",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["AWS-managed agents", "Native integration"],
+          "cons": ["Limited autonomy"],
+          "assumptions": [
+            "Agent use cases well-defined",
+            "Lambda actions ready",
+            "Safety guardrails established",
+            "Team has Bedrock experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock Agents + AWS Lambda + Amazon Bedrock Knowledge Bases + AWS Step Functions",
+          "deployment": "Enterprise agent platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Flexible agent framework"],
+          "cons": ["Safety complexity"],
+          "assumptions": [
+            "Custom action group development",
+            "Multiple agent configurations",
+            "Extensive safety testing",
+            "User acceptance testing"
+          ],
+          "risk_factors": [
+            "Agent reliability",
+            "Action group complexity",
+            "Safety guardrail effectiveness",
+            "Token consumption"
+          ],
+          "mitigation_strategies": [
+            "Agent evaluation framework",
+            "Action testing automation",
+            "Safety testing program",
+            "Cost controls"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock Agents + AWS Lambda + Amazon Bedrock Knowledge Bases + AWS Step Functions",
+          "deployment": "Full autonomous agent platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Full autonomy capability"],
+          "cons": ["High risk", "Extended timeline"],
+          "assumptions": [
+            "Novel agent architectures",
+            "Multi-agent coordination",
+            "Autonomous decision scope",
+            "Regulatory considerations",
+            "Organizational readiness"
+          ],
+          "risk_factors": [
+            "Agent safety and alignment",
+            "Unpredictable behavior",
+            "Multi-agent coordination",
+            "Tool misuse potential",
+            "Audit and explainability",
+            "Regulatory uncertainty",
+            "Cost runaway"
+          ],
+          "mitigation_strategies": [
+            "AI safety expert",
+            "Red teaming program",
+            "Graduated autonomy",
+            "Kill switch mechanisms",
+            "Comprehensive audit trails",
+            "Legal review",
+            "Cost limits"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Fine-tuning with Amazon Bedrock & SageMaker",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Infrastructure for fine-tuning models using Amazon Bedrock Custom Models and SageMaker.",
+      "key_features": [
+        "Amazon Bedrock Custom Model training",
+        "Continued pre-training and fine-tuning",
+        "SageMaker for custom model training",
+        "Hyperparameter optimization",
+        "Model registry with versioning",
+        "A/B deployment with SageMaker endpoints"
+      ],
+      "standard_tooling": "Amazon Bedrock Custom Models + Amazon SageMaker + Amazon S3 + AWS Lambda",
+      "global_assumptions": [
+        "Training data is available",
+        "SageMaker quotas available",
+        "Evaluation benchmarks defined",
+        "Model governance established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock Custom Models + Amazon SageMaker + Amazon S3 + AWS Lambda",
+          "deployment": "Bedrock Custom Models with SageMaker",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3800,
+          "complexity": "Complex",
+          "pros": ["AWS-managed fine-tuning"],
+          "cons": ["Limited model options"],
+          "assumptions": [
+            "Training data ready",
+            "Model for fine-tuning available",
+            "Evaluation criteria defined",
+            "Team has SageMaker experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock Custom Models + Amazon SageMaker + Amazon S3 + AWS Lambda",
+          "deployment": "Enterprise MLOps with SageMaker",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3800,
+          "complexity": "Complex",
+          "pros": ["Flexible customization"],
+          "cons": ["Data preparation effort"],
+          "assumptions": [
+            "Data curation required",
+            "Multiple fine-tuning experiments",
+            "Evaluation framework development",
+            "SageMaker Clarify for bias"
+          ],
+          "risk_factors": [
+            "Training data quality",
+            "Fine-tuning convergence",
+            "Compute cost management",
+            "Model evaluation alignment"
+          ],
+          "mitigation_strategies": [
+            "Data quality assessment",
+            "Experiment tracking",
+            "GPU quota management",
+            "Evaluation framework early"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock Custom Models + Amazon SageMaker + Amazon S3 + AWS Lambda",
+          "deployment": "Full model development platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3800,
+          "complexity": "Complex",
+          "pros": ["Full customization"],
+          "cons": ["High complexity", "Cost risk"],
+          "assumptions": [
+            "Large-scale data preparation",
+            "Multiple model experiments",
+            "Continuous improvement process",
+            "Complex model governance",
+            "Responsible AI compliance"
+          ],
+          "risk_factors": [
+            "Data availability and quality",
+            "Model degradation risk",
+            "Compute cost overruns",
+            "Evaluation validity",
+            "Model bias and fairness",
+            "IP concerns",
+            "Regulatory compliance"
+          ],
+          "mitigation_strategies": [
+            "Data strategy development",
+            "Model monitoring framework",
+            "Cost controls",
+            "Bias testing with Clarify",
+            "Legal review",
+            "Responsible AI assessment"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Evaluation Framework with SageMaker",
+      "domain": "Quality Assurance",
+      "phase": "Phase 2",
+      "description": "Comprehensive evaluation framework using Amazon SageMaker Model Monitor and custom evaluation pipelines.",
+      "key_features": [
+        "SageMaker Model Monitor for data quality",
+        "Custom evaluation pipelines",
+        "Bedrock model evaluation",
+        "Human evaluation integration",
+        "A/B testing with SageMaker",
+        "SageMaker Clarify for fairness"
+      ],
+      "standard_tooling": "Amazon SageMaker Model Monitor + SageMaker Clarify + AWS Lambda + Amazon QuickSight",
+      "global_assumptions": [
+        "Evaluation criteria defined",
+        "Ground truth data available",
+        "Human evaluators can be engaged",
+        "Quality standards established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon SageMaker Model Monitor + SageMaker Clarify + AWS Lambda + Amazon QuickSight",
+          "deployment": "SageMaker managed evaluation",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["AWS-native evaluation"],
+          "cons": ["Standard metrics only"],
+          "assumptions": [
+            "Built-in monitors sufficient",
+            "Test data available",
+            "Team understands evaluation",
+            "Thresholds established"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon SageMaker Model Monitor + SageMaker Clarify + AWS Lambda + Amazon QuickSight",
+          "deployment": "Enterprise evaluation platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["Comprehensive evaluation"],
+          "cons": ["Custom monitor development"],
+          "assumptions": [
+            "Custom monitors needed",
+            "Multiple evaluation dimensions",
+            "Human evaluation integration",
+            "Benchmark development"
+          ],
+          "risk_factors": [
+            "Custom monitor validity",
+            "Human evaluation scaling",
+            "Benchmark representativeness",
+            "Evaluation pipeline reliability"
+          ],
+          "mitigation_strategies": [
+            "Monitor validation study",
+            "Human eval process design",
+            "Benchmark curation",
+            "Pipeline monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon SageMaker Model Monitor + SageMaker Clarify + AWS Lambda + Amazon QuickSight",
+          "deployment": "Full evaluation platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["Full evaluation capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel evaluation approaches",
+            "Domain-specific metrics",
+            "Adversarial testing",
+            "Continuous evaluation",
+            "Responsible AI compliance"
+          ],
+          "risk_factors": [
+            "Evaluation metric validity",
+            "Ground truth availability",
+            "Evaluation cost at scale",
+            "Stakeholder disagreement",
+            "Adversarial robustness",
+            "Responsible AI requirements"
+          ],
+          "mitigation_strategies": [
+            "Evaluation research program",
+            "Ground truth curation",
+            "Evaluation budget",
+            "Quality standards workshop",
+            "Red team engagement",
+            "Responsible AI review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Content Safety with Bedrock Guardrails",
+      "domain": "Security & Governance",
+      "phase": "Phase 2",
+      "description": "Safety systems using Amazon Bedrock Guardrails and Amazon Comprehend for content moderation.",
+      "key_features": [
+        "Amazon Bedrock Guardrails",
+        "Content filters (hate, violence, sexual, misconduct)",
+        "Denied topics configuration",
+        "Word filters and regex patterns",
+        "PII detection with Amazon Comprehend",
+        "Contextual grounding checks",
+        "Custom guardrail policies"
+      ],
+      "standard_tooling": "Amazon Bedrock Guardrails + Amazon Comprehend + AWS Lambda + Amazon CloudWatch",
+      "global_assumptions": [
+        "Content policies are defined",
+        "PII types are identified",
+        "Risk tolerance is established",
+        "Escalation procedures exist"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock Guardrails + Amazon Comprehend + AWS Lambda + Amazon CloudWatch",
+          "deployment": "Standard Bedrock Guardrails",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["AWS-managed safety", "Configurable filters"],
+          "cons": ["Standard controls"],
+          "assumptions": [
+            "Default content filters sufficient",
+            "Standard PII patterns",
+            "Safety thresholds defined",
+            "Team understands Guardrails"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock Guardrails + Amazon Comprehend + AWS Lambda + Amazon CloudWatch",
+          "deployment": "Enterprise content safety",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Comprehensive safety"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Custom denied topics",
+            "Domain-specific word filters",
+            "Multi-language support",
+            "Integration with workflows"
+          ],
+          "risk_factors": [
+            "Policy definition challenges",
+            "False positive management",
+            "Latency impact",
+            "Custom entity development"
+          ],
+          "mitigation_strategies": [
+            "Policy workshop series",
+            "FP/FN tuning process",
+            "Latency budgeting",
+            "Custom entity POC"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock Guardrails + Amazon Comprehend + AWS Lambda + Amazon CloudWatch",
+          "deployment": "Full compliance content safety",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Full protection"],
+          "cons": ["High complexity", "Performance trade-offs"],
+          "assumptions": [
+            "Novel attack vectors",
+            "Complex regulatory requirements",
+            "Multi-jurisdiction compliance",
+            "Zero-tolerance content types",
+            "Real-time detection requirements"
+          ],
+          "risk_factors": [
+            "Jailbreak vulnerability",
+            "Regulatory non-compliance",
+            "Reputational damage",
+            "False positive friction",
+            "Novel attack vectors",
+            "Multi-language gaps"
+          ],
+          "mitigation_strategies": [
+            "AI security expert",
+            "Continuous red teaming",
+            "Regulatory consultation",
+            "Crisis response planning",
+            "User feedback integration",
+            "Academic partnership"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Knowledge Graph with Amazon Neptune",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Graph-based knowledge representation using Amazon Neptune for enhanced reasoning.",
+      "key_features": [
+        "Amazon Neptune for graph storage",
+        "Entity extraction with Amazon Comprehend",
+        "Gremlin and SPARQL query support",
+        "Integration with RAG pipelines",
+        "Neptune ML for predictions",
+        "Serverless and provisioned options"
+      ],
+      "standard_tooling": "Amazon Neptune + Amazon Comprehend + AWS Lambda + Amazon Bedrock",
+      "global_assumptions": [
+        "Domain ontology is defined",
+        "Entity types are identified",
+        "Relationship patterns are understood",
+        "Graph use cases are clear"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Neptune + Amazon Comprehend + AWS Lambda + Amazon Bedrock",
+          "deployment": "Neptune serverless",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["AWS-managed graph", "Auto-scaling"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Ontology is established",
+            "Entity extraction is accurate",
+            "Query patterns are defined",
+            "Team has graph experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Neptune + Amazon Comprehend + AWS Lambda + Amazon Bedrock",
+          "deployment": "Neptune provisioned",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Rich knowledge representation"],
+          "cons": ["Ontology development effort"],
+          "assumptions": [
+            "Ontology needs development",
+            "Custom entity extraction",
+            "Multiple data sources",
+            "Query optimization needed"
+          ],
+          "risk_factors": [
+            "Ontology complexity",
+            "Entity extraction accuracy",
+            "I/O consumption for traversals",
+            "Graph partition strategy"
+          ],
+          "mitigation_strategies": [
+            "Ontology workshops",
+            "NER model evaluation",
+            "I/O optimization",
+            "Query design patterns"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Neptune + Amazon Comprehend + AWS Lambda + Amazon Bedrock",
+          "deployment": "Enterprise knowledge platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Full knowledge capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Novel ontology required",
+            "Complex multi-domain integration",
+            "Real-time graph updates",
+            "Reasoning capabilities",
+            "Large-scale graph"
+          ],
+          "risk_factors": [
+            "Ontology design complexity",
+            "Entity disambiguation",
+            "Graph scale management",
+            "Reasoning accuracy",
+            "Data freshness",
+            "Cross-partition queries",
+            "Expert knowledge capture"
+          ],
+          "mitigation_strategies": [
+            "Ontology expert engagement",
+            "Iterative development",
+            "Graph scale testing",
+            "Reasoning validation",
+            "Incremental integration",
+            "Query optimization program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Multi-Modal with Amazon Bedrock",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Processing and generation across multiple modalities using Amazon Bedrock multi-modal models and AWS AI services.",
+      "key_features": [
+        "Amazon Bedrock Claude vision capabilities",
+        "Amazon Rekognition for image analysis",
+        "Amazon Transcribe for audio",
+        "Amazon Polly for speech synthesis",
+        "Cross-modal search with OpenSearch",
+        "Multi-modal RAG integration"
+      ],
+      "standard_tooling": "Amazon Bedrock (Claude) + Amazon Rekognition + Amazon Transcribe + Amazon Polly + Amazon OpenSearch",
+      "global_assumptions": [
+        "Modality requirements are defined",
+        "AWS quotas are available",
+        "Model selection is complete",
+        "Use cases are validated"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon Bedrock (Claude) + Amazon Rekognition + Amazon Transcribe + Amazon Polly + Amazon OpenSearch",
+          "deployment": "AWS managed services",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4400,
+          "complexity": "Complex",
+          "pros": ["AWS-integrated multi-modal"],
+          "cons": ["Limited modalities"],
+          "assumptions": [
+            "Single primary modality focus",
+            "Standard AWS AI models",
+            "Team has AWS AI experience",
+            "Infrastructure is ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon Bedrock (Claude) + Amazon Rekognition + Amazon Transcribe + Amazon Polly + Amazon OpenSearch",
+          "deployment": "Enterprise multi-modal platform",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4400,
+          "complexity": "Complex",
+          "pros": ["Multiple modality support"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Multiple modalities needed",
+            "Custom model configurations",
+            "Cross-modal integration",
+            "Performance optimization"
+          ],
+          "risk_factors": [
+            "Model selection uncertainty",
+            "Cross-modal alignment",
+            "Cost management",
+            "Latency requirements"
+          ],
+          "mitigation_strategies": [
+            "Model evaluation framework",
+            "Integration POC",
+            "Cost monitoring",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon Bedrock (Claude) + Amazon Rekognition + Amazon Transcribe + Amazon Polly + Amazon OpenSearch",
+          "deployment": "Full multi-modal platform",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4400,
+          "complexity": "Complex",
+          "pros": ["Full modality coverage"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "All modalities required",
+            "Novel cross-modal capabilities",
+            "Real-time processing",
+            "Large-scale content",
+            "Custom model development"
+          ],
+          "risk_factors": [
+            "Technology maturity",
+            "Model quality variance",
+            "Cost management",
+            "Content safety multi-modal",
+            "Cross-modal coherence",
+            "Latency at scale",
+            "Legal/copyright"
+          ],
+          "mitigation_strategies": [
+            "Modality prioritization",
+            "Model evaluation",
+            "Cost controls",
+            "Multi-modal safety",
+            "Quality evaluation",
+            "Performance optimization",
+            "Legal review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Real-time with Amazon Kinesis & API Gateway",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "Real-time event processing and streaming using Amazon Kinesis and API Gateway WebSockets.",
+      "key_features": [
+        "Amazon API Gateway WebSocket APIs",
+        "Amazon Kinesis Data Streams",
+        "Amazon EventBridge for event routing",
+        "Server-sent events with Lambda",
+        "Real-time LLM response streaming",
+        "Kinesis Data Firehose for delivery"
+      ],
+      "standard_tooling": "Amazon API Gateway + Amazon Kinesis + Amazon EventBridge + AWS Lambda",
+      "global_assumptions": [
+        "Real-time requirements are defined",
+        "Latency SLAs are established",
+        "Event patterns are understood",
+        "Scale requirements are known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon API Gateway + Amazon Kinesis + Amazon EventBridge + AWS Lambda",
+          "deployment": "Standard AWS real-time deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["AWS-managed real-time"],
+          "cons": ["Standard scale only"],
+          "assumptions": [
+            "Event patterns are standard",
+            "Scale is predictable",
+            "Team has AWS experience",
+            "Latency requirements achievable"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon API Gateway + Amazon Kinesis + Amazon EventBridge + AWS Lambda",
+          "deployment": "Enterprise real-time platform",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Robust streaming"],
+          "cons": ["Operational complexity"],
+          "assumptions": [
+            "Custom event patterns",
+            "Variable scale requirements",
+            "Multiple consumer types",
+            "Monitoring integration"
+          ],
+          "risk_factors": [
+            "Shard management",
+            "Consumer lag",
+            "WebSocket connection management",
+            "Monitoring gaps"
+          ],
+          "mitigation_strategies": [
+            "Event design workshop",
+            "Load testing",
+            "Connection management design",
+            "Monitoring strategy"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon API Gateway + Amazon Kinesis + Amazon EventBridge + AWS Lambda",
+          "deployment": "Full real-time platform",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Full real-time capability"],
+          "cons": ["High complexity", "Operational burden"],
+          "assumptions": [
+            "Complex event processing",
+            "Extreme low latency",
+            "Global distribution",
+            "High availability",
+            "Complex failure scenarios"
+          ],
+          "risk_factors": [
+            "Latency SLA achievement",
+            "Global consistency",
+            "Shard hot spots",
+            "Message loss",
+            "Consumer scalability",
+            "Operational complexity",
+            "Cost at scale"
+          ],
+          "mitigation_strategies": [
+            "Latency budget analysis",
+            "Multi-region architecture",
+            "Shard strategy design",
+            "Message delivery design",
+            "Consumer scaling",
+            "Operational runbooks",
+            "Cost modeling"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Model Serving with SageMaker Endpoints",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "High-performance model serving using Amazon SageMaker real-time and serverless endpoints.",
+      "key_features": [
+        "SageMaker real-time endpoints",
+        "SageMaker serverless inference",
+        "Auto-scaling with CloudWatch metrics",
+        "Shadow deployment for testing",
+        "Model monitoring integration",
+        "Multi-model endpoints"
+      ],
+      "standard_tooling": "Amazon SageMaker Endpoints + AWS Lambda + Amazon CloudWatch + AWS Application Auto Scaling",
+      "global_assumptions": [
+        "Model serving requirements are defined",
+        "Compute quotas are available",
+        "Latency/throughput targets are set",
+        "Model formats are compatible"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon SageMaker Endpoints + AWS Lambda + Amazon CloudWatch + AWS Application Auto Scaling",
+          "deployment": "SageMaker managed endpoints",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5400,
+          "complexity": "Complex",
+          "pros": ["AWS-managed serving"],
+          "cons": ["Standard optimization"],
+          "assumptions": [
+            "Model formats supported",
+            "Standard optimization sufficient",
+            "Team has SageMaker experience",
+            "Compute allocation available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon SageMaker Endpoints + AWS Lambda + Amazon CloudWatch + AWS Application Auto Scaling",
+          "deployment": "Optimized SageMaker endpoints",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5400,
+          "complexity": "Complex",
+          "pros": ["Optimized performance"],
+          "cons": ["Tuning complexity"],
+          "assumptions": [
+            "Custom optimization needed",
+            "Multiple model types",
+            "Auto-scaling requirements",
+            "Cost optimization focus"
+          ],
+          "risk_factors": [
+            "Optimization complexity",
+            "Model compatibility",
+            "Instance utilization",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Performance benchmarking",
+            "Model compatibility testing",
+            "Utilization monitoring",
+            "Cost tracking"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon SageMaker Endpoints + AWS Lambda + Amazon CloudWatch + AWS Application Auto Scaling",
+          "deployment": "High-performance inference platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5400,
+          "complexity": "Complex",
+          "pros": ["Maximum performance"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "Extreme latency requirements",
+            "Maximum compute efficiency",
+            "Custom optimization",
+            "Global scale deployment",
+            "Cost is critical constraint"
+          ],
+          "risk_factors": [
+            "Latency targets at scale",
+            "GPU/Inf supply and cost",
+            "Model serving stability",
+            "Auto-scaling responsiveness",
+            "Multi-region complexity",
+            "Cost optimization pressure",
+            "Technology evolution"
+          ],
+          "mitigation_strategies": [
+            "Latency budget with margin",
+            "Capacity procurement strategy",
+            "Stability testing",
+            "Scaling pattern analysis",
+            "Multi-region architecture",
+            "Cost optimization roadmap",
+            "Technology watch"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Privacy with AWS Clean Rooms & Nitro Enclaves",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Privacy-preserving ML using AWS Clean Rooms for collaboration and Nitro Enclaves for secure computation.",
+      "key_features": [
+        "AWS Clean Rooms for data collaboration",
+        "AWS Nitro Enclaves for secure processing",
+        "Differential privacy implementations",
+        "Cryptographic computing patterns",
+        "Data clean room analysis",
+        "Compliance certification support"
+      ],
+      "standard_tooling": "AWS Clean Rooms + AWS Nitro Enclaves + Amazon SageMaker + AWS KMS",
+      "global_assumptions": [
+        "Privacy requirements are defined",
+        "Clean Rooms availability confirmed",
+        "Compliance requirements are known",
+        "Data sensitivity classification exists"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "AWS Clean Rooms + AWS Nitro Enclaves + Amazon SageMaker + AWS KMS",
+          "deployment": "Standard privacy-preserving setup",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3400,
+          "complexity": "Complex",
+          "pros": ["AWS-supported privacy"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Privacy requirements are clear",
+            "Single use case focus",
+            "Team has AWS security experience",
+            "Compliance is standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "AWS Clean Rooms + AWS Nitro Enclaves + Amazon SageMaker + AWS KMS",
+          "deployment": "Enterprise privacy platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3400,
+          "complexity": "Complex",
+          "pros": ["Strong privacy controls"],
+          "cons": ["Implementation complexity"],
+          "assumptions": [
+            "Multiple privacy techniques",
+            "Cross-organization collaboration",
+            "Compliance certification needed",
+            "Performance trade-offs"
+          ],
+          "risk_factors": [
+            "Privacy guarantee validation",
+            "Performance impact",
+            "Compliance certification",
+            "Technology maturity"
+          ],
+          "mitigation_strategies": [
+            "Privacy audit program",
+            "Performance benchmarking",
+            "Compliance expert engagement",
+            "POC with real workloads"
+          ]
+        },
+        "high_risk": {
+          "tools": "AWS Clean Rooms + AWS Nitro Enclaves + Amazon SageMaker + AWS KMS",
+          "deployment": "Full privacy-preserving platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3400,
+          "complexity": "Complex",
+          "pros": ["Maximum privacy protection"],
+          "cons": ["Very high complexity", "Research-adjacent"],
+          "assumptions": [
+            "Novel privacy requirements",
+            "Multi-party computation",
+            "International compliance",
+            "Adversarial threat model",
+            "Research-level techniques"
+          ],
+          "risk_factors": [
+            "Privacy guarantee strength",
+            "Technology maturity",
+            "Multi-party coordination",
+            "Regulatory interpretation",
+            "Model utility degradation",
+            "Cross-border data flows",
+            "Audit and verification"
+          ],
+          "mitigation_strategies": [
+            "Privacy research partnership",
+            "Technology assessment",
+            "Legal framework",
+            "Regulatory engagement",
+            "Utility-privacy analysis",
+            "Compliance review",
+            "Third-party audit"
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Continuous Learning with SageMaker Pipelines",
+      "domain": "Operations",
+      "phase": "Phase 3",
+      "description": "Systems for continuous model improvement using Amazon SageMaker Pipelines and Model Monitor.",
+      "key_features": [
+        "SageMaker Model Monitor for data drift",
+        "SageMaker Pipelines for retraining",
+        "Automated model registration",
+        "Feedback collection with Kinesis",
+        "A/B testing with endpoint variants",
+        "MLflow integration"
+      ],
+      "standard_tooling": "Amazon SageMaker Pipelines + SageMaker Model Monitor + Amazon Kinesis + AWS Step Functions",
+      "global_assumptions": [
+        "Feedback collection is feasible",
+        "Retraining triggers are defined",
+        "Model governance is established",
+        "Data pipeline exists"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Amazon SageMaker Pipelines + SageMaker Model Monitor + Amazon Kinesis + AWS Step Functions",
+          "deployment": "Standard SageMaker continuous learning",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1900,
+          "complexity": "Complex",
+          "pros": ["SageMaker integration"],
+          "cons": ["Manual intervention needed"],
+          "assumptions": [
+            "Feedback loops established",
+            "Retraining is periodic",
+            "Team has SageMaker experience",
+            "Data quality is good"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Amazon SageMaker Pipelines + SageMaker Model Monitor + Amazon Kinesis + AWS Step Functions",
+          "deployment": "Enterprise continuous learning",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1900,
+          "complexity": "Complex",
+          "pros": ["Automated improvement"],
+          "cons": ["Pipeline complexity"],
+          "assumptions": [
+            "Automated retraining needed",
+            "Drift detection setup",
+            "Multiple feedback sources",
+            "A/B testing required"
+          ],
+          "risk_factors": [
+            "Drift detection accuracy",
+            "Pipeline reliability",
+            "Feedback quality",
+            "A/B test validity"
+          ],
+          "mitigation_strategies": [
+            "Drift threshold tuning",
+            "Pipeline monitoring",
+            "Feedback validation",
+            "A/B test design review"
+          ]
+        },
+        "high_risk": {
+          "tools": "Amazon SageMaker Pipelines + SageMaker Model Monitor + Amazon Kinesis + AWS Step Functions",
+          "deployment": "Full autonomous learning platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1900,
+          "complexity": "Complex",
+          "pros": ["Fully autonomous improvement"],
+          "cons": ["High complexity", "Risk of degradation"],
+          "assumptions": [
+            "Fully automated retraining",
+            "Real-time drift response",
+            "Complex feedback integration",
+            "Autonomous deployment",
+            "Multi-model coordination"
+          ],
+          "risk_factors": [
+            "Model degradation risk",
+            "Feedback manipulation",
+            "Autonomous deployment safety",
+            "Data quality drift",
+            "Concept drift detection",
+            "Retraining costs",
+            "A/B test interference",
+            "Governance and audit"
+          ],
+          "mitigation_strategies": [
+            "Model quality gates",
+            "Feedback validation",
+            "Staged deployment",
+            "Data quality monitoring",
+            "Drift detection ensemble",
+            "Cost controls",
+            "A/B test isolation",
+            "Audit trail"
+          ]
+        }
+      }
+    }
+  ]
+}

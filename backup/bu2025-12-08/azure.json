@@ -1,0 +1,1168 @@
+
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1200,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 800,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 850,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 900,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 700,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 650,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 950,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 800,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.082,
+    "storage_gb_month": 0.020,
+    "vector_db_gb_month": 0.16,
+    "llm_input_default": 2.50,
+    "llm_output_default": 10.00,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 16,
+    "security_assessment_days": 9,
+    "compliance_documentation_days": 5,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 26,
+      "Phase 2": 21,
+      "Phase 3": 26
+    }
+  },
+  
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [1000000, 4000000, 10000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [0, 150000, 500000]
+  },
+  
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "End-to-end orchestration managing retrieval, ranking, prompt assembly, and generation with intelligent fallbacks on Azure.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query to retrieve to rerank to generate)",
+        "Hybrid search orchestration (vector + keyword fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery",
+        "Request/response validation and transformation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + Azure Functions + API Management + Cosmos DB",
+          "deployment": "Serverless Azure (Functions + managed services)",
+          "base_effort_days": 76,
+          "roles": {
+            "ML Engineer": 43,
+            "Backend Developer": 23,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 820,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Azure native", "Auto-scaling", "Consumption-based pricing"],
+          "cons": ["Custom orchestration", "Cold starts", "OSS approval needed", "Function limits"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI + Logic Apps + Functions + Cosmos DB",
+          "deployment": "Fully managed Azure services",
+          "base_effort_days": 63,
+          "roles": {
+            "ML Engineer": 36,
+            "Backend Developer": 17,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1250,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Enterprise support", "Native integration", "Visual workflows"],
+          "cons": ["Moderate cost", "Some custom code required", "Logic Apps complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI Service + AI Studio + Prompt Flow",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 48,
+          "roles": {
+            "ML Engineer": 29,
+            "Platform Engineer": 14,
+            "Backend Developer": 5
+          },
+          "annual_license_gbp": 65000,
+          "base_monthly_infra_gbp": 2300,
+          "complexity": "Simple",
+          "pros": ["Fastest deployment", "Full Microsoft support", "Integrated governance", "Low code", "Prompt Flow visual designer"],
+          "cons": ["Highest cost", "Azure lock-in", "Less flexibility", "Premium pricing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain (requires approval)"],
+      "scaling_notes": "Azure Functions scales 0 to 200 instances per plan. Cost scales with request volume and Azure OpenAI usage. Logic Apps: $0.000125 per action."
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "domain": "Data Layer",
+      "phase": "Phase 1",
+      "description": "Automated pipeline for multi-format document processing, text extraction, and intelligent chunking on Azure.",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, images with OCR)",
+        "Semantic chunking with overlap and boundary detection",
+        "Metadata enrichment (source, timestamp, permissions)",
+        "Data quality validation and monitoring",
+        "Incremental updates and versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Blob Storage + Functions + Form Recognizer + Custom Python",
+          "deployment": "Azure serverless",
+          "base_effort_days": 50,
+          "roles": {
+            "Data Engineer": 29,
+            "ML Engineer": 15,
+            "Platform Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 580,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Excellent OCR (Form Recognizer)", "Serverless scaling", "Blob integration"],
+          "cons": ["Custom chunking logic", "Manual tuning needed", "Form Recognizer costs"]
+        },
+        "Balanced": {
+          "tools": "Form Recognizer + Functions + Data Factory + Unstructured.io API",
+          "deployment": "Managed Azure + third-party API",
+          "base_effort_days": 40,
+          "roles": {
+            "Data Engineer": 23,
+            "ML Engineer": 12,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 16000,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Best-in-class parsing", "Handles complex documents", "Proven patterns", "Data Factory ETL"],
+          "cons": ["Third-party dependency", "API costs", "Data Factory learning curve"]
+        },
+        "Best-in-Class": {
+          "tools": "Form Recognizer + AI Document Intelligence + Data Factory + Azure OpenAI",
+          "deployment": "Fully managed Azure Enterprise",
+          "base_effort_days": 36,
+          "roles": {
+            "Data Engineer": 18,
+            "ML Engineer": 12,
+            "Platform Engineer": 6
+          },
+          "annual_license_gbp": 32000,
+          "base_monthly_infra_gbp": 1580,
+          "complexity": "Medium",
+          "pros": ["Enterprise SLA", "Advanced OCR + AI", "Compliance features", "Azure OpenAI integration"],
+          "cons": ["Highest cost", "Requires enterprise agreement", "Complex setup"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["Unstructured.io (requires approval)", "LangChain text splitters"],
+      "scaling_notes": "Form Recognizer: $1.50 per 1000 pages. Blob storage grows 1.5x raw size. Data Factory: $1 per 1K activities."
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "High-performance vector database with approximate nearest neighbor search for semantic retrieval on Azure.",
+      "key_features": [
+        "Sub-100ms p95 latency for similarity search",
+        "Metadata filtering and multi-tenancy",
+        "Real-time indexing and updates",
+        "Backup, replication, and disaster recovery",
+        "Integration with keyword search (hybrid)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure Cognitive Search (vector search)",
+          "deployment": "Fully managed Azure",
+          "base_effort_days": 36,
+          "roles": {
+            "ML Engineer": 17,
+            "Data Engineer": 12,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1050,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Azure native", "Hybrid search built-in", "Excellent performance"],
+          "cons": ["Higher base cost", "Tier-based pricing", "Storage limits per tier"]
+        },
+        "Balanced": {
+          "tools": "Azure Database for PostgreSQL + pgvector",
+          "deployment": "Managed Azure database",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 15,
+            "Data Engineer": 10,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 920,
+          "complexity": "Medium",
+          "pros": ["Mature platform", "SQL interface", "Cost effective", "Excellent Azure integration"],
+          "cons": ["Manual index tuning", "Scaling complexity", "Performance tuning needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Cognitive Search (Premium) + Azure OpenAI",
+          "deployment": "Fully managed with acceleration",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 14,
+            "Data Engineer": 8,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3050,
+          "complexity": "Simple",
+          "pros": ["Best performance", "Enterprise SLA", "Azure OpenAI native", "Full compliance", "Semantic ranking"],
+          "cons": ["Highest cost", "Premium tier required", "Less control"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Cognitive Search: Standard tier approx $1050/month. Premium tier approx $3050/month. Query cost: included in tier. PostgreSQL: GP_Gen5_8vCore approx $920/month."
+    },
+    {
+      "id": 4,
+      "name": "Embedding Service",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "Scalable embedding generation service with batching, caching, and multi-model support on Azure.",
+      "key_features": [
+        "Multi-model support (text, code, multilingual)",
+        "Automatic batching and rate limiting",
+        "Embedding cache for cost optimization",
+        "Model versioning and A/B testing",
+        "Usage tracking and cost allocation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure OpenAI Embeddings (text-embedding-ada-002)",
+          "deployment": "Fully managed API",
+          "base_effort_days": 18,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Approved", "Multilingual", "Auto-scaling", "Simple integration"],
+          "cons": ["API costs scale with volume", "Limited model options", "Azure OpenAI dependency"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI Embeddings + Redis Cache",
+          "deployment": "Managed with caching layer",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 620,
+          "complexity": "Simple",
+          "pros": ["Cost optimized", "Reduced latency", "Cache hits save 60-70%", "Redis managed"],
+          "cons": ["Cache management overhead", "Redis costs", "Moderate complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI Embeddings + Multi-model routing + Advanced cache + Front Door",
+          "deployment": "Enterprise with optimization",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 8,
+            "Platform Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Best cost optimization", "Multi-model support", "CDN acceleration", "Advanced analytics"],
+          "cons": ["Higher complexity", "More maintenance", "Front Door config"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Azure OpenAI Embeddings: $0.10 per 1M tokens (approx $0.0001 per embedding). 10K docs/day x 2K tokens = 600M tokens/month = $60/month base. Caching reduces by 60-70%."
+    },
+    {
+      "id": 5,
+      "name": "Model Selection Gateway",
+      "domain": "Serving & Governance",
+      "phase": "Phase 1",
+      "description": "Unified gateway for multi-provider LLM access with intelligent routing, fallbacks, and cost optimization on Azure.",
+      "key_features": [
+        "Multi-provider routing (Azure OpenAI, Anthropic, OpenAI)",
+        "Intelligent model selection based on cost/latency/capability",
+        "Automatic fallback chains",
+        "Rate limiting and quota management",
+        "Usage analytics and cost tracking"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Functions + API Management + Azure OpenAI",
+          "deployment": "Serverless Azure",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 15,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 530,
+          "complexity": "Medium",
+          "pros": ["Approved stack", "Flexible routing", "Cost effective", "Serverless scaling"],
+          "cons": ["Custom routing logic", "Manual provider integration", "Cold starts"]
+        },
+        "Balanced": {
+          "tools": "API Management + Functions + Azure OpenAI + Application Insights",
+          "deployment": "Managed Azure with monitoring",
+          "base_effort_days": 31,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 11,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 820,
+          "complexity": "Medium",
+          "pros": ["Good features", "Advanced analytics", "Policy enforcement", "Approved"],
+          "cons": ["Moderate cost", "API Management tiers", "Custom code needed"]
+        },
+        "Best-in-Class": {
+          "tools": "API Management Premium + Azure OpenAI + Application Gateway + Monitor",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 27,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 9,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1350,
+          "complexity": "Medium",
+          "pros": ["Full governance", "Best monitoring", "Compliance ready", "Multi-region support"],
+          "cons": ["Highest cost", "Premium tier required", "Complex setup"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "API Management: Consumption tier $3.50 per million calls. Developer tier $50/month. Standard tier $700/month. 1M requests/month = $3.5K-$4K/month. Intelligent routing reduces LLM costs 25-35%."
+    },
+    {
+      "id": 6,
+      "name": "Prompt Library",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "Centralized prompt template repository with versioning, testing, and optimization capabilities on Azure.",
+      "key_features": [
+        "Template versioning with Git integration",
+        "Variable substitution and validation",
+        "Few-shot example management",
+        "A/B testing framework",
+        "Performance analytics and optimization"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Blob Storage + Cosmos DB + Jinja2 + DevOps Pipelines",
+          "deployment": "Azure-native",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 19,
+            "Backend Developer": 10,
+            "DevOps Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 210,
+          "complexity": "Simple",
+          "pros": ["Simple", "Approved stack", "Version controlled", "Very low cost"],
+          "cons": ["Basic features", "Custom UI needed", "Manual optimization"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI Prompt Management + Cosmos DB + LangChain",
+          "deployment": "Managed Azure + framework",
+          "base_effort_days": 23,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 7,
+            "DevOps Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 320,
+          "complexity": "Simple",
+          "pros": ["Native Azure", "Good features", "Community support", "A/B testing"],
+          "cons": ["OSS approval for LangChain", "Moderate cost"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure AI Studio + Prompt Flow + Application Insights",
+          "deployment": "Fully managed",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 4,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 460,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Visual designer", "Native analytics", "Enterprise support"],
+          "cons": ["Higher cost", "Less flexibility", "Azure OpenAI dependency"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain (requires approval)"],
+      "scaling_notes": "Library: 50 templates (Year 1) to 300 (Year 3). Blob: $0.020/GB. Cosmos DB: $0.25/GB. Optimized prompts reduce token usage 20-30%."
+    },
+    {
+      "id": 7,
+      "name": "Reranker",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 2",
+      "description": "Advanced reranking service using cross-encoders and LLM scoring to improve retrieval relevance on Azure.",
+      "key_features": [
+        "Cross-encoder reranking models",
+        "LLM-as-judge scoring option",
+        "Configurable rerank depth",
+        "Score fusion strategies",
+        "Quality evaluation and A/B testing"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure ML + Custom cross-encoder (Sentence-Transformers)",
+          "deployment": "Hybrid (managed + custom model)",
+          "base_effort_days": 31,
+          "roles": {
+            "ML Engineer": 20,
+            "MLOps Engineer": 8,
+            "Platform Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 430,
+          "complexity": "Medium",
+          "pros": ["Cost effective", "Good quality", "Customizable", "Azure ML managed"],
+          "cons": ["Model management overhead", "OSS approval needed", "Endpoint costs"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI + Custom LLM reranker + Azure ML",
+          "deployment": "Fully managed + custom",
+          "base_effort_days": 24,
+          "roles": {
+            "ML Engineer": 15,
+            "MLOps Engineer": 8,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Best of both worlds", "High quality", "Flexible", "Azure OpenAI integration"],
+          "cons": ["Moderate cost", "Some custom code", "Dual systems"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI + GPT-4 for reranking + Cognitive Search semantic ranking",
+          "deployment": "Fully managed",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 14,
+            "MLOps Engineer": 5,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1150,
+          "complexity": "Medium",
+          "pros": ["Best accuracy", "Fully managed", "Enterprise SLA", "Native integration"],
+          "cons": ["Highest cost", "API usage costs", "Cognitive Search Premium required"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["Sentence-Transformers (requires approval)"],
+      "scaling_notes": "Reranking: 30-40% of queries. Adds 200-400ms latency. Improves relevance 15-25%. Azure ML: Standard_DS3_v2 approx $430/month. Azure OpenAI reranking: approx $3 per 1K requests."
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous agents with tool use, planning, memory, and safety controls on Azure.",
+      "key_features": [
+        "Tool/function calling with validation",
+        "Planning and reasoning (ReAct patterns)",
+        "Conversational memory management",
+        "Safety guardrails and sandboxes",
+        "Human-in-the-loop workflows"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Azure OpenAI + Functions + Cosmos DB",
+          "deployment": "Serverless Azure + OSS",
+          "base_effort_days": 65,
+          "roles": {
+            "ML Engineer": 40,
+            "Backend Developer": 17,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 770,
+          "complexity": "Complex",
+          "pros": ["Flexible", "Community support", "Cost effective", "Serverless scaling"],
+          "cons": ["OSS approval needed", "Complex development", "High maintenance", "Cold starts"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI Assistants + Logic Apps + Functions + Cosmos DB",
+          "deployment": "Managed + custom extensions",
+          "base_effort_days": 52,
+          "roles": {
+            "ML Engineer": 30,
+            "Backend Developer": 15,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1150,
+          "complexity": "Complex",
+          "pros": ["Faster development", "Native Azure", "Good support", "Proven patterns"],
+          "cons": ["Moderate cost", "Some custom code needed", "Logic Apps complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI Assistants + AI Studio + Prompt Flow",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 44,
+          "roles": {
+            "ML Engineer": 25,
+            "Backend Developer": 12,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1920,
+          "complexity": "Medium",
+          "pros": ["Fastest deployment", "Full support", "Integrated governance", "Visual designer"],
+          "cons": ["Highest cost", "Less flexibility", "Azure lock-in"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)", "LangChain"],
+      "scaling_notes": "Agent workflows: 0 (Phase 1) to 150K/month (Phase 2) to 500K/month (Phase 3). Avg 8 LLM calls per workflow. Azure OpenAI Assistants: $0.03 per assistant session."
+    },
+    {
+      "id": 9,
+      "name": "Knowledge Graph",
+      "domain": "Data Storage & Reasoning",
+      "phase": "Phase 2",
+      "description": "Graph database for entities, relationships, and structured knowledge representation on Azure.",
+      "key_features": [
+        "Entity and relationship extraction",
+        "Ontology management",
+        "Graph traversal and pattern matching",
+        "Integration with vector search",
+        "Graph algorithms (PageRank, community detection)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cosmos DB (Gremlin API) + Functions + Blob Storage",
+          "deployment": "Managed Azure",
+          "base_effort_days": 56,
+          "roles": {
+            "ML Engineer": 21,
+            "Data Engineer": 25,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1050,
+          "complexity": "Complex",
+          "pros": ["Fully managed", "Global distribution", "Gremlin support", "Azure native"],
+          "cons": ["RU-based pricing complexity", "Learning curve", "Cost at scale"]
+        },
+        "Balanced": {
+          "tools": "Cosmos DB (Gremlin) + Azure OpenAI + Data Factory",
+          "deployment": "Managed Azure",
+          "base_effort_days": 52,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 23,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1750,
+          "complexity": "Complex",
+          "pros": ["Better performance", "Predictable costs", "Good integration", "Enterprise support"],
+          "cons": ["Higher cost", "Manual scaling", "Provisioned throughput"]
+        },
+        "Best-in-Class": {
+          "tools": "Cosmos DB (Gremlin) + Azure OpenAI + Synapse Analytics + Power BI",
+          "deployment": "Fully managed Azure analytics",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 24,
+            "Data Engineer": 25,
+            "Platform Engineer": 11
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2700,
+          "complexity": "Complex",
+          "pros": ["Best analytics", "Fast queries", "Unified platform", "Power BI dashboards"],
+          "cons": ["Highest cost", "Synapse complexity", "Multiple services"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Year 2: 500K nodes, 2M edges. Year 3: 2M nodes, 10M edges. Cosmos DB: 10K RU/s approx $1050/month. Provisioned: 40K RU/s approx $1750/month."
+    },
+    {
+      "id": 10,
+      "name": "Control, Observability & Monitoring",
+      "domain": "Governance",
+      "phase": "Phase 2",
+      "description": "Comprehensive observability covering metrics, logs, traces, quality evaluation, and cost tracking on Azure.",
+      "key_features": [
+        "Distributed tracing (full request lifecycle)",
+        "Quality metrics (relevance, hallucination, safety)",
+        "Cost tracking and attribution",
+        "Performance monitoring (latency, throughput, errors)",
+        "Alerting and incident management"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure Monitor + Application Insights + Log Analytics + Custom dashboards",
+          "deployment": "Azure native",
+          "base_effort_days": 38,
+          "roles": {
+            "MLOps Engineer": 22,
+            "DevOps Engineer": 15,
+            "ML Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 620,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Native Azure", "Comprehensive", "Good integration"],
+          "cons": ["Custom quality evaluation", "Manual dashboard setup", "Log Analytics costs"]
+        },
+        "Balanced": {
+          "tools": "Azure Monitor + Application Insights + Power BI + Custom LLM eval",
+          "deployment": "Azure + BI layer",
+          "base_effort_days": 35,
+          "roles": {
+            "MLOps Engineer": 18,
+            "DevOps Engineer": 14,
+            "ML Engineer": 3
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 1050,
+          "complexity": "Medium",
+          "pros": ["Enterprise dashboards", "Advanced analytics", "Power BI approved", "Good visualization"],
+          "cons": ["Higher cost", "Power BI licensing", "Custom evaluation logic"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Monitor + Application Insights + Azure OpenAI Evaluation + Power BI + Grafana",
+          "deployment": "Fully managed Azure enterprise",
+          "base_effort_days": 31,
+          "roles": {
+            "MLOps Engineer": 16,
+            "DevOps Engineer": 11,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 55000,
+          "base_monthly_infra_gbp": 1820,
+          "complexity": "Medium",
+          "pros": ["Full native integration", "Model evaluation built-in", "Best dashboards", "Grafana for advanced viz"],
+          "cons": ["Highest cost", "Multiple tools", "Grafana licensing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Telemetry: 5-10GB/day logs. Traces: 30-day retention. Log Analytics: $2.30 per GB ingested. Application Insights: $2.30 per GB. Power BI: $20K/year base."
+    },
+    {
+      "id": 11,
+      "name": "Prompt/Response Caching",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Multi-tier caching system using exact match and semantic similarity to reduce LLM calls and costs on Azure.",
+      "key_features": [
+        "Exact match caching (prompt hash)",
+        "Semantic similarity caching (embedding-based)",
+        "Configurable TTL and invalidation policies",
+        "Cache hit rate monitoring",
+        "Cost savings analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure Cache for Redis + Custom semantic layer",
+          "deployment": "Managed Redis + custom code",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 9,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 430,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Good performance", "Flexible", "Cost effective"],
+          "cons": ["Custom semantic matching", "Manual tuning", "Limited analytics"]
+        },
+        "Balanced": {
+          "tools": "Azure Cache for Redis + Cognitive Search for semantic cache",
+          "deployment": "Fully managed Azure",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Native Azure", "Excellent semantic matching", "Good analytics", "Unified platform"],
+          "cons": ["Moderate cost", "Two systems to manage", "Cognitive Search tier"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Cache for Redis + Azure OpenAI prompt caching + Monitor",
+          "deployment": "Fully managed with native features",
+          "base_effort_days": 19,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 6,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Simple",
+          "pros": ["Native prompt caching", "Best integration", "Automatic optimization", "Lowest maintenance"],
+          "cons": ["Highest cost", "Azure OpenAI-specific features", "Premium pricing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Cache: 40-60% hit rate achievable. Saves 40-50% on LLM costs. Azure Cache for Redis: C3 Standard approx $430/month. Azure OpenAI caching: 50% discount on cached tokens."
+    },
+    {
+      "id": 12,
+      "name": "Enhanced Agent Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Advanced multi-agent coordination with autonomous planning, self-correction, and collaborative workflows on Azure.",
+      "key_features": [
+        "Multi-agent coordination and communication",
+        "Autonomous task delegation and planning",
+        "Self-correction and reflection loops",
+        "Consensus mechanisms",
+        "Advanced safety and oversight"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Azure OpenAI + Logic Apps + Service Bus",
+          "deployment": "Serverless + OSS framework",
+          "base_effort_days": 78,
+          "roles": {
+            "ML Engineer": 48,
+            "Backend Developer": 22,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1150,
+          "complexity": "Complex",
+          "pros": ["Flexible", "Cutting-edge", "Community support", "Serverless scaling"],
+          "cons": ["OSS approval", "High complexity", "Extensive testing needed", "Limited support"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI Assistants + Logic Apps + Custom orchestration",
+          "deployment": "Managed + custom extensions",
+          "base_effort_days": 63,
+          "roles": {
+            "ML Engineer": 37,
+            "Backend Developer": 16,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1580,
+          "complexity": "Complex",
+          "pros": ["Native Azure", "Good support", "Proven patterns", "Faster development"],
+          "cons": ["High cost", "Some custom code needed", "Logic Apps complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI Assistants + AI Studio + Prompt Flow + Container Apps",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 52,
+          "roles": {
+            "ML Engineer": 30,
+            "Backend Developer": 13,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2680,
+          "complexity": "Medium",
+          "pros": ["Full enterprise support", "Best governance", "Fastest deployment", "Integrated compliance"],
+          "cons": ["Highest cost", "Azure lock-in", "Less flexibility"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)"],
+      "scaling_notes": "Multi-agent workflows: 10-20% of total agent volume. Avg 18 LLM calls per workflow. 35% orchestration overhead. Logic Apps: $0.000125 per action."
+    },
+    {
+      "id": 13,
+      "name": "Advanced GraphRAG",
+      "domain": "Retrieval & Reasoning",
+      "phase": "Phase 3",
+      "description": "Unified retrieval combining semantic search with graph traversal for explainable multi-hop reasoning on Azure.",
+      "key_features": [
+        "Unified vector + graph retrieval",
+        "Reasoning path extraction and explanation",
+        "Multi-hop query execution",
+        "Provenance and lineage tracking",
+        "Automated graph maintenance"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cognitive Search + Cosmos DB (Gremlin) + Custom orchestration",
+          "deployment": "Azure unified platform + custom",
+          "base_effort_days": 65,
+          "roles": {
+            "ML Engineer": 35,
+            "Data Engineer": 23,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1820,
+          "complexity": "Complex",
+          "pros": ["Unified Azure platform", "Good performance", "Approved"],
+          "cons": ["Custom integration", "Complex queries", "RU pricing"]
+        },
+        "Balanced": {
+          "tools": "Cognitive Search + Cosmos DB (Gremlin) + Azure OpenAI",
+          "deployment": "Managed multi-service",
+          "base_effort_days": 56,
+          "roles": {
+            "ML Engineer": 27,
+            "Data Engineer": 22,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Best graph features", "Predictable costs", "Good integration", "Enterprise support"],
+          "cons": ["High cost", "Multi-service complexity", "Manual scaling"]
+        },
+        "Best-in-Class": {
+          "tools": "Cognitive Search Premium + Cosmos DB + Azure OpenAI + Synapse",
+          "deployment": "Fully managed Azure",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 35,
+            "Data Engineer": 26,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3450,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Best Azure integration", "Enterprise SLA", "Unified billing"],
+          "cons": ["Highest cost", "Synapse complexity", "Multiple premium tiers"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "GraphRAG: 30-40% of complex queries (Year 3). 3-4x cost vs vector-only. Graph: 2M nodes, 10M edges. Cognitive Search Premium: approx $3050/month."
+    },
+    {
+      "id": 14,
+      "name": "Continuous Learning & Optimization",
+      "domain": "Governance",
+      "phase": "Phase 3",
+      "description": "Automated feedback loops and reinforcement learning to continuously improve system performance on Azure.",
+      "key_features": [
+        "Automated feedback collection",
+        "Model performance tracking and drift detection",
+        "Adaptive model routing",
+        "Automated prompt optimization",
+        "A/B testing and experimentation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Functions + Blob Storage + Synapse + Azure ML Experiments + Custom ML",
+          "deployment": "Azure-native + custom code",
+          "base_effort_days": 52,
+          "roles": {
+            "ML Engineer": 34,
+            "Data Engineer": 13,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 910,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Flexible", "Cost effective", "Full control"],
+          "cons": ["Manual optimization", "Complex development", "High maintenance"]
+        },
+        "Balanced": {
+          "tools": "Azure ML Experiments + Model Monitor + Azure OpenAI + Power BI",
+          "deployment": "Managed Azure services",
+          "base_effort_days": 44,
+          "roles": {
+            "ML Engineer": 26,
+            "Data Engineer": 12,
+            "MLOps Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1480,
+          "complexity": "Medium",
+          "pros": ["Good automation", "Native integration", "Enterprise dashboards", "Faster deployment"],
+          "cons": ["Higher cost", "Some manual work", "Power BI licensing"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure ML Feature Store + AutoML + Azure OpenAI Evaluation + Monitor",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 37,
+          "roles": {
+            "ML Engineer": 22,
+            "MLOps Engineer": 14,
+            "Data Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2350,
+          "complexity": "Medium",
+          "pros": ["Full automation", "Best monitoring", "Enterprise support", "Lowest maintenance"],
+          "cons": ["Highest cost", "Azure-specific", "Feature Store overhead"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Feedback: 10-15% of requests. Retraining: Monthly to Weekly. A/B tests: 5-10 concurrent. ROI: 20-30% improvement. Feature Store: $0.25 per GB-month."
+    },
+    {
+      "id": 15,
+      "name": "Semantic BI Layer",
+      "domain": "Analytics & Insights",
+      "phase": "Phase 2",
+      "description": "Natural language interface to business data enabling conversational analytics with governance on Azure.",
+      "key_features": [
+        "Natural language to SQL translation",
+        "Context-aware query generation",
+        "Data visualization recommendations",
+        "Access control and data governance",
+        "Conversational follow-up queries"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Azure OpenAI + Synapse + Custom NL2SQL + Power BI",
+          "deployment": "Azure-native with custom code",
+          "base_effort_days": 49,
+          "roles": {
+            "Backend Developer": 18,
+            "Data Engineer": 22,
+            "ML Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1010,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Cost effective", "Full control", "Native Azure"],
+          "cons": ["Custom NL2SQL development", "70-75% accuracy", "High maintenance", "Limited features"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI + Synapse + Power BI",
+          "deployment": "Fully managed Azure",
+          "base_effort_days": 36,
+          "roles": {
+            "Backend Developer": 10,
+            "Data Engineer": 16,
+            "ML Engineer": 8,
+            "Platform Engineer": 2
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 1350,
+          "complexity": "Medium",
+          "pros": ["Native integration", "Good accuracy (80-85%)", "Enterprise dashboards", "Power BI approved"],
+          "cons": ["Power BI licensing", "Some custom code", "Synapse complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI + Synapse + Power BI + Cognitive Search",
+          "deployment": "Fully managed Azure",
+          "base_effort_days": 26,
+          "roles": {
+            "Backend Developer": 7,
+            "Data Engineer": 11,
+            "ML Engineer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 2160,
+          "complexity": "Simple",
+          "pros": ["Fully approved", "Native integration", "Best accuracy (85-90%)", "Fastest deployment", "Lowest maintenance"],
+          "cons": ["High infrastructure cost", "Power BI + Cognitive Search licensing", "Azure lock-in"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "BI queries: 5-10% of total. Synapse: Serverless $5/TB scanned. Power BI: $25K/year. Cognitive Search: approx $1050/month."
+    },
+    {
+      "id": 16,
+      "name": "Autonomous Multiagent Systems",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Fully autonomous multi-agent systems with complex task decomposition and adaptive coordination on Azure.",
+      "key_features": [
+        "Autonomous task decomposition",
+        "Parallel agent execution",
+        "Dynamic resource allocation",
+        "Conflict resolution mechanisms",
+        "Performance-based agent selection"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Azure OpenAI + Container Apps + Custom orchestration",
+          "deployment": "Serverless Azure + OSS",
+          "base_effort_days": 92,
+          "roles": {
+            "ML Engineer": 58,
+            "Backend Developer": 24,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1540,
+          "complexity": "Complex",
+          "pros": ["Cutting-edge", "Flexible", "Community support", "Container-based"],
+          "cons": ["OSS approval", "Experimental", "High risk", "Extensive testing"]
+        },
+        "Balanced": {
+          "tools": "Azure OpenAI Assistants + Logic Apps + Multi-agent framework",
+          "deployment": "Managed Azure + custom extensions",
+          "base_effort_days": 74,
+          "roles": {
+            "ML Engineer": 44,
+            "Backend Developer": 19,
+            "Platform Engineer": 11
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2110,
+          "complexity": "Complex",
+          "pros": ["Native Azure", "Good support", "Faster development", "Proven patterns"],
+          "cons": ["High cost", "Complex coordination", "Custom code needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI Assistants + AI Studio + Advanced Multi-agent + Container Apps",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 34,
+            "Backend Developer": 16,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3170,
+          "complexity": "Medium",
+          "pros": ["Enterprise support", "Best governance", "Fastest deployment", "Full compliance"],
+          "cons": ["Highest cost", "Azure lock-in", "Emerging technology"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)"],
+      "scaling_notes": "Autonomous workflows: 15-20% of agent volume (Year 3). Avg 25 LLM calls. 70-80% reduction in human intervention. Container Apps: $0.000012 per vCPU-second."
+    },
+    {
+      "id": 17,
+      "name": "Budget Guardrails + Alerts",
+      "domain": "Governance",
+      "phase": "Phase 2",
+      "description": "Real-time cost monitoring with automated budget enforcement and predictive alerting on Azure.",
+      "key_features": [
+        "Real-time cost tracking and attribution",
+        "Budget quotas and automatic throttling",
+        "Predictive cost alerting",
+        "Cost optimization recommendations",
+        "Chargeback and showback reporting"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cost Management API + Monitor + Custom dashboards + Action Groups",
+          "deployment": "Azure-native",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 13,
+            "Backend Developer": 11,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 320,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Real-time", "Flexible", "Native Azure"],
+          "cons": ["Custom development", "Manual threshold management", "Basic features"]
+        },
+        "Balanced": {
+          "tools": "Cost Management + Monitor + Power BI + Budgets",
+          "deployment": "Managed Azure + BI",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 10,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Enterprise dashboards", "Good analytics", "Power BI approved", "Automated alerts"],
+          "cons": ["Higher cost", "Power BI licensing", "Some custom code"]
+        },
+        "Best-in-Class": {
+          "tools": "Cost Management + Power BI + Azure OpenAI cost optimization + Advisor",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 19,
+          "roles": {
+            "ML Engineer": 9,
+            "Backend Developer": 8,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1010,
+          "complexity": "Simple",
+          "pros": ["Predictive analytics", "Best automation", "ML-powered recommendations", "Full integration"],
+          "cons": ["Highest cost", "Complex setup initially", "Multiple services"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Prevents overruns (target: less than 5% variance). Automated throttling. Predictive alerts 48-72 hours ahead. Azure Budgets: Free. Cost Management: Free."
+    }
+  ]
+}

@@ -1,0 +1,2180 @@
+{
+  "_metadata": {
+    "version": "4.1",
+    "platform": "Azure OpenAI",
+    "description": "Risk-based estimation with intervals for Azure OpenAI enterprise deployment",
+    "last_updated": "2025-01-01",
+    "platform_notes": "Azure OpenAI provides enterprise-grade security, compliance, and integration with Azure ecosystem. Estimates include Azure-specific configurations, Private Endpoints, and managed services.",
+    "effort_adjustment": "30% increase over base OSS estimates for enterprise Azure integration",
+    "risk_level_definitions": {
+      "Low Level of Risk": "Well-understood scope, proven Azure patterns, minimal unknowns. Multiplier: 1.0x, Variance: ±10%",
+      "Average Level of Risk": "Typical Azure enterprise implementation with some unknowns. Multiplier: 1.5x, Variance: ±20%",
+      "High Level of Risk": "Significant unknowns, complex Azure integration, compliance requirements. Multiplier: 2.0x, Variance: ±35%"
+    }
+  },
+  "roles": {
+    "Solution Architect": {
+      "day_rate": 1200,
+      "description": "Technical design and Azure architecture"
+    },
+    "Senior ML Engineer": {
+      "day_rate": 1100,
+      "description": "ML/AI implementation with Azure AI services"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "ML development and Azure ML integration"
+    },
+    "Senior Platform Engineer": {
+      "day_rate": 1000,
+      "description": "Azure infrastructure and DevOps"
+    },
+    "Platform Engineer": {
+      "day_rate": 800,
+      "description": "Azure cloud infrastructure"
+    },
+    "Data Engineer": {
+      "day_rate": 850,
+      "description": "Azure data pipelines and integration"
+    },
+    "Security Engineer": {
+      "day_rate": 950,
+      "description": "Azure security and compliance"
+    },
+    "QA Engineer": {
+      "day_rate": 700,
+      "description": "Testing and quality assurance"
+    },
+    "Technical Writer": {
+      "day_rate": 600,
+      "description": "Documentation"
+    },
+    "Project Manager": {
+      "day_rate": 900,
+      "description": "Project coordination"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.052,
+    "storage_gb_month": 0.0184,
+    "vector_db_gb_month": 0.18,
+    "llm_input_default": 3.0,
+    "llm_output_default": 15.0,
+    "support_maintenance_pct": 0.15,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.3,
+      "Complex": 1.6
+    },
+    "phase_overheads": {
+      "Phase 1": 32,
+      "Phase 2": 26,
+      "Phase 3": 20
+    },
+    "risk_multipliers": {
+      "Low Level of Risk": 1.0,
+      "Average Level of Risk": 1.5,
+      "High Level of Risk": 2.0
+    },
+    "infrastructure_setup_days": 20,
+    "llm_provisioning_days": 3,
+    "security_assessment_days": 7,
+    "compliance_documentation_days": 5
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 30000],
+    "requests_per_month": [1000000, 3000000, 6000000],
+    "document_corpus_gb": [500, 1500, 3000],
+    "documents_per_day": [500, 1500, 3000],
+    "avg_prompt_tokens": [1500, 2000, 2500],
+    "avg_completion_tokens": [500, 750, 1000],
+    "agent_workflows_per_month": [10000, 50000, 100000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "Azure OpenAI Gateway & Model Router",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Enterprise gateway for Azure OpenAI API management with intelligent routing, rate limiting, cost tracking, and integration with Azure API Management (APIM).",
+      "key_features": [
+        "Azure OpenAI multi-model routing (GPT-4, GPT-4 Turbo, GPT-4o, Embeddings)",
+        "Azure API Management integration for enterprise governance",
+        "Private Endpoint configuration for secure connectivity",
+        "Azure Monitor integration for comprehensive observability",
+        "Managed Identity authentication and RBAC",
+        "Content filtering and responsible AI controls",
+        "PTU (Provisioned Throughput Units) management",
+        "Multi-region failover and load balancing"
+      ],
+      "standard_tooling": "Azure OpenAI Service + Azure API Management + Azure Functions + Azure Monitor + Application Insights",
+      "global_assumptions": [
+        "Azure OpenAI resource quotas are approved",
+        "Azure subscription with appropriate permissions",
+        "Virtual Network infrastructure exists",
+        "Azure AD tenant is configured",
+        "Content filtering policies are defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure OpenAI Service + Azure API Management + Azure Functions + Azure Monitor + Application Insights",
+          "deployment": "Azure Kubernetes Service with standard configuration",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Medium",
+          "pros": ["Proven Azure patterns", "Clear requirements", "Microsoft support available"],
+          "cons": ["Limited scope for customization"],
+          "assumptions": [
+            "Team has prior Azure OpenAI experience",
+            "Infrastructure patterns are established",
+            "Requirements are stable and documented",
+            "Azure environments are ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure OpenAI Service + Azure API Management + Azure Functions + Azure Monitor + Application Insights",
+          "deployment": "Azure Kubernetes Service with HA configuration",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Medium",
+          "pros": ["Balanced approach", "Standard enterprise Azure patterns"],
+          "cons": ["Some unknowns to resolve"],
+          "assumptions": [
+            "Team will need ramp-up on Azure OpenAI",
+            "APIM policies need customization",
+            "Multi-region requirements exist",
+            "PTU provisioning may have lead times"
+          ],
+          "risk_factors": [
+            "Azure OpenAI quota availability",
+            "APIM policy complexity",
+            "Private Endpoint networking challenges",
+            "Content filtering configuration"
+          ],
+          "mitigation_strategies": [
+            "Early quota request submission",
+            "APIM policy workshop",
+            "Network architecture review",
+            "Content filtering POC"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure OpenAI Service + Azure API Management + Azure Functions + Azure Monitor + Application Insights",
+          "deployment": "Azure Kubernetes Service with full HA and DR",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Medium",
+          "pros": ["Full enterprise capability"],
+          "cons": ["Significant unknowns", "Higher effort required"],
+          "assumptions": [
+            "Team is new to Azure OpenAI",
+            "Complex compliance requirements (SOC2, HIPAA)",
+            "Multi-region, multi-tenant architecture",
+            "Custom content filtering rules needed",
+            "High availability SLAs required"
+          ],
+          "risk_factors": [
+            "Azure OpenAI regional availability",
+            "Quota limitations and lead times",
+            "Content filtering false positives",
+            "PTU capacity planning",
+            "Cost management complexity",
+            "Azure AD integration complexity",
+            "Network security group configuration"
+          ],
+          "mitigation_strategies": [
+            "Extended discovery phase with Azure",
+            "Quota planning 3 months ahead",
+            "Content filtering tuning process",
+            "PTU vs pay-as-you-go analysis",
+            "Cost monitoring dashboards",
+            "Azure AD workshop"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "RAG Pipeline with Azure AI Search",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "End-to-end pipeline for document ingestion, chunking, embedding generation using Azure OpenAI Embeddings, and retrieval with Azure AI Search (formerly Cognitive Search).",
+      "key_features": [
+        "Azure AI Document Intelligence for document parsing",
+        "Azure OpenAI Embeddings (text-embedding-ada-002, text-embedding-3-large)",
+        "Azure AI Search with vector search and semantic ranking",
+        "Integrated vectorization with built-in chunking",
+        "Azure Blob Storage for document management",
+        "Skillsets for enrichment pipelines",
+        "Hybrid search (semantic + keyword + vector)"
+      ],
+      "standard_tooling": "Azure AI Search + Azure OpenAI Embeddings + Azure AI Document Intelligence + Azure Blob Storage + Azure Functions",
+      "global_assumptions": [
+        "Document formats are supported by Document Intelligence",
+        "Azure AI Search tier is sufficient for vector dimensions",
+        "Embedding model quotas are available",
+        "Storage accounts are provisioned"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure AI Document Intelligence + Azure Blob Storage + Azure Functions",
+          "deployment": "Azure managed services with standard SKUs",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Azure-native integration", "Managed services"],
+          "cons": ["Limited flexibility"],
+          "assumptions": [
+            "Document types are well-defined",
+            "Integrated vectorization is sufficient",
+            "Standard skillsets work",
+            "Test corpus is available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure AI Document Intelligence + Azure Blob Storage + Azure Functions",
+          "deployment": "Azure managed services with premium SKUs",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Full Azure integration", "Managed scaling"],
+          "cons": ["Custom skillset development", "Index optimization needed"],
+          "assumptions": [
+            "Custom skillsets required",
+            "Multiple index configurations",
+            "Semantic ranker tuning needed",
+            "Multi-language support"
+          ],
+          "risk_factors": [
+            "Document Intelligence accuracy",
+            "Index size and query performance",
+            "Embedding quota limits",
+            "Semantic ranker effectiveness"
+          ],
+          "mitigation_strategies": [
+            "Document analysis POC",
+            "Index optimization testing",
+            "Embedding batch processing design",
+            "Semantic ranker evaluation"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure AI Document Intelligence + Azure Blob Storage + Azure Functions",
+          "deployment": "Enterprise Azure deployment with HA",
+          "base_effort_days": 39,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Full Azure ecosystem integration"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Complex document types requiring custom parsers",
+            "Multi-region index replication",
+            "High query volume requirements",
+            "Custom ML skillsets",
+            "Real-time indexing requirements"
+          ],
+          "risk_factors": [
+            "Document Intelligence limitations",
+            "Index scaling costs",
+            "Query latency at scale",
+            "Cross-region consistency",
+            "Skillset development complexity",
+            "Embedding model changes",
+            "Data residency requirements"
+          ],
+          "mitigation_strategies": [
+            "Extended document analysis",
+            "Capacity planning with Azure",
+            "Performance testing program",
+            "Multi-region architecture review",
+            "Custom skillset POCs",
+            "Model versioning strategy"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Azure AI Search Vector Store",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "High-performance vector storage and hybrid search using Azure AI Search with integrated vector capabilities.",
+      "key_features": [
+        "Vector search with HNSW algorithm",
+        "Hybrid search (vector + full-text + semantic)",
+        "Integrated vectorization with Azure OpenAI",
+        "Multi-tenant index architecture",
+        "Semantic ranking and captions",
+        "Filter expressions and faceting",
+        "Index aliases for zero-downtime updates"
+      ],
+      "standard_tooling": "Azure AI Search + Azure OpenAI Embeddings + Azure Cache for Redis + Azure Cosmos DB",
+      "global_assumptions": [
+        "Azure AI Search tier supports vector dimensions needed",
+        "Query patterns are understood",
+        "Data retention requirements are defined",
+        "Multi-tenancy approach is determined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure Cache for Redis + Azure Cosmos DB",
+          "deployment": "Standard Azure AI Search tier",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["Managed service", "Azure-native"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Standard tier is sufficient",
+            "Index schema is defined",
+            "Query patterns are known",
+            "Team has Azure AI Search experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure Cache for Redis + Azure Cosmos DB",
+          "deployment": "Premium Azure AI Search tier with replicas",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["High availability", "Better performance"],
+          "cons": ["Cost optimization needed"],
+          "assumptions": [
+            "Multi-index strategy required",
+            "Semantic ranker optimization",
+            "Caching layer needed",
+            "Performance tuning required"
+          ],
+          "risk_factors": [
+            "Index size growth",
+            "Query latency requirements",
+            "Replica synchronization",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Capacity planning",
+            "Index partitioning strategy",
+            "Caching implementation",
+            "Cost monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure AI Search + Azure OpenAI Embeddings + Azure Cache for Redis + Azure Cosmos DB",
+          "deployment": "Enterprise Azure AI Search with geo-replication",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Data Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Medium",
+          "pros": ["Full enterprise capability"],
+          "cons": ["High complexity", "Cost intensive"],
+          "assumptions": [
+            "Multi-region deployment",
+            "Complex tenant isolation",
+            "High availability SLAs",
+            "Advanced security requirements",
+            "Large-scale vector storage"
+          ],
+          "risk_factors": [
+            "Geo-replication latency",
+            "Index size limits",
+            "Query complexity at scale",
+            "Cost at enterprise scale",
+            "Tenant isolation challenges",
+            "Failover complexity"
+          ],
+          "mitigation_strategies": [
+            "Multi-region POC",
+            "Index sharding strategy",
+            "Performance benchmarking",
+            "Cost modeling",
+            "Tenant isolation design",
+            "DR testing"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Prompt Management with Azure ML",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Systematic prompt development, versioning, testing using Azure Machine Learning prompt flow and model catalog.",
+      "key_features": [
+        "Azure ML Prompt Flow for development",
+        "Prompt versioning and registry",
+        "A/B testing with Azure ML endpoints",
+        "Performance metrics with Application Insights",
+        "Integration with Azure DevOps",
+        "Prompt evaluation frameworks"
+      ],
+      "standard_tooling": "Azure ML Prompt Flow + Azure ML Model Registry + Azure DevOps + Application Insights",
+      "global_assumptions": [
+        "Azure ML workspace is provisioned",
+        "Azure DevOps integration is available",
+        "Evaluation criteria are defined",
+        "Team understands prompt engineering basics"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure ML Prompt Flow + Azure ML Model Registry + Azure DevOps + Application Insights",
+          "deployment": "Azure ML managed endpoints",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Azure-native tooling", "Integrated with ML lifecycle"],
+          "cons": ["Basic features only"],
+          "assumptions": [
+            "Prompt patterns are established",
+            "Evaluation metrics are defined",
+            "Team is trained on Prompt Flow",
+            "Azure ML workspace is configured"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure ML Prompt Flow + Azure ML Model Registry + Azure DevOps + Application Insights",
+          "deployment": "Azure ML managed endpoints with CI/CD",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Full Azure ML integration"],
+          "cons": ["Customization needed"],
+          "assumptions": [
+            "Custom evaluation metrics required",
+            "Multiple user personas",
+            "CI/CD integration needed",
+            "Audit requirements exist"
+          ],
+          "risk_factors": [
+            "Prompt Flow learning curve",
+            "CI/CD pipeline complexity",
+            "Evaluation metric alignment",
+            "User adoption"
+          ],
+          "mitigation_strategies": [
+            "Prompt Flow training",
+            "CI/CD template development",
+            "Metric validation",
+            "User pilot program"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure ML Prompt Flow + Azure ML Model Registry + Azure DevOps + Application Insights",
+          "deployment": "Enterprise Azure ML platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["Full customization"],
+          "cons": ["Complex requirements", "Extended timeline"],
+          "assumptions": [
+            "Novel prompt engineering approaches",
+            "Complex approval workflows",
+            "Multi-team collaboration",
+            "Compliance and audit requirements",
+            "Integration with multiple systems"
+          ],
+          "risk_factors": [
+            "Prompt Flow limitations",
+            "Complex governance requirements",
+            "Multi-team coordination",
+            "Evaluation framework complexity",
+            "Change management resistance"
+          ],
+          "mitigation_strategies": [
+            "Prompt engineering CoE",
+            "Phased rollout",
+            "Governance framework first",
+            "Change management program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Conversation Management with Cosmos DB",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Multi-turn conversation handling with session persistence using Azure Cosmos DB and Azure Cache for Redis.",
+      "key_features": [
+        "Azure Cosmos DB for conversation history",
+        "Azure Cache for Redis for session state",
+        "Automatic partition management",
+        "Global distribution for low latency",
+        "TTL-based cleanup",
+        "Serverless and provisioned options"
+      ],
+      "standard_tooling": "Azure Cosmos DB + Azure Cache for Redis + Azure Functions + Azure SignalR Service",
+      "global_assumptions": [
+        "Session duration requirements are defined",
+        "Cosmos DB partition key strategy is determined",
+        "Data retention policies are established",
+        "Privacy requirements are understood"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure Cosmos DB + Azure Cache for Redis + Azure Functions + Azure SignalR Service",
+          "deployment": "Cosmos DB serverless with standard Redis",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Medium",
+          "pros": ["Managed services", "Auto-scaling"],
+          "cons": ["Basic features"],
+          "assumptions": [
+            "Session patterns are understood",
+            "Partition key is straightforward",
+            "Scale requirements are modest",
+            "Team has Cosmos DB experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure Cosmos DB + Azure Cache for Redis + Azure Functions + Azure SignalR Service",
+          "deployment": "Cosmos DB provisioned with Premium Redis",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Medium",
+          "pros": ["Predictable performance"],
+          "cons": ["Cost optimization needed"],
+          "assumptions": [
+            "Complex partition strategies",
+            "Multiple conversation types",
+            "Integration with auth systems",
+            "Performance monitoring"
+          ],
+          "risk_factors": [
+            "Partition hot spots",
+            "RU consumption spikes",
+            "Session recovery complexity",
+            "Cross-partition queries"
+          ],
+          "mitigation_strategies": [
+            "Partition key analysis",
+            "RU monitoring",
+            "Failover testing",
+            "Query optimization"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure Cosmos DB + Azure Cache for Redis + Azure Functions + Azure SignalR Service",
+          "deployment": "Cosmos DB multi-region with Enterprise Redis",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Medium",
+          "pros": ["Global scale capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Multi-region consistency requirements",
+            "High availability SLAs",
+            "Global distribution needed",
+            "Complex privacy requirements",
+            "Large conversation histories"
+          ],
+          "risk_factors": [
+            "Multi-region consistency",
+            "Cross-region latency",
+            "Cost at global scale",
+            "Conflict resolution",
+            "Data residency compliance"
+          ],
+          "mitigation_strategies": [
+            "Consistency level analysis",
+            "Multi-region POC",
+            "Cost modeling",
+            "Conflict resolution design",
+            "Compliance review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Azure Security & Governance",
+      "domain": "Security & Governance",
+      "phase": "Phase 1",
+      "description": "Comprehensive security framework using Azure AD, Key Vault, Private Endpoints, and Azure Policy for GenAI systems.",
+      "key_features": [
+        "Azure AD authentication and RBAC",
+        "Managed Identity for service-to-service",
+        "Azure Key Vault for secrets management",
+        "Private Endpoints for all services",
+        "Azure Policy for governance",
+        "Microsoft Defender for Cloud integration",
+        "Network Security Groups and Azure Firewall"
+      ],
+      "standard_tooling": "Azure AD + Azure Key Vault + Azure Policy + Microsoft Defender for Cloud + Azure Private Link",
+      "global_assumptions": [
+        "Azure AD tenant is configured",
+        "Security policies are documented",
+        "Compliance requirements are known (SOC2, HIPAA, etc.)",
+        "Network architecture is defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure AD + Azure Key Vault + Azure Policy + Microsoft Defender for Cloud + Azure Private Link",
+          "deployment": "Standard Azure security deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Azure-native security", "Microsoft support"],
+          "cons": ["Standard controls only"],
+          "assumptions": [
+            "Azure AD integration is straightforward",
+            "RBAC model is defined",
+            "Security team is available",
+            "Compliance requirements are standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure AD + Azure Key Vault + Azure Policy + Microsoft Defender for Cloud + Azure Private Link",
+          "deployment": "Enterprise Azure security deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Comprehensive Azure security"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Conditional Access policies needed",
+            "Custom Azure Policy definitions",
+            "Audit compliance needs",
+            "Private Endpoint for all services"
+          ],
+          "risk_factors": [
+            "Azure AD B2B complexity",
+            "Policy evaluation impact",
+            "Private Endpoint costs",
+            "Key rotation automation"
+          ],
+          "mitigation_strategies": [
+            "Azure AD architecture review",
+            "Policy impact assessment",
+            "Network cost analysis",
+            "Key management automation"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure AD + Azure Key Vault + Azure Policy + Microsoft Defender for Cloud + Azure Private Link",
+          "deployment": "Full compliance security stack",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Security Engineer": 13,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Full compliance capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Multiple compliance frameworks (SOC2, HIPAA, GDPR)",
+            "Complex tenant architecture",
+            "Zero-trust network model",
+            "Regular penetration testing",
+            "Certification requirements"
+          ],
+          "risk_factors": [
+            "Regulatory interpretation",
+            "Multi-tenant security isolation",
+            "Certification timeline",
+            "Third-party assessment scheduling",
+            "Defender for Cloud alert fatigue"
+          ],
+          "mitigation_strategies": [
+            "Compliance expert engagement",
+            "Tenant isolation architecture",
+            "Certification roadmap",
+            "Third-party audit planning",
+            "Alert tuning process"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Azure Observability Stack",
+      "domain": "Operations",
+      "phase": "Phase 1",
+      "description": "Comprehensive monitoring using Azure Monitor, Application Insights, and Log Analytics for GenAI systems.",
+      "key_features": [
+        "Application Insights for application monitoring",
+        "Azure Monitor metrics and dashboards",
+        "Log Analytics for centralized logging",
+        "Azure OpenAI usage metrics",
+        "Custom LLM metrics and KPIs",
+        "Azure Alerts and Action Groups",
+        "Workbooks for visualization"
+      ],
+      "standard_tooling": "Azure Monitor + Application Insights + Log Analytics + Azure Workbooks + Azure Alerts",
+      "global_assumptions": [
+        "Log Analytics workspace is provisioned",
+        "Alert routing is defined",
+        "On-call processes exist",
+        "Log retention requirements are known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure Monitor + Application Insights + Log Analytics + Azure Workbooks + Azure Alerts",
+          "deployment": "Standard Azure observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Medium",
+          "pros": ["Azure-native integration", "Pre-built dashboards"],
+          "cons": ["Basic dashboards"],
+          "assumptions": [
+            "Metrics are well-defined",
+            "Alert thresholds are known",
+            "Team has Azure Monitor experience",
+            "Standard log retention"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure Monitor + Application Insights + Log Analytics + Azure Workbooks + Azure Alerts",
+          "deployment": "Enterprise Azure observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Medium",
+          "pros": ["Comprehensive coverage"],
+          "cons": ["Custom queries needed"],
+          "assumptions": [
+            "Custom KQL queries needed",
+            "Multiple workbooks required",
+            "Integration with ITSM tools",
+            "Cost tracking integration"
+          ],
+          "risk_factors": [
+            "Log Analytics costs",
+            "Alert fatigue",
+            "Query performance",
+            "Data export requirements"
+          ],
+          "mitigation_strategies": [
+            "Data sampling strategy",
+            "Alert tuning process",
+            "Query optimization",
+            "Export automation"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure Monitor + Application Insights + Log Analytics + Azure Workbooks + Azure Alerts",
+          "deployment": "Full enterprise observability",
+          "base_effort_days": 23,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Medium",
+          "pros": ["Full Azure ecosystem visibility"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Cross-workspace queries needed",
+            "Custom LLM observability metrics",
+            "Real-time alerting SLAs",
+            "Multi-team dashboards",
+            "Compliance logging requirements"
+          ],
+          "risk_factors": [
+            "Log Analytics cost explosion",
+            "Cross-workspace complexity",
+            "Custom metric cardinality",
+            "Multi-team coordination",
+            "Audit log requirements"
+          ],
+          "mitigation_strategies": [
+            "Data ingestion governance",
+            "Workspace architecture",
+            "Metric cardinality limits",
+            "Centralized platform team",
+            "Audit log retention planning"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework with Semantic Kernel",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous AI agents using Microsoft Semantic Kernel with Azure OpenAI.",
+      "key_features": [
+        "Semantic Kernel orchestration",
+        "Azure OpenAI function calling",
+        "Planner capabilities (Sequential, Stepwise)",
+        "Plugin architecture for tools",
+        "Memory and context management",
+        "Human-in-the-loop workflows"
+      ],
+      "standard_tooling": "Microsoft Semantic Kernel + Azure OpenAI + Azure Functions + Azure Logic Apps",
+      "global_assumptions": [
+        "Use cases for agents are defined",
+        "Tool APIs are available",
+        "Human oversight requirements are clear",
+        "Agent boundaries are established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Microsoft Semantic Kernel + Azure OpenAI + Azure Functions + Azure Logic Apps",
+          "deployment": "Azure Container Apps",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Microsoft-supported framework", "Azure integration"],
+          "cons": ["Limited autonomy"],
+          "assumptions": [
+            "Agent use cases are well-defined",
+            "Plugin APIs are ready",
+            "Safety guardrails are established",
+            "Team has Semantic Kernel experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Microsoft Semantic Kernel + Azure OpenAI + Azure Functions + Azure Logic Apps",
+          "deployment": "Azure Kubernetes Service",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Flexible agent framework"],
+          "cons": ["Safety complexity"],
+          "assumptions": [
+            "Custom planner configurations",
+            "Multiple plugin development",
+            "Extensive safety testing",
+            "User acceptance testing"
+          ],
+          "risk_factors": [
+            "Planner reliability",
+            "Plugin integration complexity",
+            "Safety guardrail effectiveness",
+            "Token consumption management"
+          ],
+          "mitigation_strategies": [
+            "Planner evaluation framework",
+            "Plugin testing automation",
+            "Safety testing program",
+            "Cost controls implementation"
+          ]
+        },
+        "high_risk": {
+          "tools": "Microsoft Semantic Kernel + Azure OpenAI + Azure Functions + Azure Logic Apps",
+          "deployment": "Enterprise agent platform on AKS",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Security Engineer": 4,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Full autonomy capability"],
+          "cons": ["High risk", "Extended timeline"],
+          "assumptions": [
+            "Novel agent architectures",
+            "Multi-agent coordination",
+            "Autonomous decision scope",
+            "Regulatory considerations",
+            "Organizational readiness"
+          ],
+          "risk_factors": [
+            "Agent safety and alignment",
+            "Planner unpredictability",
+            "Multi-agent coordination",
+            "Tool misuse potential",
+            "Audit and explainability",
+            "Regulatory uncertainty",
+            "Cost runaway"
+          ],
+          "mitigation_strategies": [
+            "AI safety expert consultation",
+            "Red teaming program",
+            "Graduated autonomy levels",
+            "Kill switch mechanisms",
+            "Comprehensive audit trails",
+            "Legal review",
+            "Cost limits and alerts"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Fine-tuning with Azure ML",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Infrastructure for fine-tuning Azure OpenAI models and custom models using Azure Machine Learning.",
+      "key_features": [
+        "Azure OpenAI fine-tuning (GPT-3.5-turbo)",
+        "Azure ML training pipelines",
+        "Automated hyperparameter tuning",
+        "Model registry and versioning",
+        "A/B deployment with managed endpoints",
+        "Responsible AI dashboard integration"
+      ],
+      "standard_tooling": "Azure OpenAI Fine-tuning + Azure ML + Azure ML Compute + Azure Blob Storage",
+      "global_assumptions": [
+        "Training data is available and labeled",
+        "Azure ML compute quotas are available",
+        "Evaluation benchmarks are defined",
+        "Model governance is established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure OpenAI Fine-tuning + Azure ML + Azure ML Compute + Azure Blob Storage",
+          "deployment": "Azure ML managed endpoints",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4200,
+          "complexity": "Complex",
+          "pros": ["Azure-managed fine-tuning"],
+          "cons": ["Limited model options"],
+          "assumptions": [
+            "Training data is ready",
+            "Fine-tuning model is available",
+            "Evaluation criteria are defined",
+            "Team has Azure ML experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure OpenAI Fine-tuning + Azure ML + Azure ML Compute + Azure Blob Storage",
+          "deployment": "Azure ML managed endpoints with CI/CD",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4200,
+          "complexity": "Complex",
+          "pros": ["Flexible customization"],
+          "cons": ["Data preparation effort"],
+          "assumptions": [
+            "Data curation required",
+            "Multiple fine-tuning experiments",
+            "Evaluation framework development",
+            "Responsible AI assessment"
+          ],
+          "risk_factors": [
+            "Training data quality",
+            "Fine-tuning convergence",
+            "Compute cost management",
+            "Model evaluation alignment"
+          ],
+          "mitigation_strategies": [
+            "Data quality assessment",
+            "Experiment tracking",
+            "GPU quota management",
+            "Evaluation framework early"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure OpenAI Fine-tuning + Azure ML + Azure ML Compute + Azure Blob Storage",
+          "deployment": "Full model development platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 16,
+            "ML Engineer": 10,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4200,
+          "complexity": "Complex",
+          "pros": ["Full customization"],
+          "cons": ["High complexity", "Cost risk"],
+          "assumptions": [
+            "Large-scale data preparation",
+            "Multiple model experiments",
+            "Continuous improvement process",
+            "Complex model governance",
+            "Responsible AI compliance"
+          ],
+          "risk_factors": [
+            "Data availability and quality",
+            "Model degradation risk",
+            "Compute cost overruns",
+            "Evaluation validity",
+            "Model bias and fairness",
+            "IP concerns",
+            "Regulatory compliance"
+          ],
+          "mitigation_strategies": [
+            "Data strategy development",
+            "Model monitoring framework",
+            "Cost controls and budgets",
+            "Bias testing framework",
+            "Legal review",
+            "Responsible AI assessment"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Evaluation Framework with Azure ML",
+      "domain": "Quality Assurance",
+      "phase": "Phase 2",
+      "description": "Comprehensive evaluation framework using Azure ML evaluation capabilities and prompt flow evaluation.",
+      "key_features": [
+        "Azure ML prompt flow evaluation",
+        "Built-in metrics (groundedness, relevance, coherence)",
+        "Custom evaluation metrics",
+        "Human evaluation integration",
+        "A/B testing with managed endpoints",
+        "Responsible AI metrics"
+      ],
+      "standard_tooling": "Azure ML Prompt Flow Evaluation + Azure ML Endpoints + Application Insights + Power BI",
+      "global_assumptions": [
+        "Evaluation criteria are defined",
+        "Ground truth data is available",
+        "Human evaluators can be engaged",
+        "Quality standards are established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure ML Prompt Flow Evaluation + Azure ML Endpoints + Application Insights + Power BI",
+          "deployment": "Azure ML managed evaluation",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Azure-native evaluation"],
+          "cons": ["Standard metrics only"],
+          "assumptions": [
+            "Built-in metrics are sufficient",
+            "Test data is available",
+            "Team understands evaluation",
+            "Thresholds are established"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure ML Prompt Flow Evaluation + Azure ML Endpoints + Application Insights + Power BI",
+          "deployment": "Enterprise evaluation platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Comprehensive evaluation"],
+          "cons": ["Custom metric development"],
+          "assumptions": [
+            "Custom metrics needed",
+            "Multiple evaluation dimensions",
+            "Human evaluation integration",
+            "Benchmark development"
+          ],
+          "risk_factors": [
+            "Custom metric validity",
+            "Human evaluation scaling",
+            "Benchmark representativeness",
+            "Evaluation pipeline reliability"
+          ],
+          "mitigation_strategies": [
+            "Metric validation study",
+            "Human eval process design",
+            "Benchmark curation",
+            "Pipeline monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure ML Prompt Flow Evaluation + Azure ML Endpoints + Application Insights + Power BI",
+          "deployment": "Full evaluation platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "QA Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Full evaluation capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel evaluation approaches",
+            "Domain-specific metrics",
+            "Adversarial testing",
+            "Continuous evaluation",
+            "Responsible AI compliance"
+          ],
+          "risk_factors": [
+            "Evaluation metric validity",
+            "Ground truth availability",
+            "Evaluation cost at scale",
+            "Stakeholder disagreement",
+            "Adversarial robustness",
+            "Responsible AI requirements"
+          ],
+          "mitigation_strategies": [
+            "Evaluation research program",
+            "Ground truth curation",
+            "Evaluation budget",
+            "Quality standards workshop",
+            "Red team engagement",
+            "Responsible AI review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Content Safety with Azure AI",
+      "domain": "Security & Governance",
+      "phase": "Phase 2",
+      "description": "Safety systems using Azure AI Content Safety and Azure OpenAI built-in content filtering.",
+      "key_features": [
+        "Azure AI Content Safety service",
+        "Azure OpenAI content filtering (severity levels)",
+        "Custom blocklists and allowlists",
+        "PII detection with Azure Language",
+        "Jailbreak detection",
+        "Protected material detection"
+      ],
+      "standard_tooling": "Azure AI Content Safety + Azure OpenAI Content Filtering + Azure Language Service + Azure Functions",
+      "global_assumptions": [
+        "Content policies are defined",
+        "PII types are identified",
+        "Risk tolerance is established",
+        "Escalation procedures exist"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure AI Content Safety + Azure OpenAI Content Filtering + Azure Language Service + Azure Functions",
+          "deployment": "Standard Azure content safety",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Azure-managed safety", "Microsoft-maintained models"],
+          "cons": ["Standard controls"],
+          "assumptions": [
+            "Default content filtering is sufficient",
+            "Standard PII patterns",
+            "Safety thresholds defined",
+            "Team understands content safety"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure AI Content Safety + Azure OpenAI Content Filtering + Azure Language Service + Azure Functions",
+          "deployment": "Enterprise content safety",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Comprehensive safety"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Custom content policies",
+            "Domain-specific blocklists",
+            "Multi-language support",
+            "Integration with workflows"
+          ],
+          "risk_factors": [
+            "Policy definition challenges",
+            "False positive management",
+            "Latency impact",
+            "Custom category development"
+          ],
+          "mitigation_strategies": [
+            "Policy workshop series",
+            "FP/FN tuning process",
+            "Latency budgeting",
+            "Custom category POC"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure AI Content Safety + Azure OpenAI Content Filtering + Azure Language Service + Azure Functions",
+          "deployment": "Full compliance content safety",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Security Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Full protection"],
+          "cons": ["High complexity", "Performance trade-offs"],
+          "assumptions": [
+            "Novel attack vectors",
+            "Complex regulatory requirements",
+            "Multi-jurisdiction compliance",
+            "Zero-tolerance content types",
+            "Real-time detection requirements"
+          ],
+          "risk_factors": [
+            "Jailbreak vulnerability",
+            "Regulatory non-compliance",
+            "Reputational damage",
+            "False positive friction",
+            "Novel attack vectors",
+            "Multi-language gaps"
+          ],
+          "mitigation_strategies": [
+            "AI security expert",
+            "Continuous red teaming",
+            "Regulatory consultation",
+            "Crisis response planning",
+            "User feedback integration",
+            "Academic partnership"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Knowledge Graph with Azure Cosmos DB Gremlin",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Graph-based knowledge representation using Azure Cosmos DB Gremlin API for enhanced reasoning.",
+      "key_features": [
+        "Cosmos DB Gremlin API for graph storage",
+        "Entity extraction with Azure Language",
+        "Relationship mapping and traversal",
+        "Integration with RAG pipelines",
+        "Graph queries with Gremlin",
+        "Auto-scaling graph database"
+      ],
+      "standard_tooling": "Azure Cosmos DB Gremlin API + Azure Language Service + Azure Functions + Azure OpenAI",
+      "global_assumptions": [
+        "Domain ontology is defined",
+        "Entity types are identified",
+        "Relationship patterns are understood",
+        "Graph use cases are clear"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure Cosmos DB Gremlin API + Azure Language Service + Azure Functions + Azure OpenAI",
+          "deployment": "Cosmos DB Gremlin serverless",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Azure-managed graph", "Auto-scaling"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Ontology is established",
+            "Entity extraction is accurate",
+            "Gremlin patterns are defined",
+            "Team has graph experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure Cosmos DB Gremlin API + Azure Language Service + Azure Functions + Azure OpenAI",
+          "deployment": "Cosmos DB Gremlin provisioned",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Rich knowledge representation"],
+          "cons": ["Ontology development effort"],
+          "assumptions": [
+            "Ontology needs development",
+            "Custom entity extraction",
+            "Multiple data sources",
+            "Query optimization needed"
+          ],
+          "risk_factors": [
+            "Ontology complexity",
+            "Entity extraction accuracy",
+            "RU consumption for traversals",
+            "Graph partition strategy"
+          ],
+          "mitigation_strategies": [
+            "Ontology workshops",
+            "NER model evaluation",
+            "RU optimization",
+            "Partition key design"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure Cosmos DB Gremlin API + Azure Language Service + Azure Functions + Azure OpenAI",
+          "deployment": "Enterprise knowledge platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Full knowledge capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Novel ontology required",
+            "Complex multi-domain integration",
+            "Real-time graph updates",
+            "Reasoning capabilities",
+            "Large-scale graph"
+          ],
+          "risk_factors": [
+            "Ontology design complexity",
+            "Entity disambiguation",
+            "Graph scale management",
+            "Reasoning accuracy",
+            "Data freshness",
+            "Cross-partition queries",
+            "Expert knowledge capture"
+          ],
+          "mitigation_strategies": [
+            "Ontology expert engagement",
+            "Iterative development",
+            "Graph scale testing",
+            "Reasoning validation",
+            "Incremental integration",
+            "Query optimization program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Multi-Modal with Azure AI Vision",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Processing and generation across multiple modalities using Azure AI Vision, Speech, and OpenAI.",
+      "key_features": [
+        "Azure AI Vision for image analysis",
+        "Azure OpenAI GPT-4 Vision (GPT-4o)",
+        "Azure Speech for audio transcription",
+        "Azure AI Video Indexer",
+        "Cross-modal search with Azure AI Search",
+        "Multi-modal RAG integration"
+      ],
+      "standard_tooling": "Azure AI Vision + Azure OpenAI GPT-4o + Azure Speech + Azure AI Video Indexer + Azure AI Search",
+      "global_assumptions": [
+        "Modality requirements are defined",
+        "Azure quotas are available",
+        "Model selection is complete",
+        "Use cases are validated"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure AI Vision + Azure OpenAI GPT-4o + Azure Speech + Azure AI Video Indexer + Azure AI Search",
+          "deployment": "Azure managed services",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4800,
+          "complexity": "Complex",
+          "pros": ["Azure-integrated multi-modal"],
+          "cons": ["Limited modalities"],
+          "assumptions": [
+            "Single primary modality focus",
+            "Standard Azure AI models",
+            "Team has Azure AI experience",
+            "Infrastructure is ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure AI Vision + Azure OpenAI GPT-4o + Azure Speech + Azure AI Video Indexer + Azure AI Search",
+          "deployment": "Enterprise multi-modal platform",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4800,
+          "complexity": "Complex",
+          "pros": ["Multiple modality support"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Multiple modalities needed",
+            "Custom model fine-tuning",
+            "Cross-modal integration",
+            "Performance optimization"
+          ],
+          "risk_factors": [
+            "Model selection uncertainty",
+            "Cross-modal alignment",
+            "Cost management",
+            "Latency requirements"
+          ],
+          "mitigation_strategies": [
+            "Model evaluation framework",
+            "Integration POC",
+            "Cost monitoring",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure AI Vision + Azure OpenAI GPT-4o + Azure Speech + Azure AI Video Indexer + Azure AI Search",
+          "deployment": "Full multi-modal platform",
+          "base_effort_days": 42,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 18,
+            "ML Engineer": 13,
+            "Platform Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4800,
+          "complexity": "Complex",
+          "pros": ["Full modality coverage"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "All modalities required",
+            "Novel cross-modal capabilities",
+            "Real-time processing",
+            "Large-scale content",
+            "Custom model development"
+          ],
+          "risk_factors": [
+            "Technology maturity",
+            "Model quality variance",
+            "Cost management",
+            "Content safety multi-modal",
+            "Cross-modal coherence",
+            "Latency at scale",
+            "Legal/copyright"
+          ],
+          "mitigation_strategies": [
+            "Modality prioritization",
+            "Model evaluation",
+            "Cost controls",
+            "Multi-modal safety",
+            "Quality evaluation",
+            "Performance optimization",
+            "Legal review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Real-time with Azure SignalR & Event Grid",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "Real-time event processing and streaming using Azure SignalR Service and Event Grid.",
+      "key_features": [
+        "Azure SignalR Service for WebSocket",
+        "Azure Event Grid for event routing",
+        "Azure Event Hubs for high-throughput streaming",
+        "Server-sent events support",
+        "Real-time LLM response streaming",
+        "Azure Functions event triggers"
+      ],
+      "standard_tooling": "Azure SignalR Service + Azure Event Grid + Azure Event Hubs + Azure Functions",
+      "global_assumptions": [
+        "Real-time requirements are defined",
+        "Latency SLAs are established",
+        "Event patterns are understood",
+        "Scale requirements are known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure SignalR Service + Azure Event Grid + Azure Event Hubs + Azure Functions",
+          "deployment": "Standard Azure real-time deployment",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2700,
+          "complexity": "Complex",
+          "pros": ["Azure-managed real-time"],
+          "cons": ["Standard scale only"],
+          "assumptions": [
+            "Event patterns are standard",
+            "Scale is predictable",
+            "Team has Azure experience",
+            "Latency requirements achievable"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure SignalR Service + Azure Event Grid + Azure Event Hubs + Azure Functions",
+          "deployment": "Enterprise real-time platform",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2700,
+          "complexity": "Complex",
+          "pros": ["Robust streaming"],
+          "cons": ["Operational complexity"],
+          "assumptions": [
+            "Custom event patterns",
+            "Variable scale requirements",
+            "Multiple consumer types",
+            "Monitoring integration"
+          ],
+          "risk_factors": [
+            "Message ordering",
+            "Consumer lag",
+            "Failover complexity",
+            "Monitoring gaps"
+          ],
+          "mitigation_strategies": [
+            "Event design workshop",
+            "Load testing",
+            "Failover testing",
+            "Monitoring strategy"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure SignalR Service + Azure Event Grid + Azure Event Hubs + Azure Functions",
+          "deployment": "Full real-time platform",
+          "base_effort_days": 29,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior Platform Engineer": 13,
+            "Platform Engineer": 8,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2700,
+          "complexity": "Complex",
+          "pros": ["Full real-time capability"],
+          "cons": ["High complexity", "Operational burden"],
+          "assumptions": [
+            "Complex event processing",
+            "Extreme low latency",
+            "Global distribution",
+            "High availability",
+            "Complex failure scenarios"
+          ],
+          "risk_factors": [
+            "Latency SLA achievement",
+            "Global consistency",
+            "Partition tolerance",
+            "Message loss",
+            "Consumer scalability",
+            "Operational complexity",
+            "Cost at scale"
+          ],
+          "mitigation_strategies": [
+            "Latency budget analysis",
+            "Multi-region architecture",
+            "Chaos engineering",
+            "Message delivery design",
+            "Consumer scaling",
+            "Operational runbooks",
+            "Cost modeling"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Model Serving with Azure ML Endpoints",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "High-performance model serving using Azure ML managed online endpoints and batch endpoints.",
+      "key_features": [
+        "Azure ML managed online endpoints",
+        "Azure ML batch endpoints",
+        "Auto-scaling with metrics",
+        "Blue-green deployment",
+        "Model monitoring integration",
+        "Azure Container Apps integration"
+      ],
+      "standard_tooling": "Azure ML Managed Endpoints + Azure Container Apps + Azure Monitor + Azure Traffic Manager",
+      "global_assumptions": [
+        "Model serving requirements are defined",
+        "Compute quotas are available",
+        "Latency/throughput targets are set",
+        "Model formats are compatible"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure ML Managed Endpoints + Azure Container Apps + Azure Monitor + Azure Traffic Manager",
+          "deployment": "Azure ML managed endpoints",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5800,
+          "complexity": "Complex",
+          "pros": ["Azure-managed serving"],
+          "cons": ["Standard optimization"],
+          "assumptions": [
+            "Model formats supported",
+            "Standard optimization sufficient",
+            "Team has Azure ML experience",
+            "Compute allocation available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure ML Managed Endpoints + Azure Container Apps + Azure Monitor + Azure Traffic Manager",
+          "deployment": "Optimized Azure ML endpoints",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5800,
+          "complexity": "Complex",
+          "pros": ["Optimized performance"],
+          "cons": ["Tuning complexity"],
+          "assumptions": [
+            "Custom optimization needed",
+            "Multiple model types",
+            "Auto-scaling requirements",
+            "Cost optimization focus"
+          ],
+          "risk_factors": [
+            "Optimization complexity",
+            "Model compatibility",
+            "Compute utilization",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Performance benchmarking",
+            "Model compatibility testing",
+            "Compute monitoring",
+            "Cost tracking"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure ML Managed Endpoints + Azure Container Apps + Azure Monitor + Azure Traffic Manager",
+          "deployment": "High-performance inference platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Senior Platform Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 5800,
+          "complexity": "Complex",
+          "pros": ["Maximum performance"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "Extreme latency requirements",
+            "Maximum compute efficiency",
+            "Custom optimization",
+            "Global scale deployment",
+            "Cost is critical constraint"
+          ],
+          "risk_factors": [
+            "Latency targets at scale",
+            "GPU supply and cost",
+            "Model serving stability",
+            "Auto-scaling responsiveness",
+            "Multi-region complexity",
+            "Cost optimization pressure",
+            "Technology evolution"
+          ],
+          "mitigation_strategies": [
+            "Latency budget with margin",
+            "GPU procurement strategy",
+            "Stability testing",
+            "Scaling pattern analysis",
+            "Multi-region architecture",
+            "Cost optimization roadmap",
+            "Technology watch"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Privacy with Azure Confidential Computing",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Privacy-preserving ML using Azure Confidential Computing and differential privacy techniques.",
+      "key_features": [
+        "Azure Confidential Computing VMs",
+        "Secure enclaves for model inference",
+        "Differential privacy with Azure ML",
+        "Federated learning patterns",
+        "Data encryption in use",
+        "Compliance certification support"
+      ],
+      "standard_tooling": "Azure Confidential Computing + Azure ML + Azure Key Vault + Azure Policy",
+      "global_assumptions": [
+        "Privacy requirements are defined",
+        "Confidential computing quotas available",
+        "Compliance requirements are known",
+        "Data sensitivity classification exists"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure Confidential Computing + Azure ML + Azure Key Vault + Azure Policy",
+          "deployment": "Standard privacy-preserving setup",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3600,
+          "complexity": "Complex",
+          "pros": ["Azure-supported privacy"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Privacy requirements are clear",
+            "Single use case focus",
+            "Team has confidential computing experience",
+            "Compliance is standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure Confidential Computing + Azure ML + Azure Key Vault + Azure Policy",
+          "deployment": "Enterprise privacy platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3600,
+          "complexity": "Complex",
+          "pros": ["Strong privacy controls"],
+          "cons": ["Implementation complexity"],
+          "assumptions": [
+            "Multiple privacy techniques",
+            "Cross-organization data sharing",
+            "Compliance certification needed",
+            "Performance trade-offs"
+          ],
+          "risk_factors": [
+            "Privacy guarantee validation",
+            "Performance impact",
+            "Compliance certification",
+            "Technology maturity"
+          ],
+          "mitigation_strategies": [
+            "Privacy audit program",
+            "Performance benchmarking",
+            "Compliance expert engagement",
+            "POC with real workloads"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure Confidential Computing + Azure ML + Azure Key Vault + Azure Policy",
+          "deployment": "Full privacy-preserving platform",
+          "base_effort_days": 36,
+          "roles": {
+            "Solution Architect": 8,
+            "Senior ML Engineer": 16,
+            "Security Engineer": 9,
+            "QA Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3600,
+          "complexity": "Complex",
+          "pros": ["Maximum privacy protection"],
+          "cons": ["Very high complexity", "Research-adjacent"],
+          "assumptions": [
+            "Novel privacy requirements",
+            "Multi-party computation",
+            "International compliance",
+            "Adversarial threat model",
+            "Research-level techniques"
+          ],
+          "risk_factors": [
+            "Privacy guarantee strength",
+            "Technology maturity",
+            "Multi-party coordination",
+            "Regulatory interpretation",
+            "Model utility degradation",
+            "Cross-border data flows",
+            "Audit and verification"
+          ],
+          "mitigation_strategies": [
+            "Privacy research partnership",
+            "Technology assessment",
+            "Legal framework",
+            "Regulatory engagement",
+            "Utility-privacy analysis",
+            "Compliance review",
+            "Third-party audit"
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Continuous Learning with Azure ML",
+      "domain": "Operations",
+      "phase": "Phase 3",
+      "description": "Systems for continuous model improvement using Azure ML pipelines and data drift detection.",
+      "key_features": [
+        "Azure ML data drift monitoring",
+        "Automated retraining pipelines",
+        "Azure ML model monitoring",
+        "Feedback collection with App Insights",
+        "A/B testing with managed endpoints",
+        "MLflow integration"
+      ],
+      "standard_tooling": "Azure ML Pipelines + Azure ML Data Drift + Azure ML Model Monitor + Application Insights",
+      "global_assumptions": [
+        "Feedback collection is feasible",
+        "Retraining triggers are defined",
+        "Model governance is established",
+        "Data pipeline exists"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Azure ML Pipelines + Azure ML Data Drift + Azure ML Model Monitor + Application Insights",
+          "deployment": "Standard Azure ML continuous learning",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2100,
+          "complexity": "Complex",
+          "pros": ["Azure ML integration"],
+          "cons": ["Manual intervention needed"],
+          "assumptions": [
+            "Feedback loops established",
+            "Retraining is periodic",
+            "Team has Azure ML experience",
+            "Data quality is good"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Azure ML Pipelines + Azure ML Data Drift + Azure ML Model Monitor + Application Insights",
+          "deployment": "Enterprise continuous learning",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2100,
+          "complexity": "Complex",
+          "pros": ["Automated improvement"],
+          "cons": ["Pipeline complexity"],
+          "assumptions": [
+            "Automated retraining needed",
+            "Drift detection setup",
+            "Multiple feedback sources",
+            "A/B testing required"
+          ],
+          "risk_factors": [
+            "Drift detection accuracy",
+            "Pipeline reliability",
+            "Feedback quality",
+            "A/B test validity"
+          ],
+          "mitigation_strategies": [
+            "Drift threshold tuning",
+            "Pipeline monitoring",
+            "Feedback validation",
+            "A/B test design review"
+          ]
+        },
+        "high_risk": {
+          "tools": "Azure ML Pipelines + Azure ML Data Drift + Azure ML Model Monitor + Application Insights",
+          "deployment": "Full autonomous learning platform",
+          "base_effort_days": 34,
+          "roles": {
+            "Solution Architect": 7,
+            "Senior ML Engineer": 13,
+            "Data Engineer": 10,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2100,
+          "complexity": "Complex",
+          "pros": ["Fully autonomous improvement"],
+          "cons": ["High complexity", "Risk of degradation"],
+          "assumptions": [
+            "Fully automated retraining",
+            "Real-time drift response",
+            "Complex feedback integration",
+            "Autonomous deployment",
+            "Multi-model coordination"
+          ],
+          "risk_factors": [
+            "Model degradation risk",
+            "Feedback manipulation",
+            "Autonomous deployment safety",
+            "Data quality drift",
+            "Concept drift detection",
+            "Retraining costs",
+            "A/B test interference",
+            "Governance and audit"
+          ],
+          "mitigation_strategies": [
+            "Model quality gates",
+            "Feedback validation",
+            "Staged deployment",
+            "Data quality monitoring",
+            "Drift detection ensemble",
+            "Cost controls",
+            "A/B test isolation",
+            "Audit trail"
+          ]
+        }
+      }
+    }
+  ]
+}

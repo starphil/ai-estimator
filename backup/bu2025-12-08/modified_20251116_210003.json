@@ -1,0 +1,402 @@
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1000,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 750,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 670,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 710,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 750,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 580,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 540,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 790,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 670,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.5,
+    "llm_output_default": 10.0,
+    "support_maintenance_pct": 0.12,
+    "infrastructure_setup_days": 12,
+    "security_assessment_days": 6,
+    "compliance_documentation_days": 4,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 20,
+      "Phase 2": 15,
+      "Phase 3": 20
+    }
+  },
+  "scaling_defaults": {
+    "active_users": [
+      4000,
+      12000,
+      28000
+    ],
+    "requests_per_month": [
+      800000,
+      3200000,
+      8000000
+    ],
+    "document_corpus_gb": [
+      400,
+      1600,
+      4000
+    ],
+    "documents_per_day": [
+      8000,
+      32000,
+      80000
+    ],
+    "avg_prompt_tokens": [
+      1800,
+      2250,
+      2700
+    ],
+    "avg_completion_tokens": [
+      450,
+      540,
+      675
+    ],
+    "agent_workflows_per_month": [
+      0,
+      120000,
+      400000
+    ]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "End-to-end orchestration managing retrieval, ranking, prompt assembly, and generation with intelligent fallbacks.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query \u2192 retrieve \u2192 rerank \u2192 generate)",
+        "Hybrid search orchestration (vector + keyword fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery",
+        "Request/response validation and transformation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + FastAPI + Cloud Run + Firestore",
+          "deployment": "Serverless GCP (Cloud Run + managed services)",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 34,
+            "Backend Developer": 18,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 640,
+          "complexity": "Medium",
+          "pros": [
+            "No licensing",
+            "GCP native",
+            "Auto-scaling",
+            "Simple ops"
+          ],
+          "cons": [
+            "Custom orchestration",
+            "Limited enterprise features",
+            "OSS approval needed"
+          ]
+        },
+        "Balanced": {
+          "tools": "Vertex AI + Cloud Functions + Firestore + LangChain",
+          "deployment": "Fully managed GCP services",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 28,
+            "Backend Developer": 14,
+            "Platform Engineer": 6,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 960,
+          "complexity": "Medium",
+          "pros": [
+            "Fully approved",
+            "Enterprise support",
+            "Native integration",
+            "Proven patterns"
+          ],
+          "cons": [
+            "Moderate cost",
+            "Some custom code required"
+          ]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder + Vertex AI Search",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 22,
+            "Platform Engineer": 12,
+            "Backend Developer": 4
+          },
+          "annual_license_gbp": 48000,
+          "base_monthly_infra_gbp": 1760,
+          "complexity": "Simple",
+          "pros": [
+            "Fastest deployment",
+            "Full Google support",
+            "Integrated governance",
+            "Low code"
+          ],
+          "cons": [
+            "Highest cost",
+            "GCP lock-in",
+            "Less flexibility"
+          ]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [
+        "LangChain (requires approval)"
+      ],
+      "scaling_notes": "Cloud Run scales 0\u21921000 instances automatically. Cost scales with request volume and LLM usage."
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "domain": "Data Layer",
+      "phase": "Phase 1",
+      "description": "Automated pipeline for multi-format document processing, text extraction, and intelligent chunking.",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, images with OCR)",
+        "Semantic chunking with overlap and boundary detection",
+        "Metadata enrichment (source, timestamp, permissions)",
+        "Data quality validation and monitoring",
+        "Incremental updates and versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage + Cloud Functions + Document AI + Custom Python",
+          "deployment": "GCP serverless",
+          "base_effort_days": 38,
+          "roles": {
+            "Data Engineer": 22,
+            "ML Engineer": 12,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 440,
+          "complexity": "Medium",
+          "pros": [
+            "Fully approved",
+            "Good OCR",
+            "Serverless scaling"
+          ],
+          "cons": [
+            "Custom chunking logic",
+            "Manual tuning needed"
+          ]
+        },
+        "Balanced": {
+          "tools": "Document AI + Dataflow + BigQuery + Unstructured.io",
+          "deployment": "Managed GCP + third-party API",
+          "base_effort_days": 30,
+          "roles": {
+            "Data Engineer": 17,
+            "ML Engineer": 10,
+            "Platform Engineer": 3
+          },
+          "annual_license_gbp": 12000,
+          "base_monthly_infra_gbp": 640,
+          "complexity": "Medium",
+          "pros": [
+            "Best-in-class parsing",
+            "Handles complex documents",
+            "Proven patterns"
+          ],
+          "cons": [
+            "Third-party dependency",
+            "API costs"
+          ]
+        },
+        "Best-in-Class": {
+          "tools": "Document AI Enterprise + Dataflow + BigQuery",
+          "deployment": "Fully managed GCP Enterprise",
+          "base_effort_days": 27,
+          "roles": {
+            "Data Engineer": 14,
+            "ML Engineer": 9,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 24000,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": [
+            "Enterprise SLA",
+            "Advanced OCR",
+            "Compliance features",
+            "Custom processor training"
+          ],
+          "cons": [
+            "Highest cost",
+            "Requires enterprise agreement"
+          ]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [
+        "Unstructured.io (requires approval)",
+        "LangChain text splitters"
+      ],
+      "scaling_notes": "Document AI: \u00a31.50 per 1000 pages. Storage grows 1.5\u00d7 raw size. Chunking adds 10-15% processing time."
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "High-performance vector database with approximate nearest neighbor search for semantic retrieval.",
+      "key_features": [
+        "Sub-100ms p95 latency for similarity search",
+        "Metadata filtering and multi-tenancy",
+        "Real-time indexing and updates",
+        "Backup, replication, and disaster recovery",
+        "Integration with keyword search (hybrid)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vertex AI Vector Search (Matching Engine)",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 14,
+            "Data Engineer": 9,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": [
+            "Fully managed",
+            "GCP native",
+            "Auto-scaling",
+            "Good performance"
+          ],
+          "cons": [
+            "Limited hybrid search",
+            "Newer service",
+            "Regional availability"
+          ]
+        },
+        "Balanced": {
+          "tools": "BigQuery Vector Search + Vertex AI Matching Engine",
+          "deployment": "Unified GCP data platform",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 11,
+            "Data Engineer": 7,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": [
+            "Unified platform",
+            "SQL interface",
+            "Hybrid search",
+            "Analytics integration"
+          ],
+          "cons": [
+            "Moderate cost",
+            "Learning curve"
+          ]
+        },
+        "Best-in-Class": {
+          "tools": "Pinecone Enterprise",
+          "deployment": "Managed SaaS with GCP integration",
+          "base_effort_days": 18,
+          "roles": {
+            "ML Engineer": 10,
+            "Platform Engineer": 6,
+            "Data Engineer": 2
+          },
+          "annual_license_gbp": 32000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Simple",
+          "pros": [
+            "Best performance",
+            "Enterprise support",
+            "Advanced filtering",
+            "Proven at scale"
+          ],
+          "cons": [
+            "Highest cost",
+            "Third-party dependency",
+            "Data egress costs"
+          ]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Vertex AI Vector Search: \u00a30.15/GB/month. Pinecone: \u00a30.20/GB/month + query costs."
+    }
+  ],
+  "_metadata": {
+    "modification_notes": "Reduced costs by 20% through: (1) Day rates reduced by 16-17% across all roles, (2) Base effort days reduced by 20% for all capability implementations, (3) Infrastructure costs reduced by 20%, (4) Support/maintenance reduced from 15% to 12%, (5) Phase overheads reduced by 20%, (6) Infrastructure setup days reduced from 15 to 12, (7) Security assessment reduced from 8 to 6 days, (8) Compliance documentation reduced from 5 to 4 days, (9) Scaling parameters reduced by 20% (active users, requests, document corpus, workflows, token usage) to reflect lower operational scale and corresponding cost savings",
+    "selected_capabilities": [
+      {
+        "id": 1,
+        "included": true,
+        "implementation_option": "Cheapest"
+      },
+      {
+        "id": 2,
+        "included": true,
+        "implementation_option": "Cheapest"
+      },
+      {
+        "id": 3,
+        "included": true,
+        "implementation_option": "Cheapest"
+      }
+    ],
+    "phases_included": [
+      "Phase 1",
+      "Phase 3"
+    ],
+    "cost_types_included": [
+      "labour",
+      "infrastructure",
+      "licenses"
+    ]
+  }
+}

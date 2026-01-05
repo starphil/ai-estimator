@@ -1,0 +1,1167 @@
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1200,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 800,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 850,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 900,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 700,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 650,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 950,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 800,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.085,
+    "storage_gb_month": 0.023,
+    "vector_db_gb_month": 0.18,
+    "llm_input_default": 3.00,
+    "llm_output_default": 15.00,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 18,
+    "security_assessment_days": 10,
+    "compliance_documentation_days": 6,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 28,
+      "Phase 2": 22,
+      "Phase 3": 28
+    }
+  },
+  
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [1000000, 4000000, 10000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [0, 150000, 500000]
+  },
+  
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "End-to-end orchestration managing retrieval, ranking, prompt assembly, and generation with intelligent fallbacks on AWS.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query → retrieve → rerank → generate)",
+        "Hybrid search orchestration (vector + keyword fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery",
+        "Request/response validation and transformation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + AWS Lambda + API Gateway + DynamoDB",
+          "deployment": "Serverless AWS (Lambda + managed services)",
+          "base_effort_days": 78,
+          "roles": {
+            "ML Engineer": 44,
+            "Backend Developer": 24,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["No licensing", "AWS native", "Auto-scaling", "Pay-per-use", "Simple ops"],
+          "cons": ["Custom orchestration", "Cold starts", "OSS approval needed", "Lambda limits"]
+        },
+        "Balanced": {
+          "tools": "AWS Bedrock + Step Functions + Lambda + DynamoDB",
+          "deployment": "Fully managed AWS services",
+          "base_effort_days": 65,
+          "roles": {
+            "ML Engineer": 37,
+            "Backend Developer": 18,
+            "Platform Engineer": 8,
+            "QA/Test Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1300,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Enterprise support", "Native integration", "Proven patterns", "No cold starts"],
+          "cons": ["Moderate cost", "Some custom code required", "Step Functions complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "AWS Bedrock Agents + Knowledge Bases + Guardrails",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 30,
+            "Platform Engineer": 15,
+            "Backend Developer": 5
+          },
+          "annual_license_gbp": 72000,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Simple",
+          "pros": ["Fastest deployment", "Full AWS support", "Integrated governance", "Low code", "Built-in guardrails"],
+          "cons": ["Highest cost", "AWS lock-in", "Less flexibility", "Premium pricing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain (requires approval)"],
+      "scaling_notes": "Lambda scales 0→1000 concurrent executions. Cost scales with request volume and Bedrock usage. Step Functions: \$0.025 per 1K state transitions."
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "domain": "Data Layer",
+      "phase": "Phase 1",
+      "description": "Automated pipeline for multi-format document processing, text extraction, and intelligent chunking on AWS.",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, images with OCR)",
+        "Semantic chunking with overlap and boundary detection",
+        "Metadata enrichment (source, timestamp, permissions)",
+        "Data quality validation and monitoring",
+        "Incremental updates and versioning"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "S3 + Lambda + Textract + Custom Python",
+          "deployment": "AWS serverless",
+          "base_effort_days": 52,
+          "roles": {
+            "Data Engineer": 30,
+            "ML Engineer": 16,
+            "Platform Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Excellent OCR (Textract)", "Serverless scaling", "S3 integration"],
+          "cons": ["Custom chunking logic", "Manual tuning needed", "Textract costs"]
+        },
+        "Balanced": {
+          "tools": "Textract + Lambda + S3 + Glue + Unstructured.io API",
+          "deployment": "Managed AWS + third-party API",
+          "base_effort_days": 42,
+          "roles": {
+            "Data Engineer": 24,
+            "ML Engineer": 13,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 18000,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Best-in-class parsing", "Handles complex documents", "Proven patterns", "AWS Glue ETL"],
+          "cons": ["Third-party dependency", "API costs", "Glue learning curve"]
+        },
+        "Best-in-Class": {
+          "tools": "Textract + Comprehend + Glue + S3 + Bedrock Data Automation",
+          "deployment": "Fully managed AWS Enterprise",
+          "base_effort_days": 38,
+          "roles": {
+            "Data Engineer": 19,
+            "ML Engineer": 13,
+            "Platform Engineer": 6
+          },
+          "annual_license_gbp": 36000,
+          "base_monthly_infra_gbp": 1650,
+          "complexity": "Medium",
+          "pros": ["Enterprise SLA", "Advanced OCR + NLP", "Compliance features", "Bedrock integration"],
+          "cons": ["Highest cost", "Requires enterprise agreement", "Complex setup"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["Unstructured.io (requires approval)", "LangChain text splitters"],
+      "scaling_notes": "Textract: \$1.50 per 1000 pages. S3 storage grows 1.5× raw size. Glue: \$0.44 per DPU-hour."
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "High-performance vector database with approximate nearest neighbor search for semantic retrieval on AWS.",
+      "key_features": [
+        "Sub-100ms p95 latency for similarity search",
+        "Metadata filtering and multi-tenancy",
+        "Real-time indexing and updates",
+        "Backup, replication, and disaster recovery",
+        "Integration with keyword search (hybrid)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "OpenSearch Serverless (vector engine)",
+          "deployment": "Fully managed AWS",
+          "base_effort_days": 38,
+          "roles": {
+            "ML Engineer": 18,
+            "Data Engineer": 13,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "AWS native", "Hybrid search built-in", "Good performance"],
+          "cons": ["Higher base cost than alternatives", "Newer vector features", "OCU pricing complexity"]
+        },
+        "Balanced": {
+          "tools": "Amazon RDS for PostgreSQL + pgvector",
+          "deployment": "Managed AWS database",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 16,
+            "Data Engineer": 11,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Medium",
+          "pros": ["Mature platform", "SQL interface", "Cost effective", "Excellent AWS integration"],
+          "cons": ["Manual index tuning", "Scaling complexity", "Performance tuning needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Amazon Bedrock Knowledge Bases (Aurora + OpenSearch)",
+          "deployment": "Fully managed with acceleration",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 15,
+            "Data Engineer": 9,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Simple",
+          "pros": ["Best performance", "Enterprise SLA", "Bedrock native", "Full compliance", "Automatic optimization"],
+          "cons": ["Highest cost", "Bedrock dependency", "Less control"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "OpenSearch Serverless: OCU-based pricing (~\$700/month base). RDS pgvector: db.r6g.2xlarge ~\$950/month. Query cost scales with volume."
+    },
+    {
+      "id": 4,
+      "name": "Embedding Service",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "Scalable embedding generation service with batching, caching, and multi-model support on AWS.",
+      "key_features": [
+        "Multi-model support (text, code, multilingual)",
+        "Automatic batching and rate limiting",
+        "Embedding cache for cost optimization",
+        "Model versioning and A/B testing",
+        "Usage tracking and cost allocation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "AWS Bedrock Embeddings (Titan Embeddings)",
+          "deployment": "Fully managed API",
+          "base_effort_days": 19,
+          "roles": {
+            "ML Engineer": 11,
+            "Backend Developer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 420,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Approved", "Multilingual", "Auto-scaling", "Simple integration"],
+          "cons": ["API costs scale with volume", "Limited model options", "Bedrock dependency"]
+        },
+        "Balanced": {
+          "tools": "Bedrock Embeddings + ElastiCache (Redis) cache",
+          "deployment": "Managed with caching layer",
+          "base_effort_days": 24,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 8,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Simple",
+          "pros": ["Cost optimized", "Reduced latency", "Cache hits save 60-70%", "Redis managed"],
+          "cons": ["Cache management overhead", "ElastiCache costs", "Moderate complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Embeddings + Multi-model routing + Advanced cache + CloudFront",
+          "deployment": "Enterprise with optimization",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 9,
+            "Platform Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Best cost optimization", "Multi-model support", "CDN acceleration", "Advanced analytics"],
+          "cons": ["Higher complexity", "More maintenance", "CloudFront config"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Bedrock Titan Embeddings: \$0.10 per 1M tokens (~\$0.0001 per embedding). 10K docs/day × 2K tokens = 600M tokens/month = \$60/month base. Caching reduces by 60-70%."
+    },
+    {
+      "id": 5,
+      "name": "Model Selection Gateway",
+      "domain": "Serving & Governance",
+      "phase": "Phase 1",
+      "description": "Unified gateway for multi-provider LLM access with intelligent routing, fallbacks, and cost optimization on AWS.",
+      "key_features": [
+        "Multi-provider routing (Bedrock, Anthropic, OpenAI)",
+        "Intelligent model selection based on cost/latency/capability",
+        "Automatic fallback chains",
+        "Rate limiting and quota management",
+        "Usage analytics and cost tracking"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Lambda + API Gateway + Bedrock",
+          "deployment": "Serverless AWS",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 19,
+            "Backend Developer": 16,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 550,
+          "complexity": "Medium",
+          "pros": ["Approved stack", "Flexible routing", "Cost effective", "Serverless scaling"],
+          "cons": ["Custom routing logic", "Manual provider integration", "Cold starts"]
+        },
+        "Balanced": {
+          "tools": "API Gateway + Lambda + Bedrock + CloudWatch",
+          "deployment": "Managed AWS with monitoring",
+          "base_effort_days": 33,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 12,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 850,
+          "complexity": "Medium",
+          "pros": ["Good features", "Advanced analytics", "Policy enforcement", "Approved"],
+          "cons": ["Moderate cost", "API Gateway limits", "Custom code needed"]
+        },
+        "Best-in-Class": {
+          "tools": "AWS App Mesh + Bedrock + API Gateway + X-Ray",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 29,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 10,
+            "Platform Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Full governance", "Best monitoring", "Compliance ready", "Service mesh benefits"],
+          "cons": ["Highest cost", "App Mesh complexity", "Over-engineered for simple use"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "API Gateway: \$3.50 per million requests. Lambda: \$0.20 per 1M requests. 1M requests/month = \$3.7K/month. Intelligent routing reduces LLM costs 25-35%."
+    },
+    {
+      "id": 6,
+      "name": "Prompt Library",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "Centralized prompt template repository with versioning, testing, and optimization capabilities on AWS.",
+      "key_features": [
+        "Template versioning with Git integration",
+        "Variable substitution and validation",
+        "Few-shot example management",
+        "A/B testing framework",
+        "Performance analytics and optimization"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "S3 + DynamoDB + Jinja2 + CodePipeline",
+          "deployment": "AWS-native",
+          "base_effort_days": 32,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 11,
+            "DevOps Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 220,
+          "complexity": "Simple",
+          "pros": ["Simple", "Approved stack", "Version controlled", "Very low cost"],
+          "cons": ["Basic features", "Custom UI needed", "Manual optimization"]
+        },
+        "Balanced": {
+          "tools": "Bedrock Prompt Management + DynamoDB + LangChain",
+          "deployment": "Managed AWS + framework",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 8,
+            "DevOps Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 340,
+          "complexity": "Simple",
+          "pros": ["Native AWS", "Good features", "Community support", "A/B testing"],
+          "cons": ["OSS approval for LangChain", "Moderate cost"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Prompt Management + Prompt Flows + CloudWatch Insights",
+          "deployment": "Fully managed",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 16,
+            "Backend Developer": 5,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 480,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Auto-optimization", "Native analytics", "Enterprise support"],
+          "cons": ["Higher cost", "Less flexibility", "Bedrock dependency"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangChain (requires approval)"],
+      "scaling_notes": "Library: 50 templates (Year 1) → 300 (Year 3). S3: \$0.023/GB. DynamoDB: \$0.25/GB. Optimized prompts reduce token usage 20-30%."
+    },
+    {
+      "id": 7,
+      "name": "Reranker",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 2",
+      "description": "Advanced reranking service using cross-encoders and LLM scoring to improve retrieval relevance on AWS.",
+      "key_features": [
+        "Cross-encoder reranking models",
+        "LLM-as-judge scoring option",
+        "Configurable rerank depth",
+        "Score fusion strategies",
+        "Quality evaluation and A/B testing"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "SageMaker + Custom cross-encoder (Sentence-Transformers)",
+          "deployment": "Hybrid (managed + custom model)",
+          "base_effort_days": 33,
+          "roles": {
+            "ML Engineer": 21,
+            "MLOps Engineer": 9,
+            "Platform Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 450,
+          "complexity": "Medium",
+          "pros": ["Cost effective", "Good quality", "Customizable", "SageMaker managed"],
+          "cons": ["Model management overhead", "OSS approval needed", "Endpoint costs"]
+        },
+        "Balanced": {
+          "tools": "Bedrock + Custom LLM reranker + SageMaker",
+          "deployment": "Fully managed + custom",
+          "base_effort_days": 26,
+          "roles": {
+            "ML Engineer": 16,
+            "MLOps Engineer": 9,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 680,
+          "complexity": "Medium",
+          "pros": ["Best of both worlds", "High quality", "Flexible", "Bedrock integration"],
+          "cons": ["Moderate cost", "Some custom code", "Dual systems"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock + Claude for reranking + Kendra ranking",
+          "deployment": "Fully managed",
+          "base_effort_days": 22,
+          "roles": {
+            "ML Engineer": 15,
+            "MLOps Engineer": 6,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Best accuracy", "Fully managed", "Enterprise SLA", "Native integration"],
+          "cons": ["Highest cost", "API usage costs", "Kendra pricing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["Sentence-Transformers (requires approval)"],
+      "scaling_notes": "Reranking: 30-40% of queries. Adds 200-400ms latency. Improves relevance 15-25%. SageMaker: ml.g4dn.xlarge ~\$450/month. Bedrock reranking: ~\$3 per 1K requests."
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous agents with tool use, planning, memory, and safety controls on AWS.",
+      "key_features": [
+        "Tool/function calling with validation",
+        "Planning and reasoning (ReAct patterns)",
+        "Conversational memory management",
+        "Safety guardrails and sandboxes",
+        "Human-in-the-loop workflows"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Bedrock + Lambda + DynamoDB",
+          "deployment": "Serverless AWS + OSS",
+          "base_effort_days": 68,
+          "roles": {
+            "ML Engineer": 42,
+            "Backend Developer": 18,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Flexible", "Community support", "Cost effective", "Serverless scaling"],
+          "cons": ["OSS approval needed", "Complex development", "High maintenance", "Cold starts"]
+        },
+        "Balanced": {
+          "tools": "Bedrock Agents + Step Functions + Lambda + DynamoDB",
+          "deployment": "Managed + custom extensions",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 32,
+            "Backend Developer": 16,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Faster development", "Native AWS", "Good support", "Proven patterns"],
+          "cons": ["Moderate cost", "Some custom code needed", "Step Functions complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Agents + Guardrails + Knowledge Bases + Lambda",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 46,
+          "roles": {
+            "ML Engineer": 26,
+            "Backend Developer": 13,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Fastest deployment", "Full support", "Integrated governance", "Built-in guardrails"],
+          "cons": ["Highest cost", "Less flexibility", "AWS lock-in"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)", "LangChain"],
+      "scaling_notes": "Agent workflows: 0 (Phase 1) → 150K/month (Phase 2) → 500K/month (Phase 3). Avg 8 LLM calls per workflow. Bedrock Agents: \$0.002 per agent invocation."
+    },
+    {
+      "id": 9,
+      "name": "Knowledge Graph",
+      "domain": "Data Storage & Reasoning",
+      "phase": "Phase 2",
+      "description": "Graph database for entities, relationships, and structured knowledge representation on AWS.",
+      "key_features": [
+        "Entity and relationship extraction",
+        "Ontology management",
+        "Graph traversal and pattern matching",
+        "Integration with vector search",
+        "Graph algorithms (PageRank, community detection)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Neptune Serverless + Lambda + S3",
+          "deployment": "Managed AWS serverless",
+          "base_effort_days": 54,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 24,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Complex",
+          "pros": ["Fully managed", "Serverless scaling", "Gremlin/SPARQL support", "AWS native"],
+          "cons": ["Neptune learning curve", "NCU pricing complexity", "Limited tooling"]
+        },
+        "Balanced": {
+          "tools": "Neptune (provisioned) + Bedrock + Glue",
+          "deployment": "Managed AWS",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 19,
+            "Data Engineer": 22,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Better performance", "Predictable costs", "Good integration", "Enterprise support"],
+          "cons": ["Higher cost", "Manual scaling", "Provisioned capacity"]
+        },
+        "Best-in-Class": {
+          "tools": "Neptune Analytics + Bedrock + QuickSight",
+          "deployment": "Fully managed AWS analytics",
+          "base_effort_days": 58,
+          "roles": {
+            "ML Engineer": 23,
+            "Data Engineer": 24,
+            "Platform Engineer": 11
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Complex",
+          "pros": ["Best analytics", "Fast queries", "Unified platform", "QuickSight dashboards"],
+          "cons": ["Highest cost", "Analytics-focused", "Limited write performance"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Year 2: 500K nodes, 2M edges. Year 3: 2M nodes, 10M edges. Neptune Serverless: 2.5 NCUs base (~\$1100/month). Provisioned: db.r6g.xlarge ~\$1800/month."
+    },
+    {
+      "id": 10,
+      "name": "Control, Observability & Monitoring",
+      "domain": "Governance",
+      "phase": "Phase 2",
+      "description": "Comprehensive observability covering metrics, logs, traces, quality evaluation, and cost tracking on AWS.",
+      "key_features": [
+        "Distributed tracing (full request lifecycle)",
+        "Quality metrics (relevance, hallucination, safety)",
+        "Cost tracking and attribution",
+        "Performance monitoring (latency, throughput, errors)",
+        "Alerting and incident management"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "CloudWatch + X-Ray + CloudTrail + Custom dashboards",
+          "deployment": "AWS native",
+          "base_effort_days": 40,
+          "roles": {
+            "MLOps Engineer": 23,
+            "DevOps Engineer": 16,
+            "ML Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 650,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Native AWS", "Comprehensive", "Good integration"],
+          "cons": ["Custom quality evaluation", "Manual dashboard setup", "CloudWatch costs"]
+        },
+        "Balanced": {
+          "tools": "CloudWatch + X-Ray + QuickSight + Custom LLM eval",
+          "deployment": "AWS + BI layer",
+          "base_effort_days": 37,
+          "roles": {
+            "MLOps Engineer": 19,
+            "DevOps Engineer": 15,
+            "ML Engineer": 3
+          },
+          "annual_license_gbp": 24000,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Enterprise dashboards", "Advanced analytics", "QuickSight approved", "Good visualization"],
+          "cons": ["Higher cost", "QuickSight licensing", "Custom evaluation logic"]
+        },
+        "Best-in-Class": {
+          "tools": "CloudWatch + X-Ray + Bedrock Model Evaluation + QuickSight + Grafana",
+          "deployment": "Fully managed AWS enterprise",
+          "base_effort_days": 33,
+          "roles": {
+            "MLOps Engineer": 17,
+            "DevOps Engineer": 12,
+            "ML Engineer": 4
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 1900,
+          "complexity": "Medium",
+          "pros": ["Full native integration", "Model evaluation built-in", "Best dashboards", "Grafana for advanced viz"],
+          "cons": ["Highest cost", "Multiple tools", "Grafana licensing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Telemetry: 5-10GB/day logs. Traces: 30-day retention. CloudWatch: \$0.50 per GB ingested. X-Ray: \$5 per 1M traces. QuickSight: \$24K/year base."
+    },
+    {
+      "id": 11,
+      "name": "Prompt/Response Caching",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Multi-tier caching system using exact match and semantic similarity to reduce LLM calls and costs on AWS.",
+      "key_features": [
+        "Exact match caching (prompt hash)",
+        "Semantic similarity caching (embedding-based)",
+        "Configurable TTL and invalidation policies",
+        "Cache hit rate monitoring",
+        "Cost savings analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "ElastiCache for Redis + Custom semantic layer",
+          "deployment": "Managed Redis + custom code",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 17,
+            "Backend Developer": 10,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 450,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Good performance", "Flexible", "Cost effective"],
+          "cons": ["Custom semantic matching", "Manual tuning", "Limited analytics"]
+        },
+        "Balanced": {
+          "tools": "ElastiCache for Redis + OpenSearch for semantic cache",
+          "deployment": "Fully managed AWS",
+          "base_effort_days": 24,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 8,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 680,
+          "complexity": "Medium",
+          "pros": ["Native AWS", "Excellent semantic matching", "Good analytics", "Unified platform"],
+          "cons": ["Moderate cost", "Two systems to manage", "OpenSearch complexity"]
+        },
+        "Best-in-Class": {
+          "tools": "ElastiCache + Bedrock prompt caching + CloudWatch",
+          "deployment": "Fully managed with native features",
+          "base_effort_days": 21,
+          "roles": {
+            "ML Engineer": 13,
+            "Backend Developer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1150,
+          "complexity": "Simple",
+          "pros": ["Native prompt caching", "Best integration", "Automatic optimization", "Lowest maintenance"],
+          "cons": ["Highest cost", "Bedrock-specific features", "Premium pricing"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Cache: 40-60% hit rate achievable. Saves 40-50% on LLM costs. ElastiCache: cache.r6g.large ~\$450/month. Bedrock caching: 90% discount on cached tokens."
+    },
+    {
+      "id": 12,
+      "name": "Enhanced Agent Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Advanced multi-agent coordination with autonomous planning, self-correction, and collaborative workflows on AWS.",
+      "key_features": [
+        "Multi-agent coordination and communication",
+        "Autonomous task delegation and planning",
+        "Self-correction and reflection loops",
+        "Consensus mechanisms",
+        "Advanced safety and oversight"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Bedrock + Step Functions + SQS",
+          "deployment": "Serverless + OSS framework",
+          "base_effort_days": 82,
+          "roles": {
+            "ML Engineer": 50,
+            "Backend Developer": 23,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Flexible", "Cutting-edge", "Community support", "Serverless scaling"],
+          "cons": ["OSS approval", "High complexity", "Extensive testing needed", "Limited support"]
+        },
+        "Balanced": {
+          "tools": "Bedrock Agents + Step Functions + Custom orchestration",
+          "deployment": "Managed + custom extensions",
+          "base_effort_days": 66,
+          "roles": {
+            "ML Engineer": 39,
+            "Backend Developer": 17,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1650,
+          "complexity": "Complex",
+          "pros": ["Native AWS", "Good support", "Proven patterns", "Faster development"],
+          "cons": ["High cost", "Some custom code needed", "Step Functions limits"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Agents + Guardrails + Advanced Features + App Runner",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 32,
+            "Backend Developer": 14,
+            "Platform Engineer": 9
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Medium",
+          "pros": ["Full enterprise support", "Best governance", "Fastest deployment", "Integrated compliance"],
+          "cons": ["Highest cost", "AWS lock-in", "Less flexibility"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)"],
+      "scaling_notes": "Multi-agent workflows: 10-20% of total agent volume. Avg 18 LLM calls per workflow. 35% orchestration overhead. Step Functions: \$0.025 per 1K transitions."
+    },
+    {
+      "id": 13,
+      "name": "Advanced GraphRAG",
+      "domain": "Retrieval & Reasoning",
+      "phase": "Phase 3",
+      "description": "Unified retrieval combining semantic search with graph traversal for explainable multi-hop reasoning on AWS.",
+      "key_features": [
+        "Unified vector + graph retrieval",
+        "Reasoning path extraction and explanation",
+        "Multi-hop query execution",
+        "Provenance and lineage tracking",
+        "Automated graph maintenance"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "OpenSearch + Neptune Serverless + Custom orchestration",
+          "deployment": "AWS unified platform + custom",
+          "base_effort_days": 68,
+          "roles": {
+            "ML Engineer": 36,
+            "Data Engineer": 24,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1900,
+          "complexity": "Complex",
+          "pros": ["Unified AWS platform", "Serverless scaling", "Good performance", "Approved"],
+          "cons": ["Custom integration", "Complex queries", "NCU pricing"]
+        },
+        "Balanced": {
+          "tools": "OpenSearch + Neptune (provisioned) + Bedrock",
+          "deployment": "Managed multi-service",
+          "base_effort_days": 58,
+          "roles": {
+            "ML Engineer": 28,
+            "Data Engineer": 23,
+            "Platform Engineer": 7
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Best graph features", "Predictable costs", "Good integration", "Enterprise support"],
+          "cons": ["High cost", "Multi-service complexity", "Manual scaling"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Knowledge Bases + Neptune Analytics + Kendra",
+          "deployment": "Fully managed AWS",
+          "base_effort_days": 73,
+          "roles": {
+            "ML Engineer": 36,
+            "Data Engineer": 27,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3600,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Best AWS integration", "Enterprise SLA", "Unified billing"],
+          "cons": ["Highest cost", "Kendra pricing", "Complex setup"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "GraphRAG: 30-40% of complex queries (Year 3). 3-4× cost vs vector-only. Graph: 2M nodes, 10M edges. Kendra: \$810/month base + \$0.40 per 1K queries."
+    },
+    {
+      "id": 14,
+      "name": "Continuous Learning & Optimization",
+      "domain": "Governance",
+      "phase": "Phase 3",
+      "description": "Automated feedback loops and reinforcement learning to continuously improve system performance on AWS.",
+      "key_features": [
+        "Automated feedback collection",
+        "Model performance tracking and drift detection",
+        "Adaptive model routing",
+        "Automated prompt optimization",
+        "A/B testing and experimentation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Lambda + S3 + Athena + SageMaker Experiments + Custom ML",
+          "deployment": "AWS-native + custom code",
+          "base_effort_days": 55,
+          "roles": {
+            "ML Engineer": 36,
+            "Data Engineer": 14,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 950,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Flexible", "Cost effective", "Full control"],
+          "cons": ["Manual optimization", "Complex development", "High maintenance"]
+        },
+        "Balanced": {
+          "tools": "SageMaker Experiments + Model Monitor + Bedrock + QuickSight",
+          "deployment": "Managed AWS services",
+          "base_effort_days": 46,
+          "roles": {
+            "ML Engineer": 28,
+            "Data Engineer": 12,
+            "MLOps Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1550,
+          "complexity": "Medium",
+          "pros": ["Good automation", "Native integration", "Enterprise dashboards", "Faster deployment"],
+          "cons": ["Higher cost", "Some manual work", "QuickSight licensing"]
+        },
+        "Best-in-Class": {
+          "tools": "SageMaker Feature Store + AutoML + Bedrock Evaluation + CloudWatch",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 39,
+          "roles": {
+            "ML Engineer": 24,
+            "MLOps Engineer": 14,
+            "Data Engineer": 1
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2450,
+          "complexity": "Medium",
+          "pros": ["Full automation", "Best monitoring", "Enterprise support", "Lowest maintenance"],
+          "cons": ["Highest cost", "AWS-specific", "Feature Store overhead"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Feedback: 10-15% of requests. Retraining: Monthly → Weekly. A/B tests: 5-10 concurrent. ROI: 20-30% improvement. Feature Store: \$0.25 per GB-month."
+    },
+    {
+      "id": 15,
+      "name": "Semantic BI Layer",
+      "domain": "Analytics & Insights",
+      "phase": "Phase 2",
+      "description": "Natural language interface to business data enabling conversational analytics with governance on AWS.",
+      "key_features": [
+        "Natural language to SQL translation",
+        "Context-aware query generation",
+        "Data visualization recommendations",
+        "Access control and data governance",
+        "Conversational follow-up queries"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Bedrock + Athena + Custom NL2SQL + QuickSight",
+          "deployment": "AWS-native with custom code",
+          "base_effort_days": 52,
+          "roles": {
+            "Backend Developer": 19,
+            "Data Engineer": 23,
+            "ML Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1050,
+          "complexity": "Complex",
+          "pros": ["Fully approved", "Cost effective", "Full control", "Native AWS"],
+          "cons": ["Custom NL2SQL development", "70-75% accuracy", "High maintenance", "Limited features"]
+        },
+        "Balanced": {
+          "tools": "Bedrock + Athena + QuickSight Q",
+          "deployment": "Fully managed AWS",
+          "base_effort_days": 38,
+          "roles": {
+            "Backend Developer": 11,
+            "Data Engineer": 17,
+            "ML Engineer": 8,
+            "Platform Engineer": 2
+          },
+          "annual_license_gbp": 30000,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Native integration", "Good accuracy (80-85%)", "Enterprise dashboards", "QuickSight Q approved"],
+          "cons": ["QuickSight Q licensing", "Some custom code", "Q pricing"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock + Athena + QuickSight Q + Kendra",
+          "deployment": "Fully managed AWS",
+          "base_effort_days": 28,
+          "roles": {
+            "Backend Developer": 8,
+            "Data Engineer": 12,
+            "ML Engineer": 7,
+            "Platform Engineer": 1
+          },
+          "annual_license_gbp": 30000,
+          "base_monthly_infra_gbp": 2250,
+          "complexity": "Simple",
+          "pros": ["Fully approved", "Native integration", "Best accuracy (85-90%)", "Fastest deployment", "Lowest maintenance"],
+          "cons": ["High infrastructure cost", "QuickSight Q + Kendra licensing", "AWS lock-in"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "BI queries: 5-10% of total. Athena: \$5/TB scanned. QuickSight Q: \$250/user/month. Kendra: \$810/month base."
+    },
+    {
+      "id": 16,
+      "name": "Autonomous Multiagent Systems",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Fully autonomous multi-agent systems with complex task decomposition and adaptive coordination on AWS.",
+      "key_features": [
+        "Autonomous task decomposition",
+        "Parallel agent execution",
+        "Dynamic resource allocation",
+        "Conflict resolution mechanisms",
+        "Performance-based agent selection"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + Bedrock + ECS Fargate + Custom orchestration",
+          "deployment": "Serverless AWS + OSS",
+          "base_effort_days": 96,
+          "roles": {
+            "ML Engineer": 60,
+            "Backend Developer": 25,
+            "Platform Engineer": 11
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Complex",
+          "pros": ["Cutting-edge", "Flexible", "Community support", "Container-based"],
+          "cons": ["OSS approval", "Experimental", "High risk", "Extensive testing"]
+        },
+        "Balanced": {
+          "tools": "Bedrock Agents + Step Functions + Multi-agent framework",
+          "deployment": "Managed AWS + custom extensions",
+          "base_effort_days": 77,
+          "roles": {
+            "ML Engineer": 46,
+            "Backend Developer": 20,
+            "Platform Engineer": 11
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Native AWS", "Good support", "Faster development", "Proven patterns"],
+          "cons": ["High cost", "Complex coordination", "Custom code needed"]
+        },
+        "Best-in-Class": {
+          "tools": "Bedrock Agents + Guardrails + Advanced Multi-agent + App Runner",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 63,
+          "roles": {
+            "ML Engineer": 36,
+            "Backend Developer": 17,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3300,
+          "complexity": "Medium",
+          "pros": ["Enterprise support", "Best governance", "Fastest deployment", "Full compliance"],
+          "cons": ["Highest cost", "AWS lock-in", "Emerging technology"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": ["LangGraph (requires approval)"],
+      "scaling_notes": "Autonomous workflows: 15-20% of agent volume (Year 3). Avg 25 LLM calls. 70-80% reduction in human intervention. ECS Fargate: \$0.04 per vCPU-hour."
+    },
+    {
+      "id": 17,
+      "name": "Budget Guardrails + Alerts",
+      "domain": "Governance",
+      "phase": "Phase 2",
+      "description": "Real-time cost monitoring with automated budget enforcement and predictive alerting on AWS.",
+      "key_features": [
+        "Real-time cost tracking and attribution",
+        "Budget quotas and automatic throttling",
+        "Predictive cost alerting",
+        "Cost optimization recommendations",
+        "Chargeback and showback reporting"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cost Explorer API + CloudWatch + Custom dashboards + SNS",
+          "deployment": "AWS-native",
+          "base_effort_days": 28,
+          "roles": {
+            "ML Engineer": 14,
+            "Backend Developer": 12,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 340,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Real-time", "Flexible", "Native AWS"],
+          "cons": ["Custom development", "Manual threshold management", "Basic features"]
+        },
+        "Balanced": {
+          "tools": "Cost Explorer + CloudWatch + QuickSight + AWS Budgets",
+          "deployment": "Managed AWS + BI",
+          "base_effort_days": 24,
+          "roles": {
+            "ML Engineer": 11,
+            "Backend Developer": 11,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 680,
+          "complexity": "Medium",
+          "pros": ["Enterprise dashboards", "Good analytics", "QuickSight approved", "Automated alerts"],
+          "cons": ["Higher cost", "QuickSight licensing", "Some custom code"]
+        },
+        "Best-in-Class": {
+          "tools": "Cost Explorer + QuickSight + Bedrock cost optimization + Compute Optimizer",
+          "deployment": "Fully managed enterprise",
+          "base_effort_days": 21,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 9,
+            "DevOps Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1050,
+          "complexity": "Simple",
+          "pros": ["Predictive analytics", "Best automation", "ML-powered recommendations", "Full integration"],
+          "cons": ["Highest cost", "Complex setup initially", "Multiple services"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Prevents overruns (target: <5% variance). Automated throttling. Predictive alerts 48-72 hours ahead. AWS Budgets: \$0.02 per budget per day."
+    }
+  ]
+}

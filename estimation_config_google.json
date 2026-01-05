@@ -1,0 +1,2030 @@
+{
+  "_metadata": {
+    "version": "4.1",
+    "name": "GCP & Google ADK Focus",
+    "description": "Risk-based estimation optimized for Google Cloud Platform with Agent Development Kit (ADK) and Vertex AI",
+    "last_updated": "2025-01-01",
+    "cloud_provider": "Google Cloud Platform",
+    "tooling_philosophy": "GCP-native services with Google ADK for agents, Vertex AI for ML, supplemented by best-in-class OSS where needed",
+    "key_technologies": {
+      "agent_framework": "Google Agent Development Kit (ADK)",
+      "ml_platform": "Vertex AI",
+      "vector_search": "Vertex AI Vector Search + AlloyDB",
+      "llm_access": "Vertex AI Model Garden + Gemini API",
+      "data_platform": "BigQuery + Dataflow + Pub/Sub"
+    },
+    "risk_level_definitions": {
+      "Low Level of Risk": "Well-understood scope, proven GCP patterns, minimal unknowns. Multiplier: 1.0x",
+      "Average Level of Risk": "Typical enterprise GCP implementation with some unknowns. Multiplier: 1.5x",
+      "High Level of Risk": "Significant unknowns, cutting-edge GCP features, complex requirements. Multiplier: 2.0x"
+    }
+  },
+  "roles": {
+    "Solution Architect": {
+      "day_rate": 1200,
+      "description": "GCP architecture design, cross-team coordination, Google Cloud certifications"
+    },
+    "Senior ML Engineer": {
+      "day_rate": 1100,
+      "description": "Vertex AI specialist, ML system design and ADK implementation"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "ML development, model training, Vertex AI pipelines"
+    },
+    "Senior Platform Engineer": {
+      "day_rate": 1000,
+      "description": "GCP infrastructure, GKE, Cloud Run, Terraform"
+    },
+    "Platform Engineer": {
+      "day_rate": 800,
+      "description": "GCP services deployment and operations"
+    },
+    "Data Engineer": {
+      "day_rate": 850,
+      "description": "BigQuery, Dataflow, data pipelines, Pub/Sub"
+    },
+    "Security Engineer": {
+      "day_rate": 950,
+      "description": "GCP IAM, VPC Service Controls, Cloud Armor"
+    },
+    "QA Engineer": {
+      "day_rate": 700,
+      "description": "Testing strategy, Vertex AI evaluation"
+    },
+    "Technical Writer": {
+      "day_rate": 600,
+      "description": "Documentation, runbooks, knowledge management"
+    },
+    "Project Manager": {
+      "day_rate": 900,
+      "description": "Project coordination, stakeholder management"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.048,
+    "storage_gb_month": 0.020,
+    "vector_db_gb_month": 0.12,
+    "llm_input_default": 0.075,
+    "llm_output_default": 0.30,
+    "support_maintenance_pct": 0.15,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.3,
+      "Complex": 1.6
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 20,
+      "Phase 3": 15
+    },
+    "risk_multipliers": {
+      "Low Level of Risk": 1.0,
+      "Average Level of Risk": 1.5,
+      "High Level of Risk": 2.0
+    },
+    "infrastructure_setup_days": 12,
+    "llm_provisioning_days": 1,
+    "security_assessment_days": 5,
+    "compliance_documentation_days": 3
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 30000],
+    "requests_per_month": [1000000, 3000000, 6000000],
+    "document_corpus_gb": [500, 1500, 3000],
+    "documents_per_day": [500, 1500, 3000],
+    "avg_prompt_tokens": [1500, 2000, 2500],
+    "avg_completion_tokens": [500, 750, 1000],
+    "agent_workflows_per_month": [10000, 50000, 100000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "LLM Gateway & Model Router",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "GCP-native LLM gateway leveraging Vertex AI Model Garden for multi-model access with intelligent routing, cost optimization, and enterprise-grade reliability.",
+      "key_features": [
+        "Vertex AI Model Garden integration (Gemini, Claude, Llama, Mistral)",
+        "Intelligent model routing based on task complexity and cost",
+        "Apigee-based API management with quota and rate limiting",
+        "Real-time cost tracking with BigQuery analytics",
+        "Automatic failover between model endpoints",
+        "Request caching with Memorystore for Redis"
+      ],
+      "standard_tooling": "Vertex AI Model Garden + Apigee API Management + Cloud Run + Memorystore Redis + BigQuery + Cloud Monitoring",
+      "global_assumptions": [
+        "GCP project with Vertex AI API enabled",
+        "Apigee organization provisioned",
+        "Budget alerts configured in GCP",
+        "VPC Service Controls for security"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Model Garden + Apigee API Management + Cloud Run + Memorystore Redis + BigQuery + Cloud Monitoring",
+          "deployment": "Cloud Run with Apigee gateway",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Medium",
+          "pros": ["Native GCP integration", "Managed services reduce ops", "Gemini performance"],
+          "cons": ["GCP lock-in", "Apigee learning curve"],
+          "assumptions": [
+            "Team familiar with Vertex AI",
+            "Standard Apigee patterns",
+            "Single region deployment"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Model Garden + Apigee API Management + Cloud Run + Memorystore Redis + BigQuery + Cloud Monitoring",
+          "deployment": "Multi-region Cloud Run with global Apigee",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Medium",
+          "pros": ["Global availability", "Advanced routing"],
+          "cons": ["Multi-region complexity"],
+          "assumptions": [
+            "Custom routing logic needed",
+            "Cost optimization focus",
+            "Integration with existing GCP services"
+          ],
+          "risk_factors": [
+            "Apigee policy complexity",
+            "Model availability variations",
+            "Cost management at scale"
+          ],
+          "mitigation_strategies": [
+            "Apigee training",
+            "Model fallback chains",
+            "Budget alerts and caps"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Model Garden + Apigee API Management + Cloud Run + Memorystore Redis + BigQuery + Cloud Monitoring",
+          "deployment": "Global multi-region with advanced routing",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Medium",
+          "pros": ["Enterprise scale", "Full GCP ecosystem"],
+          "cons": ["Complex operations", "Cost risk"],
+          "assumptions": [
+            "Global deployment required",
+            "Complex compliance requirements",
+            "Custom model hosting",
+            "Real-time cost optimization"
+          ],
+          "risk_factors": [
+            "Multi-region data residency",
+            "Model quota limitations",
+            "Cost overruns",
+            "Vertex AI service limits",
+            "Complex debugging"
+          ],
+          "mitigation_strategies": [
+            "Data residency review",
+            "Quota increase requests early",
+            "Cost monitoring from day one",
+            "GCP support engagement",
+            "Comprehensive logging"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "RAG Pipeline & Document Processing",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Enterprise RAG pipeline built on Vertex AI Search, Document AI, and Vector Search for production-grade retrieval-augmented generation.",
+      "key_features": [
+        "Document AI for intelligent parsing (PDF, images, forms)",
+        "Vertex AI Search for managed RAG with grounding",
+        "Vertex AI Vector Search for custom embeddings",
+        "Dataflow for scalable document processing",
+        "BigQuery for metadata and analytics",
+        "Cloud Storage with lifecycle management"
+      ],
+      "standard_tooling": "Vertex AI Search + Document AI + Vertex AI Vector Search + Dataflow + BigQuery + Cloud Storage + LangChain",
+      "global_assumptions": [
+        "Document AI processors provisioned",
+        "Vertex AI Search datastore created",
+        "Cloud Storage buckets configured",
+        "Dataflow quotas sufficient"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Search + Document AI + Vertex AI Vector Search + Dataflow + BigQuery + Cloud Storage + LangChain",
+          "deployment": "Managed Vertex AI services",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Vertex AI Search handles RAG complexity", "Document AI accuracy"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Standard document types",
+            "Vertex AI Search sufficient",
+            "Team familiar with GCP data services"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Search + Document AI + Vertex AI Vector Search + Dataflow + BigQuery + Cloud Storage + LangChain",
+          "deployment": "Hybrid managed and custom pipelines",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Flexible pipeline", "Good scaling"],
+          "cons": ["Custom development needed"],
+          "assumptions": [
+            "Custom chunking required",
+            "Multiple embedding models",
+            "Complex document types"
+          ],
+          "risk_factors": [
+            "Document AI accuracy for edge cases",
+            "Vector Search index tuning",
+            "Dataflow pipeline complexity"
+          ],
+          "mitigation_strategies": [
+            "Custom Document AI processors",
+            "Index optimization cycles",
+            "Dataflow template development"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Search + Document AI + Vertex AI Vector Search + Dataflow + BigQuery + Cloud Storage + LangChain",
+          "deployment": "Custom enterprise pipeline",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Full customization", "Enterprise features"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Diverse document formats",
+            "Multi-lingual processing",
+            "Real-time ingestion",
+            "Custom evaluation metrics"
+          ],
+          "risk_factors": [
+            "Document AI limitations",
+            "Vector Search scale",
+            "Dataflow operational complexity",
+            "Cost at scale",
+            "Multi-language accuracy"
+          ],
+          "mitigation_strategies": [
+            "Custom processor training",
+            "Scale testing early",
+            "Dataflow monitoring",
+            "Cost projections",
+            "Language-specific evaluation"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vector Database & Semantic Search",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "GCP-native vector search combining Vertex AI Vector Search for scale with AlloyDB pgvector for transactional workloads.",
+      "key_features": [
+        "Vertex AI Vector Search for billion-scale similarity",
+        "AlloyDB with pgvector for transactional vectors",
+        "Hybrid search combining vector and full-text",
+        "Automatic index management and optimization",
+        "Multi-tenant data isolation",
+        "Real-time index updates via streaming"
+      ],
+      "standard_tooling": "Vertex AI Vector Search + AlloyDB (pgvector) + Cloud Spanner + Memorystore Redis + Pub/Sub",
+      "global_assumptions": [
+        "Vertex AI Vector Search index created",
+        "AlloyDB cluster provisioned",
+        "Network connectivity configured",
+        "IAM permissions set"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Vector Search + AlloyDB (pgvector) + Cloud Spanner + Memorystore Redis + Pub/Sub",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Medium",
+          "pros": ["Vertex AI Vector Search fully managed", "AlloyDB PostgreSQL compatible"],
+          "cons": ["GCP-specific"],
+          "assumptions": [
+            "Single vector search technology",
+            "Standard index configurations",
+            "Team familiar with GCP databases"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Vector Search + AlloyDB (pgvector) + Cloud Spanner + Memorystore Redis + Pub/Sub",
+          "deployment": "Hybrid vector architecture",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Medium",
+          "pros": ["Best of both worlds", "Flexible querying"],
+          "cons": ["Architecture complexity"],
+          "assumptions": [
+            "Hybrid search required",
+            "Real-time updates",
+            "Custom sharding"
+          ],
+          "risk_factors": [
+            "Index sync complexity",
+            "Query routing logic",
+            "Latency requirements"
+          ],
+          "mitigation_strategies": [
+            "Streaming architecture",
+            "Query analyzer",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Vector Search + AlloyDB (pgvector) + Cloud Spanner + Memorystore Redis + Pub/Sub",
+          "deployment": "Multi-region distributed vector search",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 6,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Medium",
+          "pros": ["Global scale", "Full control"],
+          "cons": ["Operational complexity"],
+          "assumptions": [
+            "Multi-region requirements",
+            "Complex tenant isolation",
+            "Strict latency SLAs",
+            "Large-scale indexes"
+          ],
+          "risk_factors": [
+            "Cross-region consistency",
+            "Index size limits",
+            "Cost management",
+            "Operational expertise"
+          ],
+          "mitigation_strategies": [
+            "Architecture review",
+            "Capacity planning",
+            "Cost monitoring",
+            "GCP support engagement"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Prompt Engineering & Management",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Vertex AI-integrated prompt management with experiment tracking, evaluation, and deployment using Google's ML infrastructure.",
+      "key_features": [
+        "Vertex AI Prompt Management integration",
+        "Experiment tracking with Vertex AI Experiments",
+        "A/B testing with Vertex AI Endpoints",
+        "Prompt versioning with Cloud Source Repositories",
+        "Evaluation with Vertex AI Evaluation Service",
+        "Custom UI with App Engine or Cloud Run"
+      ],
+      "standard_tooling": "Vertex AI Prompt Management + Vertex AI Experiments + Cloud Source Repositories + Firestore + Cloud Run + LangChain",
+      "global_assumptions": [
+        "Vertex AI Workbench access",
+        "Cloud Source Repositories configured",
+        "Firestore database provisioned",
+        "IAM roles for team access"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Prompt Management + Vertex AI Experiments + Cloud Source Repositories + Firestore + Cloud Run + LangChain",
+          "deployment": "Managed Vertex AI services",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior ML Engineer": 5,
+            "ML Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Native Vertex AI integration", "Easy experiment tracking"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Standard prompt patterns",
+            "Vertex AI sufficient",
+            "Team familiar with GCP ML"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Prompt Management + Vertex AI Experiments + Cloud Source Repositories + Firestore + Cloud Run + LangChain",
+          "deployment": "Custom management platform",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior ML Engineer": 5,
+            "ML Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Custom workflows", "Good integration"],
+          "cons": ["Custom development"],
+          "assumptions": [
+            "Custom UI requirements",
+            "Complex approval workflows",
+            "CI/CD integration"
+          ],
+          "risk_factors": [
+            "Custom development effort",
+            "Workflow complexity",
+            "User adoption"
+          ],
+          "mitigation_strategies": [
+            "MVP approach",
+            "User research",
+            "Phased rollout"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Prompt Management + Vertex AI Experiments + Cloud Source Repositories + Firestore + Cloud Run + LangChain",
+          "deployment": "Enterprise prompt platform",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior ML Engineer": 5,
+            "ML Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Full enterprise features"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Multi-team governance",
+            "Complex compliance",
+            "Custom evaluation",
+            "Audit requirements"
+          ],
+          "risk_factors": [
+            "Governance complexity",
+            "Multi-team coordination",
+            "Compliance requirements",
+            "Change management"
+          ],
+          "mitigation_strategies": [
+            "Governance framework",
+            "Stakeholder alignment",
+            "Compliance review",
+            "Training program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Conversation & Session Management",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Scalable conversation management using GCP services with Firestore for state, Memorystore for caching, and Pub/Sub for events.",
+      "key_features": [
+        "Firestore for conversation persistence",
+        "Memorystore Redis for session caching",
+        "Pub/Sub for real-time events",
+        "Cloud Functions for serverless processing",
+        "BigQuery for conversation analytics",
+        "Integration with Dialogflow CX for advanced NLU"
+      ],
+      "standard_tooling": "Firestore + Memorystore Redis + Pub/Sub + Cloud Functions + BigQuery + Dialogflow CX + LangChain Memory",
+      "global_assumptions": [
+        "Firestore database created",
+        "Memorystore instance provisioned",
+        "Pub/Sub topics configured",
+        "Session retention policies defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Firestore + Memorystore Redis + Pub/Sub + Cloud Functions + BigQuery + Dialogflow CX + LangChain Memory",
+          "deployment": "Managed GCP services",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Firestore auto-scaling", "Serverless functions"],
+          "cons": ["Firestore query limitations"],
+          "assumptions": [
+            "Standard session patterns",
+            "Firestore sufficient",
+            "Team familiar with serverless"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Firestore + Memorystore Redis + Pub/Sub + Cloud Functions + BigQuery + Dialogflow CX + LangChain Memory",
+          "deployment": "Hybrid serverless and managed",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Flexible architecture", "Good analytics"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Custom memory strategies",
+            "Event-driven architecture",
+            "Analytics requirements"
+          ],
+          "risk_factors": [
+            "Firestore data modeling",
+            "Pub/Sub ordering",
+            "Function cold starts"
+          ],
+          "mitigation_strategies": [
+            "Data model review",
+            "Ordering keys",
+            "Minimum instances"
+          ]
+        },
+        "high_risk": {
+          "tools": "Firestore + Memorystore Redis + Pub/Sub + Cloud Functions + BigQuery + Dialogflow CX + LangChain Memory",
+          "deployment": "Multi-region with global sessions",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 2,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Global scale", "Full features"],
+          "cons": ["Very complex"],
+          "assumptions": [
+            "Global session consistency",
+            "Complex privacy requirements",
+            "Multi-region data residency",
+            "High availability SLAs"
+          ],
+          "risk_factors": [
+            "Cross-region consistency",
+            "Data residency compliance",
+            "Firestore multi-region",
+            "Cost at scale"
+          ],
+          "mitigation_strategies": [
+            "Architecture review",
+            "Compliance review",
+            "Multi-region testing",
+            "Cost modeling"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Security & Access Control",
+      "domain": "Security & Governance",
+      "phase": "Phase 1",
+      "description": "GCP-native security framework leveraging IAM, VPC Service Controls, and Cloud Armor for enterprise-grade GenAI security.",
+      "key_features": [
+        "Cloud IAM with fine-grained permissions",
+        "VPC Service Controls for data exfiltration prevention",
+        "Cloud Armor for DDoS and WAF protection",
+        "Secret Manager for credentials",
+        "Cloud KMS for encryption key management",
+        "Cloud Audit Logs for compliance"
+      ],
+      "standard_tooling": "Cloud IAM + VPC Service Controls + Cloud Armor + Secret Manager + Cloud KMS + Cloud Audit Logs + Identity Platform",
+      "global_assumptions": [
+        "Organization policies configured",
+        "VPC Service Controls perimeter defined",
+        "IAM roles designed",
+        "Audit logging enabled"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Cloud IAM + VPC Service Controls + Cloud Armor + Secret Manager + Cloud KMS + Cloud Audit Logs + Identity Platform",
+          "deployment": "Standard GCP security stack",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 9,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Native GCP integration", "Managed security services"],
+          "cons": ["GCP-specific patterns"],
+          "assumptions": [
+            "Standard IAM patterns",
+            "Single VPC Service Controls perimeter",
+            "Team familiar with GCP security"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Cloud IAM + VPC Service Controls + Cloud Armor + Secret Manager + Cloud KMS + Cloud Audit Logs + Identity Platform",
+          "deployment": "Enterprise security deployment",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 9,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Comprehensive GCP security", "Good compliance"],
+          "cons": ["VPC-SC complexity"],
+          "assumptions": [
+            "Multiple VPC-SC perimeters",
+            "Custom IAM roles",
+            "Cross-project access"
+          ],
+          "risk_factors": [
+            "VPC-SC configuration complexity",
+            "IAM permission sprawl",
+            "Audit log analysis"
+          ],
+          "mitigation_strategies": [
+            "VPC-SC dry run mode",
+            "IAM recommender",
+            "Log analytics setup"
+          ]
+        },
+        "high_risk": {
+          "tools": "Cloud IAM + VPC Service Controls + Cloud Armor + Secret Manager + Cloud KMS + Cloud Audit Logs + Identity Platform",
+          "deployment": "Zero-trust enterprise security",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 9,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Full zero-trust", "Compliance ready"],
+          "cons": ["Very complex", "Extended timeline"],
+          "assumptions": [
+            "Zero-trust architecture",
+            "Multiple compliance frameworks",
+            "External pen testing",
+            "Complex threat model"
+          ],
+          "risk_factors": [
+            "Regulatory uncertainty",
+            "Complex VPC-SC scenarios",
+            "Third-party integrations",
+            "Security team capacity"
+          ],
+          "mitigation_strategies": [
+            "Compliance expert",
+            "Security architecture review",
+            "Integration testing",
+            "Security training"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Observability & Monitoring",
+      "domain": "Operations",
+      "phase": "Phase 1",
+      "description": "GCP-native observability with Cloud Monitoring, Cloud Logging, and Cloud Trace, extended with custom GenAI metrics.",
+      "key_features": [
+        "Cloud Monitoring with custom GenAI metrics",
+        "Cloud Logging with structured logs",
+        "Cloud Trace for distributed tracing",
+        "Custom dashboards in Looker Studio",
+        "Alerting policies with PagerDuty integration",
+        "Error Reporting for exception tracking"
+      ],
+      "standard_tooling": "Cloud Monitoring + Cloud Logging + Cloud Trace + Error Reporting + Looker Studio + Cloud Profiler",
+      "global_assumptions": [
+        "Cloud Monitoring workspace created",
+        "Log sinks configured",
+        "Alerting channels set up",
+        "Retention policies defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Cloud Monitoring + Cloud Logging + Cloud Trace + Error Reporting + Looker Studio + Cloud Profiler",
+          "deployment": "Standard GCP observability",
+          "base_effort_days": 16,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 6,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Native GCP integration", "Automatic instrumentation"],
+          "cons": ["Limited custom metrics"],
+          "assumptions": [
+            "Standard metrics sufficient",
+            "Single project scope",
+            "Team familiar with GCP monitoring"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Cloud Monitoring + Cloud Logging + Cloud Trace + Error Reporting + Looker Studio + Cloud Profiler",
+          "deployment": "Enterprise observability platform",
+          "base_effort_days": 16,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 6,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Cross-project monitoring", "Good dashboards"],
+          "cons": ["Custom metrics development"],
+          "assumptions": [
+            "Custom LLM metrics",
+            "Multi-project monitoring",
+            "Looker Studio dashboards"
+          ],
+          "risk_factors": [
+            "Custom metric development",
+            "Log volume costs",
+            "Dashboard complexity"
+          ],
+          "mitigation_strategies": [
+            "Metric design workshop",
+            "Log exclusion filters",
+            "Dashboard templates"
+          ]
+        },
+        "high_risk": {
+          "tools": "Cloud Monitoring + Cloud Logging + Cloud Trace + Error Reporting + Looker Studio + Cloud Profiler",
+          "deployment": "Full enterprise observability",
+          "base_effort_days": 16,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 6,
+            "Platform Engineer": 5,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Full visibility", "ML-based alerting"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel LLM metrics",
+            "ML-based anomaly detection",
+            "Multi-org monitoring",
+            "Compliance logging"
+          ],
+          "risk_factors": [
+            "Custom metric complexity",
+            "ML alerting accuracy",
+            "Cost at scale",
+            "Multi-org setup"
+          ],
+          "mitigation_strategies": [
+            "Metric governance",
+            "Alert tuning cycles",
+            "Cost monitoring",
+            "Org hierarchy review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework & Orchestration",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Production-grade autonomous agents using Google's Agent Development Kit (ADK) with Vertex AI integration, tool orchestration, and enterprise safety controls.",
+      "key_features": [
+        "Google ADK for agent development and orchestration",
+        "Built-in tool calling with Vertex AI Function Calling",
+        "Multi-agent coordination with ADK orchestration",
+        "Grounding with Google Search and Vertex AI Search",
+        "Human-in-the-loop with Cloud Tasks",
+        "Safety controls with ADK guardrails"
+      ],
+      "standard_tooling": "Google Agent Development Kit (ADK) + Vertex AI Agents + Vertex AI Function Calling + Cloud Tasks + Pub/Sub + Firestore + Cloud Run",
+      "global_assumptions": [
+        "ADK SDK installed and configured",
+        "Vertex AI Agents API enabled",
+        "Tool APIs available and documented",
+        "Human approval workflows defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Google Agent Development Kit (ADK) + Vertex AI Agents + Vertex AI Function Calling + Cloud Tasks + Pub/Sub + Firestore + Cloud Run",
+          "deployment": "Managed ADK with Cloud Run",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 11,
+            "ML Engineer": 8,
+            "Security Engineer": 4,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["ADK native Gemini integration", "Managed infrastructure", "Built-in safety"],
+          "cons": ["ADK learning curve", "GCP-specific"],
+          "assumptions": [
+            "Well-defined agent use cases",
+            "Standard tool patterns",
+            "Team familiar with Vertex AI"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Google Agent Development Kit (ADK) + Vertex AI Agents + Vertex AI Function Calling + Cloud Tasks + Pub/Sub + Firestore + Cloud Run",
+          "deployment": "Enterprise ADK platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 11,
+            "ML Engineer": 8,
+            "Security Engineer": 4,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Multi-agent support", "Good tool ecosystem", "Vertex AI grounding"],
+          "cons": ["Complex orchestration"],
+          "assumptions": [
+            "Multi-agent workflows",
+            "Custom tool development",
+            "Complex approval flows"
+          ],
+          "risk_factors": [
+            "Agent behavior unpredictability",
+            "Tool integration complexity",
+            "ADK version updates",
+            "Safety guardrail gaps"
+          ],
+          "mitigation_strategies": [
+            "Staged autonomy rollout",
+            "Tool testing framework",
+            "Version pinning strategy",
+            "Red team testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Google Agent Development Kit (ADK) + Vertex AI Agents + Vertex AI Function Calling + Cloud Tasks + Pub/Sub + Firestore + Cloud Run",
+          "deployment": "Full autonomous agent platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 11,
+            "ML Engineer": 8,
+            "Security Engineer": 4,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Full ADK capabilities", "Enterprise scale"],
+          "cons": ["High risk", "Extended timeline", "Cutting-edge"],
+          "assumptions": [
+            "Novel agent architectures",
+            "Complex multi-agent scenarios",
+            "Autonomous decision scope",
+            "Regulatory considerations"
+          ],
+          "risk_factors": [
+            "ADK maturity (new technology)",
+            "Agent safety and alignment",
+            "Unpredictable multi-agent behavior",
+            "Tool misuse potential",
+            "Regulatory uncertainty",
+            "Cost from agent actions"
+          ],
+          "mitigation_strategies": [
+            "Google Cloud partnership",
+            "AI safety expert consultation",
+            "Graduated autonomy levels",
+            "Kill switch mechanisms",
+            "Legal review",
+            "Cost controls and budgets"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Fine-tuning & Model Customization",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Vertex AI-native model customization with supervised fine-tuning, distillation, and RLHF capabilities for Gemini and open models.",
+      "key_features": [
+        "Vertex AI supervised fine-tuning for Gemini",
+        "Custom model training with Vertex AI Training",
+        "Distillation from large to small models",
+        "Vertex AI Pipelines for MLOps automation",
+        "Model Registry for version management",
+        "Evaluation with Vertex AI Evaluation Service"
+      ],
+      "standard_tooling": "Vertex AI Training + Vertex AI Pipelines + Vertex AI Model Registry + Vertex AI Evaluation + BigQuery ML + Cloud Storage",
+      "global_assumptions": [
+        "Training data in Cloud Storage or BigQuery",
+        "GPU quota available",
+        "Vertex AI Pipelines configured",
+        "Model governance process defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Training + Vertex AI Pipelines + Vertex AI Model Registry + Vertex AI Evaluation + BigQuery ML + Cloud Storage",
+          "deployment": "Managed Vertex AI fine-tuning",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Managed fine-tuning", "Gemini integration", "Easy deployment"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Vertex AI fine-tuning sufficient",
+            "Training data ready",
+            "Standard evaluation metrics"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Training + Vertex AI Pipelines + Vertex AI Model Registry + Vertex AI Evaluation + BigQuery ML + Cloud Storage",
+          "deployment": "Custom training pipelines",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Flexible pipelines", "Good experiment tracking"],
+          "cons": ["Pipeline development effort"],
+          "assumptions": [
+            "Custom training pipelines",
+            "Multiple model experiments",
+            "Custom evaluation"
+          ],
+          "risk_factors": [
+            "Data quality issues",
+            "Training instability",
+            "GPU cost management"
+          ],
+          "mitigation_strategies": [
+            "Data validation",
+            "Checkpoint strategy",
+            "Cost monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Training + Vertex AI Pipelines + Vertex AI Model Registry + Vertex AI Evaluation + BigQuery ML + Cloud Storage",
+          "deployment": "Full model development platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Full customization"],
+          "cons": ["High complexity", "Cost risk"],
+          "assumptions": [
+            "RLHF or advanced techniques",
+            "Large-scale training",
+            "Continuous improvement",
+            "Model governance"
+          ],
+          "risk_factors": [
+            "Training complexity",
+            "GPU quota limitations",
+            "Model degradation",
+            "Cost overruns",
+            "Bias and fairness"
+          ],
+          "mitigation_strategies": [
+            "Expert consultation",
+            "Quota planning",
+            "Model monitoring",
+            "Budget controls",
+            "Bias testing"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Evaluation & Testing Framework",
+      "domain": "Quality Assurance",
+      "phase": "Phase 2",
+      "description": "Vertex AI Evaluation Service-based testing framework with automated evaluation, human feedback integration, and continuous monitoring.",
+      "key_features": [
+        "Vertex AI Evaluation Service integration",
+        "AutoSxS for pairwise model comparison",
+        "Custom evaluation metrics with BigQuery",
+        "Human evaluation with Vertex AI Data Labeling",
+        "Regression testing in CI/CD with Cloud Build",
+        "Evaluation dashboards in Looker Studio"
+      ],
+      "standard_tooling": "Vertex AI Evaluation + Vertex AI Data Labeling + BigQuery + Cloud Build + Looker Studio + Ragas + DeepEval",
+      "global_assumptions": [
+        "Evaluation datasets prepared",
+        "Vertex AI Evaluation API enabled",
+        "BigQuery datasets for metrics",
+        "Human labelers available"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Evaluation + Vertex AI Data Labeling + BigQuery + Cloud Build + Looker Studio + Ragas + DeepEval",
+          "deployment": "Managed Vertex AI evaluation",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 7,
+            "ML Engineer": 7,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Vertex AI native", "AutoSxS comparison"],
+          "cons": ["Standard metrics only"],
+          "assumptions": [
+            "Standard evaluation metrics",
+            "Evaluation data ready",
+            "Team familiar with Vertex AI"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Evaluation + Vertex AI Data Labeling + BigQuery + Cloud Build + Looker Studio + Ragas + DeepEval",
+          "deployment": "Enterprise evaluation platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 7,
+            "ML Engineer": 7,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Custom metrics", "CI/CD integration"],
+          "cons": ["Custom development"],
+          "assumptions": [
+            "Custom metrics needed",
+            "Human evaluation workflows",
+            "CI/CD integration"
+          ],
+          "risk_factors": [
+            "Metric validity",
+            "Human eval scaling",
+            "CI/CD complexity"
+          ],
+          "mitigation_strategies": [
+            "Metric validation",
+            "Labeling workflow design",
+            "Cloud Build templates"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Evaluation + Vertex AI Data Labeling + BigQuery + Cloud Build + Looker Studio + Ragas + DeepEval",
+          "deployment": "Full evaluation platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 7,
+            "ML Engineer": 7,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Medium",
+          "pros": ["Full evaluation capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel evaluation approaches",
+            "Adversarial testing",
+            "Continuous evaluation",
+            "Multi-stakeholder alignment"
+          ],
+          "risk_factors": [
+            "Evaluation metric validity",
+            "Ground truth availability",
+            "Cost at scale",
+            "Stakeholder disagreement"
+          ],
+          "mitigation_strategies": [
+            "Evaluation research",
+            "Ground truth curation",
+            "Budget planning",
+            "Stakeholder workshops"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Content Safety & Guardrails",
+      "domain": "Security & Governance",
+      "phase": "Phase 2",
+      "description": "Multi-layer content safety using Vertex AI safety features, Cloud DLP for PII, and custom guardrails integration.",
+      "key_features": [
+        "Vertex AI safety filters and settings",
+        "Cloud DLP for PII detection and redaction",
+        "Custom content policies with Cloud Functions",
+        "Prompt injection detection",
+        "Output validation pipelines",
+        "Audit logging for compliance"
+      ],
+      "standard_tooling": "Vertex AI Safety + Cloud DLP + Cloud Functions + NeMo Guardrails + Presidio + Cloud Logging",
+      "global_assumptions": [
+        "Content policies defined",
+        "DLP templates configured",
+        "PII types identified",
+        "Safety thresholds set"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Safety + Cloud DLP + Cloud Functions + NeMo Guardrails + Presidio + Cloud Logging",
+          "deployment": "Vertex AI safety with DLP",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Vertex AI built-in safety", "Cloud DLP mature"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Standard content policies",
+            "Standard PII patterns",
+            "Vertex AI safety sufficient"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Safety + Cloud DLP + Cloud Functions + NeMo Guardrails + Presidio + Cloud Logging",
+          "deployment": "Enterprise safety platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Multi-layer protection", "Good compliance"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Custom policies",
+            "Domain-specific PII",
+            "NeMo Guardrails integration"
+          ],
+          "risk_factors": [
+            "Policy definition",
+            "False positives",
+            "Latency impact"
+          ],
+          "mitigation_strategies": [
+            "Policy workshops",
+            "FP/FN tuning",
+            "Latency budgeting"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Safety + Cloud DLP + Cloud Functions + NeMo Guardrails + Presidio + Cloud Logging",
+          "deployment": "Full compliance safety stack",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Complex",
+          "pros": ["Full protection"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel attack vectors",
+            "Complex compliance",
+            "Zero-tolerance policies",
+            "Evolving threats"
+          ],
+          "risk_factors": [
+            "Novel prompt injection",
+            "Jailbreak vulnerability",
+            "Regulatory non-compliance",
+            "Reputational damage"
+          ],
+          "mitigation_strategies": [
+            "Security expert",
+            "Red teaming",
+            "Compliance review",
+            "Crisis planning"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Knowledge Graph Integration",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Enterprise knowledge graph using Neo4j on GCP or Cloud Spanner Graph, integrated with Vertex AI for GraphRAG capabilities.",
+      "key_features": [
+        "Neo4j Aura on GCP or Cloud Spanner Graph",
+        "Entity extraction with Vertex AI and Cloud NLP",
+        "GraphRAG integration with Vertex AI Search",
+        "Knowledge graph visualization",
+        "Ontology management with BigQuery",
+        "Real-time updates via Dataflow"
+      ],
+      "standard_tooling": "Neo4j Aura (GCP) + Cloud Spanner Graph + Vertex AI + Cloud Natural Language + Dataflow + BigQuery",
+      "global_assumptions": [
+        "Graph database provisioned",
+        "Ontology defined",
+        "Entity types identified",
+        "Integration patterns established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Neo4j Aura (GCP) + Cloud Spanner Graph + Vertex AI + Cloud Natural Language + Dataflow + BigQuery",
+          "deployment": "Managed Neo4j Aura",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Neo4j Aura managed", "Good GCP integration"],
+          "cons": ["Neo4j license cost"],
+          "assumptions": [
+            "Ontology established",
+            "Standard entity types",
+            "Team has graph experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Neo4j Aura (GCP) + Cloud Spanner Graph + Vertex AI + Cloud Natural Language + Dataflow + BigQuery",
+          "deployment": "Enterprise knowledge graph",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["GraphRAG capabilities", "Good analytics"],
+          "cons": ["Ontology complexity"],
+          "assumptions": [
+            "Custom ontology",
+            "Multiple data sources",
+            "GraphRAG integration"
+          ],
+          "risk_factors": [
+            "Ontology complexity",
+            "Entity extraction accuracy",
+            "Integration complexity"
+          ],
+          "mitigation_strategies": [
+            "Ontology workshops",
+            "NLP model evaluation",
+            "Integration testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Neo4j Aura (GCP) + Cloud Spanner Graph + Vertex AI + Cloud Natural Language + Dataflow + BigQuery",
+          "deployment": "Full enterprise knowledge platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Full capabilities"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel ontology",
+            "Multi-domain integration",
+            "Real-time reasoning",
+            "Large-scale graph"
+          ],
+          "risk_factors": [
+            "Ontology design",
+            "Entity disambiguation",
+            "Scale management",
+            "Reasoning accuracy"
+          ],
+          "mitigation_strategies": [
+            "Ontology expert",
+            "Iterative development",
+            "Scale testing",
+            "Validation framework"
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Multi-Modal Processing",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Gemini-powered multi-modal AI platform with native vision, audio, and document understanding capabilities on Vertex AI.",
+      "key_features": [
+        "Gemini Pro Vision for image understanding",
+        "Document AI for intelligent document processing",
+        "Speech-to-Text and Text-to-Speech APIs",
+        "Video Intelligence API for video analysis",
+        "Multi-modal RAG with Vertex AI Search",
+        "Cross-modal embeddings with Vertex AI"
+      ],
+      "standard_tooling": "Gemini Pro Vision + Document AI + Speech-to-Text + Text-to-Speech + Video Intelligence + Vertex AI Search",
+      "global_assumptions": [
+        "Multi-modal APIs enabled",
+        "GPU quota for processing",
+        "Use cases validated",
+        "Storage for media content"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Gemini Pro Vision + Document AI + Speech-to-Text + Text-to-Speech + Video Intelligence + Vertex AI Search",
+          "deployment": "Managed GCP multi-modal APIs",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 9,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4500,
+          "complexity": "Complex",
+          "pros": ["Gemini native multi-modal", "Managed APIs"],
+          "cons": ["API costs at scale"],
+          "assumptions": [
+            "Standard modalities",
+            "GCP APIs sufficient",
+            "Team familiar with APIs"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Gemini Pro Vision + Document AI + Speech-to-Text + Text-to-Speech + Video Intelligence + Vertex AI Search",
+          "deployment": "Enterprise multi-modal platform",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 9,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4500,
+          "complexity": "Complex",
+          "pros": ["Good API ecosystem", "Document AI accuracy"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Multiple modalities",
+            "Custom processing pipelines",
+            "Multi-modal RAG"
+          ],
+          "risk_factors": [
+            "API latency",
+            "Cost management",
+            "Cross-modal alignment"
+          ],
+          "mitigation_strategies": [
+            "Latency budgeting",
+            "Cost monitoring",
+            "Integration testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Gemini Pro Vision + Document AI + Speech-to-Text + Text-to-Speech + Video Intelligence + Vertex AI Search",
+          "deployment": "Full multi-modal platform",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 9,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4500,
+          "complexity": "Complex",
+          "pros": ["Full capabilities"],
+          "cons": ["Very high complexity"],
+          "assumptions": [
+            "All modalities",
+            "Real-time processing",
+            "Custom model training",
+            "Novel cross-modal"
+          ],
+          "risk_factors": [
+            "API limitations",
+            "Cost at scale",
+            "Quality variance",
+            "Content safety"
+          ],
+          "mitigation_strategies": [
+            "API evaluation",
+            "Cost projections",
+            "Quality testing",
+            "Safety framework"
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Real-time Streaming & Events",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "GCP-native event streaming with Pub/Sub, Dataflow, and Cloud Run for real-time AI interactions.",
+      "key_features": [
+        "Pub/Sub for reliable messaging",
+        "Dataflow for stream processing",
+        "Cloud Run for serverless streaming endpoints",
+        "Eventarc for event-driven architecture",
+        "BigQuery streaming for analytics",
+        "Firebase for real-time sync"
+      ],
+      "standard_tooling": "Pub/Sub + Dataflow + Cloud Run + Eventarc + BigQuery Streaming + Firebase Realtime Database",
+      "global_assumptions": [
+        "Pub/Sub topics created",
+        "Dataflow templates available",
+        "Streaming patterns defined",
+        "Latency requirements known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Pub/Sub + Dataflow + Cloud Run + Eventarc + BigQuery Streaming + Firebase Realtime Database",
+          "deployment": "Standard GCP streaming",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Pub/Sub reliability", "Dataflow autoscaling"],
+          "cons": ["Dataflow complexity"],
+          "assumptions": [
+            "Standard patterns",
+            "Predictable scale",
+            "Team familiar with GCP"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Pub/Sub + Dataflow + Cloud Run + Eventarc + BigQuery Streaming + Firebase Realtime Database",
+          "deployment": "Enterprise streaming platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Flexible streaming", "Good analytics"],
+          "cons": ["Custom development"],
+          "assumptions": [
+            "Custom Dataflow jobs",
+            "Complex event patterns",
+            "Real-time analytics"
+          ],
+          "risk_factors": [
+            "Dataflow development",
+            "Message ordering",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Dataflow templates",
+            "Ordering keys",
+            "Cost monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Pub/Sub + Dataflow + Cloud Run + Eventarc + BigQuery Streaming + Firebase Realtime Database",
+          "deployment": "Full real-time platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 9,
+            "Platform Engineer": 7,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Complex",
+          "pros": ["Full capabilities"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Complex event processing",
+            "Extreme low latency",
+            "Multi-region",
+            "High availability"
+          ],
+          "risk_factors": [
+            "Latency SLAs",
+            "Cross-region sync",
+            "Message guarantees",
+            "Operational complexity"
+          ],
+          "mitigation_strategies": [
+            "Latency testing",
+            "Architecture review",
+            "Delivery guarantees",
+            "Runbook development"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Model Serving & Inference Optimization",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "High-performance model serving on Vertex AI Prediction with TPU/GPU optimization and auto-scaling.",
+      "key_features": [
+        "Vertex AI Prediction endpoints",
+        "TPU and GPU accelerator support",
+        "Auto-scaling based on traffic",
+        "Model monitoring and drift detection",
+        "A/B testing with traffic splitting",
+        "Custom containers for optimization"
+      ],
+      "standard_tooling": "Vertex AI Prediction + Cloud TPU + Cloud GPU + Vertex AI Model Monitoring + Cloud Run + vLLM on GKE",
+      "global_assumptions": [
+        "GPU/TPU quota available",
+        "Models optimized for serving",
+        "Traffic patterns understood",
+        "SLAs defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Prediction + Cloud TPU + Cloud GPU + Vertex AI Model Monitoring + Cloud Run + vLLM on GKE",
+          "deployment": "Managed Vertex AI Prediction",
+          "base_effort_days": 24,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 6000,
+          "complexity": "Complex",
+          "pros": ["Managed endpoints", "Auto-scaling"],
+          "cons": ["Less optimization control"],
+          "assumptions": [
+            "Vertex AI sufficient",
+            "Standard optimization",
+            "Team familiar with serving"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Prediction + Cloud TPU + Cloud GPU + Vertex AI Model Monitoring + Cloud Run + vLLM on GKE",
+          "deployment": "Hybrid managed and custom",
+          "base_effort_days": 24,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 6000,
+          "complexity": "Complex",
+          "pros": ["vLLM optimization", "Good monitoring"],
+          "cons": ["GKE complexity"],
+          "assumptions": [
+            "Custom optimization",
+            "Multiple model types",
+            "vLLM on GKE"
+          ],
+          "risk_factors": [
+            "Optimization complexity",
+            "GPU management",
+            "GKE operations"
+          ],
+          "mitigation_strategies": [
+            "Performance benchmarking",
+            "GPU monitoring",
+            "GKE expertise"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Prediction + Cloud TPU + Cloud GPU + Vertex AI Model Monitoring + Cloud Run + vLLM on GKE",
+          "deployment": "Full high-performance inference",
+          "base_effort_days": 24,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 7,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 6000,
+          "complexity": "Complex",
+          "pros": ["Maximum performance"],
+          "cons": ["Very high complexity"],
+          "assumptions": [
+            "Extreme latency requirements",
+            "TPU optimization",
+            "Global scale",
+            "Cost optimization critical"
+          ],
+          "risk_factors": [
+            "Latency SLAs",
+            "GPU/TPU availability",
+            "Cost management",
+            "Model stability"
+          ],
+          "mitigation_strategies": [
+            "Latency budget",
+            "Capacity planning",
+            "Cost controls",
+            "Stability testing"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Federated Learning & Privacy",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Privacy-preserving ML on GCP with Confidential Computing, differential privacy, and secure data collaboration.",
+      "key_features": [
+        "Confidential Computing with Confidential VMs",
+        "Differential privacy with Vertex AI",
+        "BigQuery secure data sharing",
+        "Cloud Data Clean Rooms for collaboration",
+        "Federated learning with TensorFlow Federated on GCP",
+        "Data masking with Cloud DLP"
+      ],
+      "standard_tooling": "Confidential Computing + Vertex AI + BigQuery + Cloud Data Clean Rooms + TensorFlow Federated + Cloud DLP + Flower",
+      "global_assumptions": [
+        "Privacy requirements defined",
+        "Confidential VMs available",
+        "Data sharing agreements in place",
+        "Compliance requirements known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Confidential Computing + Vertex AI + BigQuery + Cloud Data Clean Rooms + TensorFlow Federated + Cloud DLP + Flower",
+          "deployment": "Standard privacy setup",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3000,
+          "complexity": "Complex",
+          "pros": ["GCP Confidential Computing", "BigQuery privacy"],
+          "cons": ["Limited FL support"],
+          "assumptions": [
+            "Standard privacy requirements",
+            "GCP-native approach",
+            "Team familiar with privacy ML"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Confidential Computing + Vertex AI + BigQuery + Cloud Data Clean Rooms + TensorFlow Federated + Cloud DLP + Flower",
+          "deployment": "Enterprise privacy platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3000,
+          "complexity": "Complex",
+          "pros": ["Data Clean Rooms", "Good compliance"],
+          "cons": ["FL complexity"],
+          "assumptions": [
+            "Multiple privacy techniques",
+            "Data collaboration",
+            "Compliance certification"
+          ],
+          "risk_factors": [
+            "Privacy guarantee validation",
+            "FL coordination",
+            "Performance impact"
+          ],
+          "mitigation_strategies": [
+            "Privacy audit",
+            "FL protocol design",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Confidential Computing + Vertex AI + BigQuery + Cloud Data Clean Rooms + TensorFlow Federated + Cloud DLP + Flower",
+          "deployment": "Full privacy platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3000,
+          "complexity": "Complex",
+          "pros": ["Maximum privacy"],
+          "cons": ["Very complex"],
+          "assumptions": [
+            "Novel privacy requirements",
+            "Multi-party computation",
+            "International compliance",
+            "Adversarial threat model"
+          ],
+          "risk_factors": [
+            "Privacy guarantees",
+            "Technology maturity",
+            "Multi-party coordination",
+            "Regulatory interpretation"
+          ],
+          "mitigation_strategies": [
+            "Privacy expert",
+            "Maturity assessment",
+            "Legal framework",
+            "Regulatory engagement"
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Continuous Learning & Feedback",
+      "domain": "Operations",
+      "phase": "Phase 3",
+      "description": "Vertex AI-native continuous improvement with Model Monitoring, automated pipelines, and feedback integration.",
+      "key_features": [
+        "Vertex AI Model Monitoring for drift detection",
+        "Vertex AI Pipelines for automated retraining",
+        "Vertex AI Feature Store for feature management",
+        "Cloud Data Labeling for feedback annotation",
+        "BigQuery for analytics and feedback storage",
+        "Cloud Scheduler for triggered pipelines"
+      ],
+      "standard_tooling": "Vertex AI Model Monitoring + Vertex AI Pipelines + Vertex AI Feature Store + Cloud Data Labeling + BigQuery + Cloud Scheduler",
+      "global_assumptions": [
+        "Monitoring enabled on endpoints",
+        "Pipelines configured",
+        "Feature Store populated",
+        "Feedback collection mechanisms"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Vertex AI Model Monitoring + Vertex AI Pipelines + Vertex AI Feature Store + Cloud Data Labeling + BigQuery + Cloud Scheduler",
+          "deployment": "Managed Vertex AI MLOps",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Vertex AI native", "Good monitoring"],
+          "cons": ["Manual intervention"],
+          "assumptions": [
+            "Standard MLOps patterns",
+            "Periodic retraining",
+            "Team familiar with Vertex AI"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Vertex AI Model Monitoring + Vertex AI Pipelines + Vertex AI Feature Store + Cloud Data Labeling + BigQuery + Cloud Scheduler",
+          "deployment": "Enterprise continuous learning",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Feature Store", "Good automation"],
+          "cons": ["Pipeline complexity"],
+          "assumptions": [
+            "Automated retraining",
+            "Drift detection",
+            "Feature engineering"
+          ],
+          "risk_factors": [
+            "Drift detection accuracy",
+            "Pipeline reliability",
+            "Feature drift"
+          ],
+          "mitigation_strategies": [
+            "Threshold tuning",
+            "Pipeline monitoring",
+            "Feature monitoring"
+          ]
+        },
+        "high_risk": {
+          "tools": "Vertex AI Model Monitoring + Vertex AI Pipelines + Vertex AI Feature Store + Cloud Data Labeling + BigQuery + Cloud Scheduler",
+          "deployment": "Full autonomous learning",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 9,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Fully autonomous"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Fully automated",
+            "Real-time drift response",
+            "Autonomous deployment",
+            "Multi-model coordination"
+          ],
+          "risk_factors": [
+            "Model degradation",
+            "Feedback manipulation",
+            "Deployment safety",
+            "Data quality drift"
+          ],
+          "mitigation_strategies": [
+            "Quality gates",
+            "Feedback validation",
+            "Staged deployment",
+            "Data monitoring"
+          ]
+        }
+      }
+    }
+  ]
+}

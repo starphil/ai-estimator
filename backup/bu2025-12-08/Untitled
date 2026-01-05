@@ -1,0 +1,95 @@
+You're right! The issue is in the `calc_phase` method. The support & maintenance is calculated as 20% of the **total phase delivery** (which includes phase overheads), but it should be 15% according to the pricing rules.
+
+Let me check the pricing configuration... it says `"support_maintenance_pct": 0.15` which is **15%**, but the code is hardcoded to **20%** (0.2).
+
+Here's the fix in the `calc_phase` method:
+
+```python
+def calc_phase(self, phase: Phase) -> Dict:
+    """Calculate phase-level costs with overheads"""
+    # Filter capabilities
+    phase_caps = [
+        cap for cap in st.session_state.capabilities
+        if cap.phase == phase and st.session_state.capability_included.get(cap.id, True)
+    ]
+    
+    # Aggregate capability costs
+    totals = {
+        'delivery': 0,
+        'license': 0,
+        'infrastructure': 0,
+        'effort_days': 0
+    }
+    
+    for cap in phase_caps:
+        option = st.session_state.capability_options.get(cap.id, ImplementationOption.BALANCED)
+        costs = self.calc_capability(cap, option)
+        totals['delivery'] += costs['total_delivery_cost']
+        totals['license'] += costs['annual_license']
+        totals['infrastructure'] += costs['annual_infrastructure']
+        totals['effort_days'] += costs['total_effort_days']
+    
+    # Phase-level overheads (applied ONCE per phase, not per capability)
+    phase_overhead_days = self.pricing.phase_overheads.get(phase.value, 20)
+    phase_overhead_cost = phase_overhead_days * self.blended_rate
+    
+    # Total phase delivery = capabilities + phase overhead
+    total_delivery = totals['delivery'] + phase_overhead_cost
+    
+    # Support & maintenance = 15% of total delivery (from pricing config)
+    # ✅ FIXED: Use self.pricing.support_maintenance_pct instead of hardcoded 0.2
+    support_maintenance = total_delivery * self.pricing.support_maintenance_pct
+    
+    return {
+        **totals,
+        'phase_overhead_days': phase_overhead_days,
+        'phase_overhead_cost': phase_overhead_cost,
+        'total_phase_delivery': total_delivery,
+        'total_phase_effort_days': totals['effort_days'] + phase_overhead_days,
+        'support_maintenance_annual': support_maintenance,
+        'num_capabilities': len(phase_caps)
+    }
+```
+
+And also update the Phase Summary display label to show the correct percentage:
+
+```python
+def render_phase_summary(self, phase: Phase):
+    """Render phase summary"""
+    # ... existing code ...
+    
+    # Cost breakdown
+    st.markdown("### Cost Breakdown")
+    breakdown = [
+        {'Component': 'Capabilities Development', 'Cost (£)': f"£{costs['delivery']:,.0f}"},
+        {'Component': f"Phase Overheads ({costs['phase_overhead_days']} days)", 'Cost (£)': f"£{costs['phase_overhead_cost']:,.0f}"},
+        {'Component': '**TOTAL DELIVERY**', 'Cost (£)': f"**£{costs['total_phase_delivery']:,.0f}**"}
+    ]
+    self.ui.cost_table(breakdown, "Delivery Costs")
+    
+    # ✅ FIXED: Show actual percentage from config
+    support_pct = int(self.engine.pricing.support_maintenance_pct * 100)
+    recurring = [
+        {'Component': 'Licensing', 'Cost (£)': f"£{costs['license']:,.0f}"},
+        {'Component': 'Infrastructure', 'Cost (£)': f"£{costs['infrastructure']:,.0f}"},
+        {'Component': f'Support & Maintenance ({support_pct}%)', 'Cost (£)': f"£{costs['support_maintenance_annual']:,.0f}"},
+        {'Component': '**TOTAL ANNUAL**', 'Cost (£)': f"**£{costs['license'] + costs['infrastructure'] + costs['support_maintenance_annual']:,.0f}**"}
+    ]
+    self.ui.cost_table(recurring, "Annual Recurring")
+```
+
+Also update the Excel export to use the correct percentage:
+
+```python
+# In the Phase Summary sheets:
+# Support - ✅ RELATIVE with correct percentage
+sheet_phase.write(row, 0, f'Support & Maintenance ({int(pricing.support_maintenance_pct*100)}%)', text_format)
+sheet_phase.write_formula(row, 1, f'=C{total_phase_delivery_row}*{pricing.support_maintenance_pct}', currency_format)
+```
+
+The complete fix ensures:
+- Support & Maintenance = **15%** of total phase delivery (not 20%)
+- Labels show "Support & Maintenance (15%)" dynamically
+- Formulas use `0.15` from pricing config, not hardcoded `0.2`
+
+This should now match your expected value of £113,689 for the full program (15% of £757,928 delivery).

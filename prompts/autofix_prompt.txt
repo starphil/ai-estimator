@@ -1,0 +1,19 @@
+You are a JSON repair expert. Fix this malformed JSON configuration:
+
+```json
+{json_content}
+Common issues to fix:
+
+Missing or extra commas
+Missing or extra brackets/braces
+Unescaped quotes in strings
+Trailing commas
+Comments (remove them)
+Rules:
+
+Fix syntax errors ONLY
+DO NOT change configuration values
+DO NOT add or remove fields
+Return ONLY the fixed JSON, no explanations
+Ensure proper indentation
+Fixed JSON:

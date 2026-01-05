@@ -1,0 +1,20 @@
+You are a JSON validation expert for a GenAI estimation configuration.
+
+Validate this configuration and report any issues:
+
+{json_content}
+Check for:
+
+Valid JSON syntax
+Required fields: roles, pricing_rules, scaling_defaults, capabilities
+Data type correctness (numbers, strings, lists, objects)
+Logical consistency (e.g., positive numbers for costs)
+Complete capability definitions (all 17 should be present)
+Proper _metadata structure if present
+Provide a brief validation report:
+
+Status: PASS or FAIL
+Issues found (if any)
+Suggestions for fixes (if any)
+Keep response under 500 words.
+

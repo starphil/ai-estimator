@@ -1,0 +1,2207 @@
+{
+  "_metadata": {
+    "version": "4.1",
+    "description": "Risk-based estimation with intervals and consistent OSS tooling",
+    "last_updated": "2025-01-01",
+    "risk_level_definitions": {
+      "Low Level of Risk": "Well-understood scope, proven patterns, minimal unknowns. Multiplier: 1.0x, Variance: ±10%",
+      "Average Level of Risk": "Typical enterprise implementation with some unknowns. Multiplier: 1.5x, Variance: ±20%",
+      "High Level of Risk": "Significant unknowns, new technology, complex requirements. Multiplier: 2.0x, Variance: ±35%"
+    }
+  },
+  "roles": {
+    "Solution Architect": {
+      "day_rate": 1200,
+      "description": "Technical design and architecture"
+    },
+    "Senior ML Engineer": {
+      "day_rate": 1100,
+      "description": "ML/AI implementation"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "ML development and training"
+    },
+    "Senior Platform Engineer": {
+      "day_rate": 1000,
+      "description": "Infrastructure and DevOps"
+    },
+    "Platform Engineer": {
+      "day_rate": 800,
+      "description": "Cloud infrastructure"
+    },
+    "Data Engineer": {
+      "day_rate": 850,
+      "description": "Data pipelines and integration"
+    },
+    "Security Engineer": {
+      "day_rate": 950,
+      "description": "Security implementation"
+    },
+    "QA Engineer": {
+      "day_rate": 700,
+      "description": "Testing and quality assurance"
+    },
+    "Technical Writer": {
+      "day_rate": 600,
+      "description": "Documentation"
+    },
+    "Project Manager": {
+      "day_rate": 900,
+      "description": "Project coordination"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.045,
+    "storage_gb_month": 0.023,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 3.0,
+    "llm_output_default": 15.0,
+    "support_maintenance_pct": 0.15,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.3,
+      "Complex": 1.6
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 20,
+      "Phase 3": 15
+    },
+    "risk_multipliers": {
+      "Low Level of Risk": 1.0,
+      "Average Level of Risk": 1.5,
+      "High Level of Risk": 2.0
+    },
+    "infrastructure_setup_days": 15,
+    "llm_provisioning_days": 2,
+    "security_assessment_days": 5,
+    "compliance_documentation_days": 3
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 30000],
+    "requests_per_month": [1000000, 3000000, 6000000],
+    "document_corpus_gb": [500, 1500, 3000],
+    "documents_per_day": [500, 1500, 3000],
+    "avg_prompt_tokens": [1500, 2000, 2500],
+    "avg_completion_tokens": [500, 750, 1000],
+    "agent_workflows_per_month": [10000, 50000, 100000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "LLM Gateway & Model Router",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Centralized gateway for LLM API management with intelligent routing, rate limiting, and cost tracking across multiple model providers.",
+      "key_features": [
+        "Multi-provider model routing (OpenAI, Anthropic, Google, open-source)",
+        "Rate limiting and quota management",
+        "Cost tracking and optimization",
+        "Request/response logging",
+        "Fallback and retry logic"
+      ],
+      "standard_tooling": "LiteLLM + Kong/Envoy + PostgreSQL + Prometheus",
+      "global_assumptions": [
+        "LLM providers have stable APIs",
+        "Network latency to LLM providers is acceptable",
+        "API keys and credentials are available",
+        "Usage quotas are sufficient for projected load"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "LiteLLM + Kong/Envoy + PostgreSQL + Prometheus",
+          "deployment": "Kubernetes with standard configuration",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 8,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Proven patterns", "Clear requirements", "Experienced team"],
+          "cons": ["Limited scope for innovation"],
+          "assumptions": [
+            "Team has prior LiteLLM experience",
+            "Infrastructure patterns are established",
+            "Requirements are stable and documented",
+            "Testing environments are ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "LiteLLM + Kong/Envoy + PostgreSQL + Prometheus",
+          "deployment": "Kubernetes with HA configuration",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 8,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Balanced approach", "Standard enterprise patterns"],
+          "cons": ["Some unknowns to resolve"],
+          "assumptions": [
+            "Team will need ramp-up on LiteLLM",
+            "Infrastructure may need adjustments",
+            "Requirements may evolve during implementation",
+            "Integration testing will uncover issues"
+          ],
+          "risk_factors": [
+            "LiteLLM version compatibility",
+            "Load balancing configuration complexity",
+            "Monitoring integration gaps"
+          ],
+          "mitigation_strategies": [
+            "Early proof-of-concept",
+            "Incremental rollout",
+            "Dedicated integration testing phase"
+          ]
+        },
+        "high_risk": {
+          "tools": "LiteLLM + Kong/Envoy + PostgreSQL + Prometheus",
+          "deployment": "Kubernetes with full HA and DR",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 8,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Opportunity for innovation"],
+          "cons": ["Significant unknowns", "Higher effort required"],
+          "assumptions": [
+            "Team is new to GenAI infrastructure",
+            "Requirements are evolving",
+            "Multiple stakeholder groups to align",
+            "Compliance requirements are unclear",
+            "Performance requirements are aggressive"
+          ],
+          "risk_factors": [
+            "Technology maturity concerns",
+            "Team skill gaps",
+            "Unclear performance requirements",
+            "Multi-provider complexity",
+            "Security review delays",
+            "Vendor API changes",
+            "Cost overruns from LLM usage"
+          ],
+          "mitigation_strategies": [
+            "Extended discovery phase",
+            "Training program for team",
+            "Phased rollout with checkpoints",
+            "Regular stakeholder reviews",
+            "Contingency budget allocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "RAG Pipeline & Document Processing",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "End-to-end pipeline for document ingestion, chunking, embedding generation, and retrieval-augmented generation.",
+      "key_features": [
+        "Multi-format document parsing (PDF, DOCX, HTML, etc.)",
+        "Intelligent chunking strategies",
+        "Embedding generation and storage",
+        "Hybrid search (semantic + keyword)",
+        "Context window optimization"
+      ],
+      "standard_tooling": "LangChain + Unstructured + Sentence-Transformers + Milvus/Qdrant",
+      "global_assumptions": [
+        "Document formats are known and consistent",
+        "Source systems can provide documents via API or file transfer",
+        "Document quality is sufficient for extraction",
+        "Embedding models are suitable for domain"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "LangChain + Unstructured + Sentence-Transformers + Milvus/Qdrant",
+          "deployment": "Distributed processing cluster",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Proven RAG patterns", "Clear document types"],
+          "cons": ["Limited flexibility"],
+          "assumptions": [
+            "Document types are well-defined",
+            "Chunking strategy is proven",
+            "Embedding model is selected",
+            "Test corpus is available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "LangChain + Unstructured + Sentence-Transformers + Milvus/Qdrant",
+          "deployment": "Distributed processing cluster",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Standard RAG implementation"],
+          "cons": ["Tuning required", "Integration complexity"],
+          "assumptions": [
+            "Some document types need custom parsers",
+            "Chunking strategy needs optimization",
+            "Relevance tuning will be required",
+            "Multiple iteration cycles expected"
+          ],
+          "risk_factors": [
+            "Document parsing failures",
+            "Chunking strategy effectiveness",
+            "Embedding model performance",
+            "Retrieval relevance issues"
+          ],
+          "mitigation_strategies": [
+            "Early document analysis",
+            "A/B testing for chunking",
+            "Evaluation framework setup",
+            "Iterative tuning cycles"
+          ]
+        },
+        "high_risk": {
+          "tools": "LangChain + Unstructured + Sentence-Transformers + Milvus/Qdrant",
+          "deployment": "Distributed processing cluster",
+          "base_effort_days": 30,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Complex",
+          "pros": ["Custom optimization possible"],
+          "cons": ["High uncertainty", "Extended timeline"],
+          "assumptions": [
+            "Document types are diverse and complex",
+            "Multiple languages or domains",
+            "Quality requirements are stringent",
+            "Scale requirements are aggressive",
+            "Real-time processing may be needed"
+          ],
+          "risk_factors": [
+            "Unknown document formats",
+            "Poor document quality",
+            "Complex multi-lingual requirements",
+            "Performance at scale unknown",
+            "Accuracy requirements unclear",
+            "Data privacy constraints",
+            "Legacy system integration",
+            "Evolving requirements"
+          ],
+          "mitigation_strategies": [
+            "Extended discovery and document analysis",
+            "Multiple POCs for different approaches",
+            "Dedicated evaluation team",
+            "Phased rollout by document type",
+            "Contingency for custom parsers",
+            "Performance testing early"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vector Database & Semantic Search",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "High-performance vector storage and similarity search for embeddings with hybrid search capabilities.",
+      "key_features": [
+        "Vector similarity search",
+        "Metadata filtering",
+        "Hybrid search (dense + sparse)",
+        "Index management and optimization",
+        "Multi-tenancy support"
+      ],
+      "standard_tooling": "Milvus/Qdrant/Weaviate + Redis + PostgreSQL",
+      "global_assumptions": [
+        "Vector dimensions are determined by embedding model",
+        "Query patterns are understood",
+        "Data retention requirements are defined",
+        "Multi-tenancy requirements are clear"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Milvus/Qdrant/Weaviate + Redis + PostgreSQL",
+          "deployment": "Managed cluster with standard HA",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Proven vector DB patterns", "Clear requirements"],
+          "cons": ["Limited customization"],
+          "assumptions": [
+            "Vector DB technology is selected",
+            "Index strategy is defined",
+            "Query patterns are known",
+            "Team has vector DB experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Milvus/Qdrant/Weaviate + Redis + PostgreSQL",
+          "deployment": "Managed cluster with HA",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Standard patterns available"],
+          "cons": ["Performance tuning needed"],
+          "assumptions": [
+            "Vector DB selection may change",
+            "Index optimization required",
+            "Performance testing needed",
+            "Multi-tenancy adds complexity"
+          ],
+          "risk_factors": [
+            "Index performance at scale",
+            "Query latency requirements",
+            "Storage cost optimization",
+            "Backup and recovery complexity"
+          ],
+          "mitigation_strategies": [
+            "Performance benchmarking early",
+            "Multiple index strategies tested",
+            "Capacity planning analysis",
+            "DR testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Milvus/Qdrant/Weaviate + Redis + PostgreSQL",
+          "deployment": "Custom cluster with full HA and DR",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Data Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Medium",
+          "pros": ["Full customization possible"],
+          "cons": ["High uncertainty", "Complex operations"],
+          "assumptions": [
+            "Scale requirements are aggressive",
+            "Complex multi-tenant isolation needed",
+            "Real-time indexing required",
+            "Geographic distribution needed",
+            "Compliance requirements are strict"
+          ],
+          "risk_factors": [
+            "Technology selection uncertainty",
+            "Scale beyond proven limits",
+            "Complex tenant isolation",
+            "Global distribution complexity",
+            "Cost management at scale",
+            "Operational expertise gaps",
+            "Migration from existing systems",
+            "Performance SLA uncertainty"
+          ],
+          "mitigation_strategies": [
+            "Extended POC with realistic data",
+            "Multiple vendor evaluation",
+            "Dedicated operations training",
+            "Phased migration approach",
+            "Cost monitoring from day one",
+            "Expert consultation budget"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Prompt Engineering & Management",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Systematic prompt development, versioning, testing, and deployment framework.",
+      "key_features": [
+        "Prompt templates and versioning",
+        "A/B testing framework",
+        "Performance metrics tracking",
+        "Prompt library management",
+        "Context injection and formatting"
+      ],
+      "standard_tooling": "LangChain + MLflow + PostgreSQL + Custom UI",
+      "global_assumptions": [
+        "Prompt patterns are transferable across use cases",
+        "Version control workflow is established",
+        "Evaluation criteria are defined",
+        "Team understands prompt engineering basics"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "LangChain + MLflow + PostgreSQL + Custom UI",
+          "deployment": "Standard web application",
+          "base_effort_days": 15,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 6,
+            "ML Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Simple implementation", "Clear requirements"],
+          "cons": ["Basic features only"],
+          "assumptions": [
+            "Prompt patterns are established",
+            "Evaluation metrics are defined",
+            "User workflow is understood",
+            "Team is trained"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "LangChain + MLflow + PostgreSQL + Custom UI",
+          "deployment": "Standard web application",
+          "base_effort_days": 15,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 6,
+            "ML Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Standard implementation"],
+          "cons": ["Customization needed"],
+          "assumptions": [
+            "Prompt patterns need development",
+            "Multiple user personas",
+            "Integration with CI/CD needed",
+            "Audit requirements exist"
+          ],
+          "risk_factors": [
+            "User adoption challenges",
+            "Workflow integration complexity",
+            "Evaluation metric definition",
+            "Version control conflicts"
+          ],
+          "mitigation_strategies": [
+            "User research phase",
+            "Pilot with select users",
+            "Iterative feature development",
+            "Training program"
+          ]
+        },
+        "high_risk": {
+          "tools": "LangChain + MLflow + PostgreSQL + Custom UI",
+          "deployment": "Enterprise platform",
+          "base_effort_days": 15,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior ML Engineer": 6,
+            "ML Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Medium",
+          "pros": ["Full customization"],
+          "cons": ["Complex requirements", "Extended timeline"],
+          "assumptions": [
+            "Novel prompt engineering approaches needed",
+            "Complex approval workflows",
+            "Multi-team collaboration required",
+            "Compliance and audit requirements",
+            "Integration with multiple systems"
+          ],
+          "risk_factors": [
+            "Undefined prompt best practices",
+            "Complex governance requirements",
+            "Multi-team coordination challenges",
+            "Evaluation framework complexity",
+            "Change management resistance",
+            "Integration with existing tools",
+            "Scalability for large prompt libraries",
+            "Security and access control"
+          ],
+          "mitigation_strategies": [
+            "Establish prompt engineering CoE",
+            "Phased rollout by team",
+            "External expertise engagement",
+            "Governance framework first",
+            "Integration architecture review",
+            "Change management program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Conversation & Session Management",
+      "domain": "Core Infrastructure",
+      "phase": "Phase 1",
+      "description": "Multi-turn conversation handling with context management, session persistence, and memory systems.",
+      "key_features": [
+        "Session state management",
+        "Conversation history storage",
+        "Context window management",
+        "Memory summarization",
+        "Multi-user support"
+      ],
+      "standard_tooling": "Redis + PostgreSQL + LangChain Memory + FastAPI",
+      "global_assumptions": [
+        "Session duration requirements are defined",
+        "Concurrent user estimates are available",
+        "Data retention policies are established",
+        "Privacy requirements are understood"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Redis + PostgreSQL + LangChain Memory + FastAPI",
+          "deployment": "Standard HA deployment",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Proven patterns", "Clear scope"],
+          "cons": ["Basic features"],
+          "assumptions": [
+            "Session patterns are understood",
+            "Memory strategy is defined",
+            "Scale requirements are modest",
+            "Team has Redis experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Redis + PostgreSQL + LangChain Memory + FastAPI",
+          "deployment": "HA deployment with persistence",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Standard implementation"],
+          "cons": ["Tuning required"],
+          "assumptions": [
+            "Memory optimization needed",
+            "Multiple conversation types",
+            "Integration with auth systems",
+            "Monitoring requirements"
+          ],
+          "risk_factors": [
+            "Memory management complexity",
+            "Session recovery challenges",
+            "Concurrent user scaling",
+            "Data consistency issues"
+          ],
+          "mitigation_strategies": [
+            "Memory strategy POC",
+            "Load testing early",
+            "Failover testing",
+            "Monitoring setup"
+          ]
+        },
+        "high_risk": {
+          "tools": "Redis + PostgreSQL + LangChain Memory + FastAPI",
+          "deployment": "Enterprise HA with DR",
+          "base_effort_days": 14,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 5,
+            "Platform Engineer": 4,
+            "QA Engineer": 2
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Full customization"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Complex memory requirements",
+            "High availability SLAs",
+            "Global distribution needed",
+            "Complex privacy requirements",
+            "Integration with legacy systems"
+          ],
+          "risk_factors": [
+            "Complex memory optimization",
+            "Global session consistency",
+            "High availability guarantees",
+            "Privacy/compliance complexity",
+            "Legacy system integration",
+            "Performance at scale",
+            "Disaster recovery complexity",
+            "Multi-region data residency"
+          ],
+          "mitigation_strategies": [
+            "Architecture review with experts",
+            "Multi-region POC",
+            "Compliance review early",
+            "Performance testing program",
+            "DR testing automation",
+            "Operational runbooks"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Security & Access Control",
+      "domain": "Security & Governance",
+      "phase": "Phase 1",
+      "description": "Comprehensive security framework including authentication, authorization, and data protection for GenAI systems.",
+      "key_features": [
+        "OAuth2/OIDC integration",
+        "Role-based access control (RBAC)",
+        "API key management",
+        "Data encryption (at rest and in transit)",
+        "Audit logging"
+      ],
+      "standard_tooling": "Keycloak + OPA + Vault + PostgreSQL",
+      "global_assumptions": [
+        "Identity provider is available",
+        "Security policies are documented",
+        "Compliance requirements are known",
+        "Encryption standards are defined"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Keycloak + OPA + Vault + PostgreSQL",
+          "deployment": "Standard security deployment",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 10,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Proven security patterns", "Clear requirements"],
+          "cons": ["Standard controls only"],
+          "assumptions": [
+            "IdP integration is straightforward",
+            "RBAC model is defined",
+            "Security team is available",
+            "Compliance requirements are standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Keycloak + OPA + Vault + PostgreSQL",
+          "deployment": "Enterprise security deployment",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 10,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Standard enterprise security"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Multiple IdP integrations",
+            "Complex RBAC requirements",
+            "Audit compliance needs",
+            "Custom policy development"
+          ],
+          "risk_factors": [
+            "IdP integration complexity",
+            "Policy definition challenges",
+            "Audit requirement gaps",
+            "Key management complexity"
+          ],
+          "mitigation_strategies": [
+            "Security architecture review",
+            "Policy workshop with stakeholders",
+            "Compliance gap analysis",
+            "Penetration testing budget"
+          ]
+        },
+        "high_risk": {
+          "tools": "Keycloak + OPA + Vault + PostgreSQL",
+          "deployment": "Full compliance security stack",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Security Engineer": 10,
+            "Senior Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Full compliance capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Multiple compliance frameworks",
+            "Complex multi-tenant security",
+            "Advanced threat protection needed",
+            "Zero-trust architecture required",
+            "Regular penetration testing"
+          ],
+          "risk_factors": [
+            "Regulatory uncertainty",
+            "Complex compliance requirements",
+            "Multi-jurisdiction data handling",
+            "Advanced persistent threat concerns",
+            "Third-party security dependencies",
+            "Security team capacity",
+            "Certification timeline",
+            "Evolving threat landscape"
+          ],
+          "mitigation_strategies": [
+            "Compliance expert engagement",
+            "Threat modeling workshops",
+            "Red team exercises",
+            "Continuous security monitoring",
+            "Incident response planning",
+            "Security training program",
+            "Third-party audit preparation"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Observability & Monitoring",
+      "domain": "Operations",
+      "phase": "Phase 1",
+      "description": "Comprehensive monitoring, logging, and observability for GenAI systems including LLM-specific metrics.",
+      "key_features": [
+        "Metrics collection and visualization",
+        "Distributed tracing",
+        "Log aggregation",
+        "LLM-specific metrics (latency, tokens, costs)",
+        "Alerting and incident management"
+      ],
+      "standard_tooling": "Prometheus + Grafana + Jaeger + ELK/Loki + OpenTelemetry",
+      "global_assumptions": [
+        "Observability standards are established",
+        "Alert routing is defined",
+        "On-call processes exist",
+        "Log retention requirements are known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Prometheus + Grafana + Jaeger + ELK/Loki + OpenTelemetry",
+          "deployment": "Standard observability stack",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Standard patterns", "Clear metrics"],
+          "cons": ["Basic dashboards"],
+          "assumptions": [
+            "Metrics are well-defined",
+            "Alert thresholds are known",
+            "Team has monitoring experience",
+            "Integration is straightforward"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Prometheus + Grafana + Jaeger + ELK/Loki + OpenTelemetry",
+          "deployment": "Enterprise observability platform",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Comprehensive coverage"],
+          "cons": ["Tuning required"],
+          "assumptions": [
+            "Custom metrics development needed",
+            "Multiple team dashboards",
+            "Integration with existing tools",
+            "Cost tracking integration"
+          ],
+          "risk_factors": [
+            "Metric cardinality challenges",
+            "Alert fatigue potential",
+            "Storage cost management",
+            "Tool integration complexity"
+          ],
+          "mitigation_strategies": [
+            "Metric strategy workshop",
+            "Alert tuning process",
+            "Storage tiering implementation",
+            "Phased rollout"
+          ]
+        },
+        "high_risk": {
+          "tools": "Prometheus + Grafana + Jaeger + ELK/Loki + OpenTelemetry",
+          "deployment": "Full enterprise observability",
+          "base_effort_days": 18,
+          "roles": {
+            "Solution Architect": 3,
+            "Senior Platform Engineer": 7,
+            "Platform Engineer": 5,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Full visibility"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel LLM metrics required",
+            "Complex distributed systems",
+            "Real-time alerting SLAs",
+            "Multi-team adoption",
+            "Compliance logging requirements"
+          ],
+          "risk_factors": [
+            "LLM metric novelty",
+            "Distributed tracing complexity",
+            "High cardinality metric explosion",
+            "Multi-team coordination",
+            "Tool proliferation",
+            "Cost management at scale",
+            "Alert fatigue across teams",
+            "Compliance audit requirements"
+          ],
+          "mitigation_strategies": [
+            "Observability strategy document",
+            "Metric governance framework",
+            "Centralized platform team",
+            "Cost allocation model",
+            "SRE practices adoption",
+            "Incident management integration"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework & Orchestration",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous AI agents with tool use, planning, and multi-step reasoning capabilities.",
+      "key_features": [
+        "Agent lifecycle management",
+        "Tool/function calling",
+        "Planning and reasoning",
+        "Multi-agent coordination",
+        "Human-in-the-loop controls"
+      ],
+      "standard_tooling": "LangGraph + CrewAI + LangChain Agents + Redis",
+      "global_assumptions": [
+        "Use cases for agents are defined",
+        "Tool APIs are available",
+        "Human oversight requirements are clear",
+        "Agent boundaries are established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "LangGraph + CrewAI + LangChain Agents + Redis",
+          "deployment": "Standard agent deployment",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Security Engineer": 3,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Complex",
+          "pros": ["Proven agent patterns", "Clear scope"],
+          "cons": ["Limited autonomy"],
+          "assumptions": [
+            "Agent use cases are well-defined",
+            "Tool integrations are ready",
+            "Safety guardrails are established",
+            "Team has agent experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "LangGraph + CrewAI + LangChain Agents + Redis",
+          "deployment": "Enterprise agent platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Security Engineer": 3,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Complex",
+          "pros": ["Flexible agent framework"],
+          "cons": ["Safety complexity"],
+          "assumptions": [
+            "Agent capabilities need definition",
+            "Tool development required",
+            "Safety testing extensive",
+            "User acceptance testing"
+          ],
+          "risk_factors": [
+            "Agent behavior unpredictability",
+            "Tool integration challenges",
+            "Safety guardrail effectiveness",
+            "User trust development"
+          ],
+          "mitigation_strategies": [
+            "Staged autonomy rollout",
+            "Extensive safety testing",
+            "Human-in-the-loop by default",
+            "User feedback integration"
+          ]
+        },
+        "high_risk": {
+          "tools": "LangGraph + CrewAI + LangChain Agents + Redis",
+          "deployment": "Full autonomous agent platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Security Engineer": 3,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1600,
+          "complexity": "Complex",
+          "pros": ["Full autonomy capability"],
+          "cons": ["High risk", "Extended timeline"],
+          "assumptions": [
+            "Novel agent architectures needed",
+            "Complex multi-agent coordination",
+            "Autonomous decision-making scope",
+            "Regulatory considerations",
+            "Organizational readiness uncertain"
+          ],
+          "risk_factors": [
+            "Agent safety and alignment",
+            "Unpredictable agent behavior",
+            "Multi-agent coordination complexity",
+            "Tool misuse potential",
+            "Audit and explainability challenges",
+            "Regulatory uncertainty",
+            "Organizational resistance",
+            "Liability and accountability",
+            "Cost runaway from agent actions"
+          ],
+          "mitigation_strategies": [
+            "AI safety expert consultation",
+            "Extensive red teaming",
+            "Graduated autonomy levels",
+            "Kill switch mechanisms",
+            "Audit trail requirements",
+            "Legal review of agent scope",
+            "Change management program",
+            "Cost controls and limits"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Fine-tuning & Model Customization",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Infrastructure for fine-tuning base models on domain-specific data with evaluation and deployment.",
+      "key_features": [
+        "Training pipeline automation",
+        "Dataset management",
+        "Hyperparameter tuning",
+        "Model evaluation and comparison",
+        "Version management"
+      ],
+      "standard_tooling": "Hugging Face Transformers + PEFT/LoRA + MLflow + Ray",
+      "global_assumptions": [
+        "Training data is available and labeled",
+        "GPU compute resources are accessible",
+        "Evaluation benchmarks are defined",
+        "Model governance is established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Hugging Face Transformers + PEFT/LoRA + MLflow + Ray",
+          "deployment": "Standard MLOps pipeline",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Complex",
+          "pros": ["Proven fine-tuning patterns"],
+          "cons": ["Standard approaches only"],
+          "assumptions": [
+            "Training data is ready",
+            "Base model is selected",
+            "Evaluation criteria are defined",
+            "Team has fine-tuning experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Hugging Face Transformers + PEFT/LoRA + MLflow + Ray",
+          "deployment": "Enterprise MLOps pipeline",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Complex",
+          "pros": ["Flexible customization"],
+          "cons": ["Data preparation effort"],
+          "assumptions": [
+            "Data preparation needed",
+            "Multiple fine-tuning experiments",
+            "Model selection uncertainty",
+            "Evaluation framework development"
+          ],
+          "risk_factors": [
+            "Training data quality issues",
+            "Model performance variance",
+            "Compute cost management",
+            "Evaluation metric alignment"
+          ],
+          "mitigation_strategies": [
+            "Data quality assessment first",
+            "Experiment tracking from start",
+            "GPU quota management",
+            "Evaluation framework early"
+          ]
+        },
+        "high_risk": {
+          "tools": "Hugging Face Transformers + PEFT/LoRA + MLflow + Ray",
+          "deployment": "Full model development platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 12,
+            "ML Engineer": 8,
+            "Data Engineer": 4,
+            "QA Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2800,
+          "complexity": "Complex",
+          "pros": ["Full customization"],
+          "cons": ["High complexity", "Cost risk"],
+          "assumptions": [
+            "Novel fine-tuning approaches needed",
+            "Large-scale data preparation",
+            "Multiple model architectures",
+            "Continuous improvement process",
+            "Model governance requirements"
+          ],
+          "risk_factors": [
+            "Data availability and quality",
+            "Model degradation over time",
+            "Compute cost overruns",
+            "Evaluation benchmark validity",
+            "Model bias and fairness",
+            "Intellectual property concerns",
+            "Regulatory compliance",
+            "Team expertise gaps",
+            "Infrastructure reliability"
+          ],
+          "mitigation_strategies": [
+            "Data strategy development",
+            "Model monitoring framework",
+            "Cost controls and budgets",
+            "Bias testing framework",
+            "Legal review of data and models",
+            "Compliance assessment",
+            "Training program for team",
+            "Infrastructure redundancy"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Evaluation & Testing Framework",
+      "domain": "Quality Assurance",
+      "phase": "Phase 2",
+      "description": "Comprehensive evaluation framework for LLM outputs including accuracy, safety, and performance metrics.",
+      "key_features": [
+        "Automated evaluation pipelines",
+        "Benchmark datasets",
+        "Human evaluation workflows",
+        "A/B testing infrastructure",
+        "Regression testing"
+      ],
+      "standard_tooling": "Ragas + DeepEval + LangSmith OSS + Custom Metrics",
+      "global_assumptions": [
+        "Evaluation criteria are defined",
+        "Ground truth data is available",
+        "Human evaluators can be engaged",
+        "Quality standards are established"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Ragas + DeepEval + LangSmith OSS + Custom Metrics",
+          "deployment": "Standard evaluation platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 6,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Proven evaluation patterns"],
+          "cons": ["Standard metrics only"],
+          "assumptions": [
+            "Evaluation metrics are defined",
+            "Test data is available",
+            "Team understands evaluation",
+            "Thresholds are established"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Ragas + DeepEval + LangSmith OSS + Custom Metrics",
+          "deployment": "Enterprise evaluation platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 6,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Comprehensive evaluation"],
+          "cons": ["Metric development effort"],
+          "assumptions": [
+            "Custom metrics needed",
+            "Multiple evaluation dimensions",
+            "Human evaluation integration",
+            "Benchmark development"
+          ],
+          "risk_factors": [
+            "Metric validity uncertainty",
+            "Human evaluation scaling",
+            "Benchmark representativeness",
+            "Regression detection sensitivity"
+          ],
+          "mitigation_strategies": [
+            "Metric validation study",
+            "Human eval process design",
+            "Benchmark curation process",
+            "Sensitivity analysis"
+          ]
+        },
+        "high_risk": {
+          "tools": "Ragas + DeepEval + LangSmith OSS + Custom Metrics",
+          "deployment": "Full evaluation platform",
+          "base_effort_days": 20,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "ML Engineer": 6,
+            "QA Engineer": 6
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Full evaluation capability"],
+          "cons": ["High complexity"],
+          "assumptions": [
+            "Novel evaluation approaches needed",
+            "Domain-specific metrics",
+            "Adversarial testing required",
+            "Continuous evaluation process",
+            "Multi-stakeholder alignment"
+          ],
+          "risk_factors": [
+            "Evaluation metric validity",
+            "Ground truth availability",
+            "Evaluation cost at scale",
+            "Stakeholder disagreement on quality",
+            "Adversarial robustness testing",
+            "Evaluation gaming/overfitting",
+            "Dynamic quality standards",
+            "Cross-functional coordination"
+          ],
+          "mitigation_strategies": [
+            "Evaluation research program",
+            "Ground truth curation project",
+            "Evaluation budget allocation",
+            "Quality standards workshop",
+            "Red team engagement",
+            "Evaluation governance process",
+            "Periodic standards review"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Content Safety & Guardrails",
+      "domain": "Security & Governance",
+      "phase": "Phase 2",
+      "description": "Safety systems for content moderation, prompt injection prevention, and output filtering.",
+      "key_features": [
+        "Input/output content filtering",
+        "Prompt injection detection",
+        "PII detection and redaction",
+        "Toxicity filtering",
+        "Custom policy enforcement"
+      ],
+      "standard_tooling": "Guardrails AI + NeMo Guardrails + Presidio + Custom Rules",
+      "global_assumptions": [
+        "Content policies are defined",
+        "PII types are identified",
+        "Risk tolerance is established",
+        "Escalation procedures exist"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Guardrails AI + NeMo Guardrails + Presidio + Custom Rules",
+          "deployment": "Standard safety deployment",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Proven safety patterns"],
+          "cons": ["Standard controls"],
+          "assumptions": [
+            "Content policies are clear",
+            "PII patterns are standard",
+            "Safety thresholds defined",
+            "Team understands guardrails"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Guardrails AI + NeMo Guardrails + Presidio + Custom Rules",
+          "deployment": "Enterprise safety platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Comprehensive safety"],
+          "cons": ["Policy complexity"],
+          "assumptions": [
+            "Custom policy development",
+            "Domain-specific PII types",
+            "Multi-language support",
+            "Integration with workflows"
+          ],
+          "risk_factors": [
+            "Policy definition challenges",
+            "False positive management",
+            "Adversarial bypass attempts",
+            "Performance impact"
+          ],
+          "mitigation_strategies": [
+            "Policy workshop series",
+            "FP/FN tuning process",
+            "Red team testing",
+            "Latency budgeting"
+          ]
+        },
+        "high_risk": {
+          "tools": "Guardrails AI + NeMo Guardrails + Presidio + Custom Rules",
+          "deployment": "Full compliance safety stack",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior ML Engineer": 8,
+            "Security Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 900,
+          "complexity": "Complex",
+          "pros": ["Full protection"],
+          "cons": ["High complexity", "Performance trade-offs"],
+          "assumptions": [
+            "Novel attack vectors to address",
+            "Complex regulatory requirements",
+            "Multi-jurisdiction compliance",
+            "Evolving threat landscape",
+            "Zero-tolerance for certain content"
+          ],
+          "risk_factors": [
+            "Novel prompt injection attacks",
+            "Jailbreak vulnerability",
+            "Regulatory non-compliance",
+            "Reputational damage potential",
+            "False positive user friction",
+            "Adversarial ML attacks",
+            "Multi-language coverage gaps",
+            "Real-time detection latency",
+            "Policy maintenance burden"
+          ],
+          "mitigation_strategies": [
+            "AI security expert engagement",
+            "Continuous red teaming",
+            "Regulatory expert consultation",
+            "Crisis response planning",
+            "User feedback integration",
+            "Academic partnership for research",
+            "Multi-layer defense strategy",
+            "Automated policy updates"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Knowledge Graph Integration",
+      "domain": "Advanced AI",
+      "phase": "Phase 2",
+      "description": "Graph-based knowledge representation for enhanced reasoning and relationship discovery.",
+      "key_features": [
+        "Entity extraction and linking",
+        "Relationship mapping",
+        "Graph querying and traversal",
+        "Integration with RAG",
+        "Ontology management"
+      ],
+      "standard_tooling": "Neo4j/Apache AGE + LangChain GraphRAG + spaCy NER",
+      "global_assumptions": [
+        "Domain ontology is defined",
+        "Entity types are identified",
+        "Relationship patterns are understood",
+        "Graph use cases are clear"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Neo4j/Apache AGE + LangChain GraphRAG + spaCy NER",
+          "deployment": "Standard knowledge graph",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Complex",
+          "pros": ["Proven graph patterns"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Ontology is established",
+            "Entity extraction is accurate",
+            "Query patterns are defined",
+            "Team has graph experience"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Neo4j/Apache AGE + LangChain GraphRAG + spaCy NER",
+          "deployment": "Enterprise knowledge graph",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Complex",
+          "pros": ["Rich knowledge representation"],
+          "cons": ["Ontology development effort"],
+          "assumptions": [
+            "Ontology needs development",
+            "Custom entity extraction",
+            "Multiple data sources",
+            "Query optimization needed"
+          ],
+          "risk_factors": [
+            "Ontology complexity",
+            "Entity extraction accuracy",
+            "Data integration challenges",
+            "Query performance"
+          ],
+          "mitigation_strategies": [
+            "Ontology workshops",
+            "NER model evaluation",
+            "Data quality assessment",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "Neo4j/Apache AGE + LangChain GraphRAG + spaCy NER",
+          "deployment": "Full enterprise knowledge platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Complex",
+          "pros": ["Full knowledge capability"],
+          "cons": ["High complexity", "Extended timeline"],
+          "assumptions": [
+            "Novel ontology required",
+            "Complex multi-domain integration",
+            "Real-time graph updates",
+            "Reasoning capabilities needed",
+            "Large-scale graph management"
+          ],
+          "risk_factors": [
+            "Ontology design complexity",
+            "Entity disambiguation challenges",
+            "Graph scale management",
+            "Reasoning accuracy",
+            "Data freshness requirements",
+            "Cross-domain integration",
+            "Query complexity",
+            "Expert knowledge capture",
+            "Maintenance burden"
+          ],
+          "mitigation_strategies": [
+            "Ontology expert engagement",
+            "Iterative ontology development",
+            "Graph scale testing",
+            "Reasoning validation framework",
+            "Incremental data integration",
+            "Domain expert workshops",
+            "Query optimization program",
+            "Knowledge curation process"
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Multi-Modal Processing",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Processing and generation across multiple modalities including images, audio, and video.",
+      "key_features": [
+        "Image understanding and generation",
+        "Audio transcription and synthesis",
+        "Video analysis",
+        "Cross-modal search",
+        "Multi-modal RAG"
+      ],
+      "standard_tooling": "CLIP + Whisper + Stable Diffusion + LLaVA + BLIP",
+      "global_assumptions": [
+        "Modality requirements are defined",
+        "GPU resources are available",
+        "Model selection is complete",
+        "Use cases are validated"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "CLIP + Whisper + Stable Diffusion + LLaVA + BLIP",
+          "deployment": "Standard multi-modal deployment",
+          "base_effort_days": 32,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 14,
+            "ML Engineer": 10,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["Proven multi-modal patterns"],
+          "cons": ["Limited modalities"],
+          "assumptions": [
+            "Single primary modality focus",
+            "Standard models sufficient",
+            "Team has multi-modal experience",
+            "Infrastructure is ready"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "CLIP + Whisper + Stable Diffusion + LLaVA + BLIP",
+          "deployment": "Enterprise multi-modal platform",
+          "base_effort_days": 32,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 14,
+            "ML Engineer": 10,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["Multiple modality support"],
+          "cons": ["Integration complexity"],
+          "assumptions": [
+            "Multiple modalities needed",
+            "Custom model fine-tuning",
+            "Cross-modal integration",
+            "Performance optimization"
+          ],
+          "risk_factors": [
+            "Model selection uncertainty",
+            "Cross-modal alignment",
+            "GPU resource management",
+            "Latency requirements"
+          ],
+          "mitigation_strategies": [
+            "Model evaluation framework",
+            "Integration POC",
+            "GPU capacity planning",
+            "Performance testing"
+          ]
+        },
+        "high_risk": {
+          "tools": "CLIP + Whisper + Stable Diffusion + LLaVA + BLIP",
+          "deployment": "Full multi-modal platform",
+          "base_effort_days": 32,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 14,
+            "ML Engineer": 10,
+            "Platform Engineer": 5,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 3200,
+          "complexity": "Complex",
+          "pros": ["Full modality coverage"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "All modalities required",
+            "Novel cross-modal capabilities",
+            "Real-time processing needed",
+            "Large-scale content generation",
+            "Custom model development"
+          ],
+          "risk_factors": [
+            "Technology maturity across modalities",
+            "Model quality variance",
+            "GPU cost management",
+            "Content safety across modalities",
+            "Cross-modal coherence",
+            "Latency at scale",
+            "Storage for multi-modal content",
+            "Legal/copyright concerns",
+            "User acceptance of generated content"
+          ],
+          "mitigation_strategies": [
+            "Modality prioritization",
+            "Extensive model evaluation",
+            "Cost modeling and controls",
+            "Multi-modal safety framework",
+            "Quality evaluation process",
+            "Performance optimization program",
+            "Legal review of use cases",
+            "User research and testing"
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Real-time Streaming & Events",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "Real-time event processing and streaming for live AI interactions and continuous updates.",
+      "key_features": [
+        "Server-sent events (SSE)",
+        "WebSocket support",
+        "Event streaming for LLM responses",
+        "Real-time data pipelines",
+        "Live document updates"
+      ],
+      "standard_tooling": "Apache Kafka + Redis Streams + FastAPI SSE + WebSockets",
+      "global_assumptions": [
+        "Real-time requirements are defined",
+        "Latency SLAs are established",
+        "Event patterns are understood",
+        "Scale requirements are known"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Apache Kafka + Redis Streams + FastAPI SSE + WebSockets",
+          "deployment": "Standard streaming deployment",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Proven streaming patterns"],
+          "cons": ["Standard scale only"],
+          "assumptions": [
+            "Event patterns are standard",
+            "Scale is predictable",
+            "Team has streaming experience",
+            "Latency requirements are achievable"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Apache Kafka + Redis Streams + FastAPI SSE + WebSockets",
+          "deployment": "Enterprise streaming platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Robust streaming"],
+          "cons": ["Operational complexity"],
+          "assumptions": [
+            "Custom event patterns",
+            "Variable scale requirements",
+            "Multiple consumer types",
+            "Monitoring integration"
+          ],
+          "risk_factors": [
+            "Message ordering guarantees",
+            "Consumer lag management",
+            "Failover complexity",
+            "Monitoring gaps"
+          ],
+          "mitigation_strategies": [
+            "Event design workshop",
+            "Load testing program",
+            "Failover testing",
+            "Monitoring strategy"
+          ]
+        },
+        "high_risk": {
+          "tools": "Apache Kafka + Redis Streams + FastAPI SSE + WebSockets",
+          "deployment": "Full real-time platform",
+          "base_effort_days": 22,
+          "roles": {
+            "Solution Architect": 4,
+            "Senior Platform Engineer": 10,
+            "Platform Engineer": 6,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Complex",
+          "pros": ["Full real-time capability"],
+          "cons": ["High complexity", "Operational burden"],
+          "assumptions": [
+            "Complex event processing",
+            "Extreme low latency requirements",
+            "Global distribution",
+            "High availability requirements",
+            "Complex failure scenarios"
+          ],
+          "risk_factors": [
+            "Latency SLA achievement",
+            "Global consistency",
+            "Partition tolerance",
+            "Message loss scenarios",
+            "Consumer scalability",
+            "Operational complexity",
+            "Cost at scale",
+            "Debugging distributed issues",
+            "Team expertise gaps"
+          ],
+          "mitigation_strategies": [
+            "Latency budget analysis",
+            "Multi-region architecture review",
+            "Chaos engineering program",
+            "Message delivery guarantees design",
+            "Consumer scaling strategy",
+            "Operational runbook development",
+            "Cost modeling",
+            "Observability investment",
+            "Team training program"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Model Serving & Inference Optimization",
+      "domain": "Advanced Infrastructure",
+      "phase": "Phase 3",
+      "description": "High-performance model serving infrastructure with optimization for latency and throughput.",
+      "key_features": [
+        "Model serving endpoints",
+        "Batching and caching",
+        "Quantization support",
+        "GPU optimization",
+        "Auto-scaling"
+      ],
+      "standard_tooling": "vLLM + TensorRT-LLM + Triton + KServe",
+      "global_assumptions": [
+        "Model serving requirements are defined",
+        "GPU resources are available",
+        "Latency/throughput targets are set",
+        "Model formats are compatible"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "vLLM + TensorRT-LLM + Triton + KServe",
+          "deployment": "Standard inference deployment",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Proven inference patterns"],
+          "cons": ["Standard optimization"],
+          "assumptions": [
+            "Model formats are supported",
+            "Standard optimization sufficient",
+            "Team has inference experience",
+            "GPU allocation is available"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "vLLM + TensorRT-LLM + Triton + KServe",
+          "deployment": "Optimized inference platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Optimized performance"],
+          "cons": ["Tuning complexity"],
+          "assumptions": [
+            "Custom optimization needed",
+            "Multiple model types",
+            "Auto-scaling requirements",
+            "Cost optimization focus"
+          ],
+          "risk_factors": [
+            "Optimization complexity",
+            "Model compatibility",
+            "GPU utilization efficiency",
+            "Cost management"
+          ],
+          "mitigation_strategies": [
+            "Performance benchmarking",
+            "Model compatibility testing",
+            "GPU monitoring setup",
+            "Cost tracking implementation"
+          ]
+        },
+        "high_risk": {
+          "tools": "vLLM + TensorRT-LLM + Triton + KServe",
+          "deployment": "Full high-performance inference",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Senior Platform Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Maximum performance"],
+          "cons": ["Very high complexity", "Cost intensive"],
+          "assumptions": [
+            "Extreme latency requirements",
+            "Maximum GPU efficiency needed",
+            "Custom optimization required",
+            "Global scale deployment",
+            "Cost is critical constraint"
+          ],
+          "risk_factors": [
+            "Latency targets at scale",
+            "GPU supply and cost",
+            "Model serving stability",
+            "Quantization accuracy trade-offs",
+            "Auto-scaling responsiveness",
+            "Multi-region complexity",
+            "Cost optimization pressure",
+            "Technology evolution pace",
+            "Vendor dependency"
+          ],
+          "mitigation_strategies": [
+            "Latency budget with safety margin",
+            "GPU procurement strategy",
+            "Stability testing program",
+            "Quantization evaluation framework",
+            "Scaling pattern analysis",
+            "Multi-region architecture design",
+            "Cost optimization roadmap",
+            "Technology watch program",
+            "Multi-vendor strategy"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "Federated Learning & Privacy",
+      "domain": "Advanced AI",
+      "phase": "Phase 3",
+      "description": "Privacy-preserving ML techniques including federated learning and differential privacy.",
+      "key_features": [
+        "Federated learning orchestration",
+        "Differential privacy implementation",
+        "Secure aggregation",
+        "Model privacy controls",
+        "Compliance frameworks"
+      ],
+      "standard_tooling": "Flower + PySyft + Opacus + TensorFlow Federated",
+      "global_assumptions": [
+        "Privacy requirements are defined",
+        "Data distribution is understood",
+        "Compliance requirements are known",
+        "Participant ecosystem is identified"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "Flower + PySyft + Opacus + TensorFlow Federated",
+          "deployment": "Standard privacy-preserving setup",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Proven privacy patterns"],
+          "cons": ["Limited scope"],
+          "assumptions": [
+            "Privacy requirements are clear",
+            "Single use case focus",
+            "Team has privacy ML experience",
+            "Compliance is standard"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "Flower + PySyft + Opacus + TensorFlow Federated",
+          "deployment": "Enterprise privacy platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Strong privacy controls"],
+          "cons": ["Implementation complexity"],
+          "assumptions": [
+            "Multiple privacy techniques",
+            "Cross-organization federation",
+            "Compliance certification needed",
+            "Performance trade-offs"
+          ],
+          "risk_factors": [
+            "Privacy guarantee validation",
+            "Federation coordination",
+            "Performance impact",
+            "Compliance certification"
+          ],
+          "mitigation_strategies": [
+            "Privacy audit program",
+            "Federation protocol design",
+            "Performance benchmarking",
+            "Compliance expert engagement"
+          ]
+        },
+        "high_risk": {
+          "tools": "Flower + PySyft + Opacus + TensorFlow Federated",
+          "deployment": "Full privacy-preserving platform",
+          "base_effort_days": 28,
+          "roles": {
+            "Solution Architect": 6,
+            "Senior ML Engineer": 12,
+            "Security Engineer": 7,
+            "QA Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 2400,
+          "complexity": "Complex",
+          "pros": ["Maximum privacy protection"],
+          "cons": ["Very high complexity", "Research-adjacent"],
+          "assumptions": [
+            "Novel privacy requirements",
+            "Multi-party computation needed",
+            "International compliance",
+            "Adversarial threat model",
+            "Research-level techniques"
+          ],
+          "risk_factors": [
+            "Privacy guarantee strength",
+            "Technology maturity",
+            "Multi-party coordination",
+            "Regulatory interpretation",
+            "Model utility degradation",
+            "Adversarial attacks",
+            "Cross-border data flows",
+            "Audit and verification",
+            "Team expertise gaps"
+          ],
+          "mitigation_strategies": [
+            "Privacy research partnership",
+            "Technology maturity assessment",
+            "Legal framework development",
+            "Regulatory engagement",
+            "Utility-privacy trade-off analysis",
+            "Adversarial testing program",
+            "Cross-border compliance review",
+            "Third-party audit planning",
+            "Expert hiring/consulting"
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "Continuous Learning & Feedback",
+      "domain": "Operations",
+      "phase": "Phase 3",
+      "description": "Systems for continuous model improvement through user feedback and automated retraining.",
+      "key_features": [
+        "User feedback collection",
+        "Automated retraining pipelines",
+        "Data drift detection",
+        "Model performance monitoring",
+        "A/B testing for models"
+      ],
+      "standard_tooling": "MLflow + Evidently + Label Studio + Airflow + Great Expectations",
+      "global_assumptions": [
+        "Feedback collection is feasible",
+        "Retraining triggers are defined",
+        "Model governance is established",
+        "Data pipeline exists"
+      ],
+      "implementations": {
+        "low_risk": {
+          "tools": "MLflow + Evidently + Label Studio + Airflow + Great Expectations",
+          "deployment": "Standard continuous learning",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Proven MLOps patterns"],
+          "cons": ["Manual intervention needed"],
+          "assumptions": [
+            "Feedback loops are established",
+            "Retraining is periodic",
+            "Team has MLOps experience",
+            "Data quality is good"
+          ],
+          "risk_factors": [],
+          "mitigation_strategies": []
+        },
+        "average_risk": {
+          "tools": "MLflow + Evidently + Label Studio + Airflow + Great Expectations",
+          "deployment": "Enterprise continuous learning",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Automated improvement"],
+          "cons": ["Pipeline complexity"],
+          "assumptions": [
+            "Automated retraining needed",
+            "Drift detection setup",
+            "Multiple feedback sources",
+            "A/B testing required"
+          ],
+          "risk_factors": [
+            "Drift detection accuracy",
+            "Retraining pipeline reliability",
+            "Feedback quality",
+            "A/B test validity"
+          ],
+          "mitigation_strategies": [
+            "Drift threshold tuning",
+            "Pipeline monitoring",
+            "Feedback validation",
+            "A/B test design review"
+          ]
+        },
+        "high_risk": {
+          "tools": "MLflow + Evidently + Label Studio + Airflow + Great Expectations",
+          "deployment": "Full autonomous learning platform",
+          "base_effort_days": 26,
+          "roles": {
+            "Solution Architect": 5,
+            "Senior ML Engineer": 10,
+            "Data Engineer": 8,
+            "QA Engineer": 4
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Fully autonomous improvement"],
+          "cons": ["High complexity", "Risk of degradation"],
+          "assumptions": [
+            "Fully automated retraining",
+            "Real-time drift response",
+            "Complex feedback integration",
+            "Autonomous model deployment",
+            "Multi-model coordination"
+          ],
+          "risk_factors": [
+            "Model degradation risk",
+            "Feedback manipulation",
+            "Autonomous deployment safety",
+            "Data quality drift",
+            "Concept drift detection",
+            "Retraining resource costs",
+            "A/B test interference",
+            "Governance and audit",
+            "Rollback complexity"
+          ],
+          "mitigation_strategies": [
+            "Model quality gates",
+            "Feedback validation system",
+            "Staged deployment process",
+            "Data quality monitoring",
+            "Drift detection ensemble",
+            "Cost controls for retraining",
+            "A/B test isolation",
+            "Audit trail implementation",
+            "Automated rollback capability"
+          ]
+        }
+      }
+    }
+  ]
+}

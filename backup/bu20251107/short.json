@@ -1,0 +1,168 @@
+{
+  "roles": {
+    "GenAI Architect": {"day_rate": 1200, "description": "Solution design"},
+    "ML Engineer": {"day_rate": 900, "description": "Model integration"},
+    "Data Engineer": {"day_rate": 800, "description": "Data pipelines"},
+    "Platform Engineer": {"day_rate": 850, "description": "Infrastructure"},
+    "MLOps Engineer": {"day_rate": 900, "description": "CI/CD, monitoring"},
+    "Backend Developer": {"day_rate": 700, "description": "API development"},
+    "QA/Test Engineer": {"day_rate": 650, "description": "Testing"},
+    "Technical Product Owner": {"day_rate": 950, "description": "Requirements"},
+    "DevOps Engineer": {"day_rate": 800, "description": "Deployment"}
+  },
+  
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.40,
+    "llm_output_default": 12.00,
+    "support_maintenance_pct": 0.20,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 2.0,
+      "Complex": 4.0
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 15,
+      "Phase 3": 20
+    }
+  },
+  
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [2000000, 8000000, 20000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [0, 100000, 500000]
+  },
+  
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "End-to-end orchestration layer managing retrieval workflows, ranking strategies, prompt assembly, and generation with intelligent fallbacks.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query → retrieve → rerank → generate)",
+        "Hybrid search orchestration (vector + BM25 fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + custom Python orchestration",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 85,
+          "roles": {
+            "ML Engineer": 55,
+            "Backend Developer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Full control", "Community support"],
+          "cons": ["Higher maintenance", "Limited enterprise features", "DIY observability"]
+        },
+        "Balanced": {
+          "tools": "Cloud Composer (Airflow managed) + Vertex AI",
+          "deployment": "Fully managed GCP services",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 40,
+            "Platform Engineer": 20,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Native GCP integration", "Enterprise support", "Approved stack"],
+          "cons": ["Higher cost", "Requires approval for prompt orchestration layer"]
+        },
+        "Best-in-Class": {
+          "tools": "Databricks GenAI or Azure AI Foundry",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 80,
+          "roles": {
+            "ML Engineer": 50,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Enterprise support", "Auto-scaling", "Integrated governance"],
+          "cons": ["Highest cost", "Potential vendor lock-in"]
+        }
+      },
+      "tech_gaps": ["Prompt orchestration framework"],
+      "oss_recommendations": ["LangChain", "LangGraph"],
+      "scaling_notes": "Compute scales linearly with request volume. Complexity increases cost 30% for multi-hop queries."
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "domain": "Data Layer",
+      "phase": "Phase 1",
+      "description": "Automated pipeline for ingesting multi-format documents",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, JSON, OCR)",
+        "Semantic chunking with overlap",
+        "Metadata enrichment",
+        "Data quality validation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage + Cloud Dataflow + Custom Python",
+          "deployment": "Self-managed on GCP",
+          "base_effort_days": 65,
+          "roles": {
+            "Data Engineer": 35,
+            "ML Engineer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["No OSS dependencies", "GCP native"],
+          "cons": ["Poor format support", "High maintenance"]
+        },
+        "Balanced": {
+          "tools": "Cloud Dataflow + Unstructured.io",
+          "deployment": "Managed GCP + OSS parsing",
+          "base_effort_days": 50,
+          "roles": {
+            "Data Engineer": 25,
+            "ML Engineer": 15,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 18000,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Best parsing quality", "Handles complex formats"],
+          "cons": ["OSS approval required"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Document Intelligence + Databricks Delta",
+          "deployment": "Fully managed with auto-scaling",
+          "base_effort_days": 60,
+          "roles": {
+            "Data Engineer": 30,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 35000,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Advanced OCR", "Auto-chunking"],
+          "cons": ["Highest cost", "Cloud-specific"]
+        }
+      },
+      "tech_gaps": ["Document parsing library"],
+      "oss_recommendations": ["Unstructured.io", "Apache Tika"]
+    }
+  ]
+}

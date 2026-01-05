@@ -1,0 +1,851 @@
+User Request:
+increase effort by 20%
+
+AI Response:
+```json
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1440,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 1080,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 960,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 1020,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 1080,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 840,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 780,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 1140,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 960,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.5,
+    "llm_output_default": 10.0,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 18,
+    "security_assessment_days": 9.6,
+    "compliance_documentation_days": 6,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 30,
+      "Phase 2": 24,
+      "Phase 3": 30
+    }
+  },
+  "scaling_defaults": {
+    "active_users": [
+      5000,
+      15000,
+      35000
+    ],
+    "requests_per_month": [
+      1000000,
+      4000000,
+      10000000
+    ],
+    "document_corpus_gb": [
+      500,
+      2000,
+      5000
+    ],
+    "documents_per_day": [
+      10000,
+      40000,
+      100000
+    ],
+    "avg_prompt_tokens": [
+      2000,
+      2500,
+      3000
+    ],
+    "avg_completion_tokens": [
+      500,
+      600,
+      750
+    ],
+    "agent_workflows_per_month": [
+      0,
+      150000,
+      500000
+    ]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "phase": "Phase 3",
+      "domain": "Orchestration",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "LangChain OSS + Python",
+          "delivery_days": 15,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 8
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 50,
+          "pros": "No licensing cost, flexible, large community",
+          "cons": "More custom code, maintenance overhead",
+          "description": "Open-source orchestration using LangChain with custom Python glue code"
+        },
+        "Balanced": {
+          "technology": "LangGraph + LangSmith",
+          "delivery_days": 12,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 6
+          },
+          "licensing_monthly": 200,
+          "compute_vcpu": 4,
+          "storage_gb": 50,
+          "pros": "Built-in observability, graph-based flows, managed tracing",
+          "cons": "Platform lock-in, additional cost",
+          "description": "Stateful agent orchestration with built-in monitoring and debugging"
+        },
+        "Best-in-Class": {
+          "technology": "Orq.ai + Custom Extensions",
+          "delivery_days": 10,
+          "roles": {
+            "ML Engineer": 8,
+            "Backend Developer": 5
+          },
+          "licensing_monthly": 800,
+          "compute_vcpu": 4,
+          "storage_gb": 50,
+          "pros": "Enterprise-grade, full observability, rapid deployment",
+          "cons": "Higher cost, vendor dependency",
+          "description": "Fully managed orchestration platform with enterprise features"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "phase": "Phase 1",
+      "domain": "Data Layer",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Unstructured.io OSS + Python",
+          "delivery_days": 12,
+          "roles": {
+            "Data Engineer": 10,
+            "Backend Developer": 5
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 8,
+          "storage_gb": 100,
+          "pros": "Free, supports many formats, flexible chunking",
+          "cons": "Manual scaling, limited OCR quality",
+          "description": "Open-source document processing with custom chunking strategies"
+        },
+        "Balanced": {
+          "technology": "Azure Document Intelligence + LlamaIndex",
+          "delivery_days": 10,
+          "roles": {
+            "Data Engineer": 8,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 400,
+          "compute_vcpu": 6,
+          "storage_gb": 100,
+          "pros": "Good OCR, managed service, semantic chunking",
+          "cons": "Cloud dependency, moderate cost",
+          "description": "Managed document AI with intelligent chunking and layout preservation"
+        },
+        "Best-in-Class": {
+          "technology": "Docugami + Unstructured API",
+          "delivery_days": 8,
+          "roles": {
+            "Data Engineer": 6,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 1200,
+          "compute_vcpu": 4,
+          "storage_gb": 100,
+          "pros": "Semantic understanding, structure preservation, high accuracy",
+          "cons": "Premium pricing, API limits",
+          "description": "Enterprise document understanding with semantic chunking and metadata extraction"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "phase": "Phase 1",
+      "domain": "Retrieval & Indexing",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "ChromaDB (self-hosted)",
+          "delivery_days": 8,
+          "roles": {
+            "Data Engineer": 6,
+            "Platform Engineer": 4
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 8,
+          "storage_gb": 200,
+          "vector_db_gb": 100,
+          "pros": "Free, simple setup, good for prototypes",
+          "cons": "Limited scale, manual ops, basic features",
+          "description": "Self-hosted vector database with HNSW indexing"
+        },
+        "Balanced": {
+          "technology": "Pinecone Serverless",
+          "delivery_days": 6,
+          "roles": {
+            "Data Engineer": 5,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 500,
+          "compute_vcpu": 0,
+          "storage_gb": 0,
+          "vector_db_gb": 100,
+          "pros": "Fully managed, auto-scaling, good performance",
+          "cons": "Vendor lock-in, usage-based pricing",
+          "description": "Serverless vector database with automatic scaling and optimization"
+        },
+        "Best-in-Class": {
+          "technology": "Weaviate Cloud Enterprise",
+          "delivery_days": 5,
+          "roles": {
+            "Data Engineer": 4,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 1500,
+          "compute_vcpu": 0,
+          "storage_gb": 0,
+          "vector_db_gb": 100,
+          "pros": "Hybrid search, multi-tenancy, GraphQL, high performance",
+          "cons": "Higher cost, complexity for simple use cases",
+          "description": "Enterprise vector database with hybrid search and advanced filtering"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Embedding Service",
+      "phase": "Phase 1",
+      "domain": "Retrieval & Indexing",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Sentence Transformers (self-hosted)",
+          "delivery_days": 6,
+          "roles": {
+            "ML Engineer": 5,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 20,
+          "pros": "Free, many models, full control",
+          "cons": "Manual scaling, GPU management, maintenance",
+          "description": "Self-hosted embedding models with custom inference pipeline"
+        },
+        "Balanced": {
+          "technology": "OpenAI text-embedding-3-large",
+          "delivery_days": 4,
+          "roles": {
+            "ML Engineer": 3,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 2,
+          "storage_gb": 10,
+          "pros": "High quality, managed, simple integration",
+          "cons": "Usage costs, API limits, external dependency",
+          "description": "Managed embedding API with high-dimensional vectors"
+        },
+        "Best-in-Class": {
+          "technology": "Voyage AI + Cohere Embed v3",
+          "delivery_days": 4,
+          "roles": {
+            "ML Engineer": 3,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 300,
+          "compute_vcpu": 2,
+          "storage_gb": 10,
+          "pros": "Domain-specific models, compression, high accuracy",
+          "cons": "Multiple vendors, coordination overhead",
+          "description": "Specialized embedding models optimized for retrieval with compression"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Model Selection Gateway",
+      "phase": "Phase 1",
+      "domain": "Serving & Governance",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "LiteLLM (self-hosted)",
+          "delivery_days": 8,
+          "roles": {
+            "ML Engineer": 6,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 20,
+          "pros": "Free, unified interface, many providers",
+          "cons": "Self-managed, basic routing, manual fallbacks",
+          "description": "Open-source LLM gateway with provider abstraction"
+        },
+        "Balanced": {
+          "technology": "Portkey.ai Gateway",
+          "delivery_days": 6,
+          "roles": {
+            "ML Engineer": 4,
+            "Backend Developer": 3
+          },
+          "licensing_monthly": 400,
+          "compute_vcpu": 2,
+          "storage_gb": 20,
+          "pros": "Smart routing, caching, fallbacks, observability",
+          "cons": "Additional layer, cost",
+          "description": "Managed AI gateway with intelligent routing and reliability features"
+        },
+        "Best-in-Class": {
+          "technology": "Kong + Portkey Enterprise",
+          "delivery_days": 5,
+          "roles": {
+            "ML Engineer": 3,
+            "Platform Engineer": 3
+          },
+          "licensing_monthly": 1200,
+          "compute_vcpu": 4,
+          "storage_gb": 20,
+          "pros": "Enterprise security, advanced routing, full governance",
+          "cons": "Complex setup, premium pricing",
+          "description": "Enterprise API gateway with AI-specific features and security"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Prompt Library",
+      "phase": "Phase 1",
+      "domain": "Orchestration",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Git + YAML/JSON",
+          "delivery_days": 5,
+          "roles": {
+            "ML Engineer": 4,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 1,
+          "storage_gb": 5,
+          "pros": "Simple, version controlled, no cost",
+          "cons": "No UI, manual testing, limited collaboration",
+          "description": "Version-controlled prompt templates with code-based management"
+        },
+        "Balanced": {
+          "technology": "Humanloop",
+          "delivery_days": 4,
+          "roles": {
+            "ML Engineer": 3,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 300,
+          "compute_vcpu": 1,
+          "storage_gb": 10,
+          "pros": "UI for non-technical users, versioning, A/B testing",
+          "cons": "Platform dependency, learning curve",
+          "description": "Collaborative prompt management with testing and versioning"
+        },
+        "Best-in-Class": {
+          "technology": "Vellum.ai",
+          "delivery_days": 3,
+          "roles": {
+            "ML Engineer": 2,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 800,
+          "compute_vcpu": 1,
+          "storage_gb": 10,
+          "pros": "Advanced testing, deployment pipelines, analytics",
+          "cons": "Higher cost, feature complexity",
+          "description": "Enterprise prompt engineering platform with deployment workflows"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Reranker",
+      "phase": "Phase 2",
+      "domain": "Retrieval & Indexing",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Cross-encoder (self-hosted)",
+          "delivery_days": 8,
+          "roles": {
+            "ML Engineer": 6,
+            "Platform Engineer": 3
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 20,
+          "pros": "Free, customizable, good accuracy",
+          "cons": "Slower inference, GPU needs, maintenance",
+          "description": "Self-hosted cross-encoder models for semantic reranking"
+        },
+        "Balanced": {
+          "technology": "Cohere Rerank API",
+          "delivery_days": 5,
+          "roles": {
+            "ML Engineer": 4,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 2,
+          "storage_gb": 10,
+          "pros": "Fast, managed, multilingual",
+          "cons": "Usage costs, API dependency",
+          "description": "Managed reranking API with multilingual support"
+        },
+        "Best-in-Class": {
+          "technology": "Jina AI Reranker v2",
+          "delivery_days": 4,
+          "roles": {
+            "ML Engineer": 3,
+            "Backend Developer": 2
+          },
+          "licensing_monthly": 400,
+          "compute_vcpu": 2,
+          "storage_gb": 10,
+          "pros": "High accuracy, long context, specialized models",
+          "cons": "Cost, newer platform",
+          "description": "Advanced reranking with long-context support and domain adaptation"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework",
+      "phase": "Phase 2",
+      "domain": "Orchestration",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "LangGraph OSS",
+          "delivery_days": 12,
+          "roles": {
+            "ML Engineer": 10,
+            "Backend Developer": 5
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 30,
+          "pros": "Free, flexible, state management",
+          "cons": "More coding, limited tooling",
+          "description": "Open-source stateful agent framework with graph-based workflows"
+        },
+        "Balanced": {
+          "technology": "CrewAI + LangSmith",
+          "delivery_days": 10,
+          "roles": {
+            "ML Engineer": 8,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 300,
+          "compute_vcpu": 4,
+          "storage_gb": 30,
+          "pros": "Role-based agents, collaboration, monitoring",
+          "cons": "Opinionated structure, learning curve",
+          "description": "Multi-agent collaboration framework with built-in roles and processes"
+        },
+        "Best-in-Class": {
+          "technology": "AutoGen Studio + Semantic Kernel",
+          "delivery_days": 8,
+          "roles": {
+            "ML Engineer": 6,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 500,
+          "compute_vcpu": 4,
+          "storage_gb": 30,
+          "pros": "Visual design, enterprise patterns, Microsoft ecosystem",
+          "cons": "Complexity, vendor alignment",
+          "description": "Enterprise agent framework with visual design and enterprise integrations"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Knowledge Graph",
+      "phase": "Phase 2",
+      "domain": "Data Storage & Reasoning",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Neo4j Community (self-hosted)",
+          "delivery_days": 15,
+          "roles": {
+            "Data Engineer": 12,
+            "ML Engineer": 5
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 8,
+          "storage_gb": 200,
+          "pros": "Free, mature, Cypher query language",
+          "cons": "Manual ops, limited scale, no enterprise features",
+          "description": "Self-hosted graph database with custom entity extraction pipeline"
+        },
+        "Balanced": {
+          "technology": "Neo4j AuraDB Professional",
+          "delivery_days": 12,
+          "roles": {
+            "Data Engineer": 9,
+            "ML Engineer": 4
+          },
+          "licensing_monthly": 800,
+          "compute_vcpu": 0,
+          "storage_gb": 200,
+          "pros": "Managed, good performance, GDS library",
+          "cons": "Usage-based pricing, cloud dependency",
+          "description": "Managed graph database with data science library and automated backups"
+        },
+        "Best-in-Class": {
+          "technology": "Amazon Neptune + Bedrock Integration",
+          "delivery_days": 10,
+          "roles": {
+            "Data Engineer": 7,
+            "ML Engineer": 4,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 1500,
+          "compute_vcpu": 0,
+          "storage_gb": 200,
+          "pros": "Serverless, integrated with AWS AI, multi-model",
+          "cons": "AWS lock-in, complex pricing",
+          "description": "Serverless graph database with native AI/ML integration and multi-model support"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "Control, Observability & Monitoring",
+      "phase": "Phase 2",
+      "domain": "Governance",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Prometheus + Grafana + Custom Logging",
+          "delivery_days": 10,
+          "roles": {
+            "MLOps Engineer": 8,
+            "Platform Engineer": 4
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 100,
+          "pros": "Free, flexible, industry standard",
+          "cons": "Manual setup, no LLM-specific features, maintenance",
+          "description": "Open-source monitoring stack with custom LLM metrics"
+        },
+        "Balanced": {
+          "technology": "LangSmith + Datadog",
+          "delivery_days": 8,
+          "roles": {
+            "MLOps Engineer": 6,
+            "Platform Engineer": 3
+          },
+          "licensing_monthly": 600,
+          "compute_vcpu": 2,
+          "storage_gb": 50,
+          "pros": "LLM-native tracing, managed, good integrations",
+          "cons": "Multiple tools, cost scales with usage",
+          "description": "LLM observability platform with infrastructure monitoring integration"
+        },
+        "Best-in-Class": {
+          "technology": "Arize AI + Helicone",
+          "delivery_days": 6,
+          "roles": {
+            "MLOps Engineer": 5,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 1200,
+          "compute_vcpu": 2,
+          "storage_gb": 50,
+          "pros": "Advanced LLM analytics, drift detection, root cause analysis",
+          "cons": "Premium pricing, multiple platforms",
+          "description": "Enterprise LLM observability with ML monitoring and performance analytics"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Prompt/Response Caching",
+      "phase": "Phase 2",
+      "domain": "Orchestration",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Redis (self-hosted)",
+          "delivery_days": 6,
+          "roles": {
+            "Backend Developer": 5,
+            "Platform Engineer": 2
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 50,
+          "pros": "Free, fast, simple",
+          "cons": "Manual semantic similarity, basic features",
+          "description": "In-memory cache with exact-match and TTL-based invalidation"
+        },
+        "Balanced": {
+          "technology": "Redis Cloud + GPTCache",
+          "delivery_days": 5,
+          "roles": {
+            "Backend Developer": 4,
+            "ML Engineer": 2
+          },
+          "licensing_monthly": 200,
+          "compute_vcpu": 2,
+          "storage_gb": 50,
+          "pros": "Semantic caching, managed, cost reduction",
+          "cons": "Additional complexity, embedding overhead",
+          "description": "Managed cache with semantic similarity matching for prompts"
+        },
+        "Best-in-Class": {
+          "technology": "Momento + Custom Semantic Layer",
+          "delivery_days": 4,
+          "roles": {
+            "Backend Developer": 3,
+            "ML Engineer": 2
+          },
+          "licensing_monthly": 500,
+          "compute_vcpu": 0,
+          "storage_gb": 50,
+          "pros": "Serverless, instant scaling, low latency",
+          "cons": "Newer platform, usage-based pricing",
+          "description": "Serverless cache with advanced semantic matching and instant scalability"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "Enhanced Agent Orchestration",
+      "phase": "Phase 3",
+      "domain": "Orchestration",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "LangGraph + Custom Coordination",
+          "delivery_days": 15,
+          "roles": {
+            "ML Engineer": 12,
+            "Backend Developer": 6
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 6,
+          "storage_gb": 40,
+          "pros": "Full control, no licensing, flexible",
+          "cons": "High development effort, maintenance burden",
+          "description": "Custom multi-agent coordination with state management and handoffs"
+        },
+        "Balanced": {
+          "technology": "AutoGen + Semantic Kernel",
+          "delivery_days": 12,
+          "roles": {
+            "ML Engineer": 9,
+            "Backend Developer": 5
+          },
+          "licensing_monthly": 400,
+          "compute_vcpu": 6,
+          "storage_gb": 40,
+          "pros": "Proven patterns, good tooling, Microsoft support",
+          "cons": "Learning curve, ecosystem dependency",
+          "description": "Multi-agent framework with conversation patterns and planning"
+        },
+        "Best-in-Class": {
+          "technology": "LlamaIndex Workflows + Orq.ai",
+          "delivery_days": 10,
+          "roles": {
+            "ML Engineer": 7,
+            "Backend Developer": 4
+          },
+          "licensing_monthly": 1000,
+          "compute_vcpu": 6,
+          "storage_gb": 40,
+          "pros": "Event-driven, enterprise observability, rapid development",
+          "cons": "Platform lock-in, premium cost",
+          "description": "Enterprise workflow orchestration with event-driven architecture and full observability"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Advanced GraphRAG",
+      "phase": "Phase 3",
+      "domain": "Retrieval & Reasoning",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Neo4j + Custom RAG Pipeline",
+          "delivery_days": 18,
+          "roles": {
+            "ML Engineer": 14,
+            "Data Engineer": 8
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 8,
+          "storage_gb": 300,
+          "pros": "Full customization, no licensing",
+          "cons": "Complex development, high maintenance",
+          "description": "Custom graph-based RAG with entity extraction and relationship reasoning"
+        },
+        "Balanced": {
+          "technology": "Microsoft GraphRAG + Neo4j Aura",
+          "delivery_days": 15,
+          "roles": {
+            "ML Engineer": 11,
+            "Data Engineer": 6
+          },
+          "licensing_monthly": 800,
+          "compute_vcpu": 6,
+          "storage_gb": 300,
+          "pros": "Proven framework, community detection, good docs",
+          "cons": "Opinionated approach, moderate complexity",
+          "description": "Community-based graph RAG with hierarchical summarization"
+        },
+        "Best-in-Class": {
+          "technology": "LlamaIndex PropertyGraph + Weaviate",
+          "delivery_days": 12,
+          "roles": {
+            "ML Engineer": 9,
+            "Data Engineer": 5
+          },
+          "licensing_monthly": 1500,
+          "compute_vcpu": 4,
+          "storage_gb": 300,
+          "pros": "Hybrid vector-graph, advanced reasoning, managed",
+          "cons": "Premium pricing, newer approach",
+          "description": "Unified vector-graph retrieval with advanced reasoning and schema evolution"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "Continuous Learning & Optimization",
+      "phase": "Phase 3",
+      "domain": "Governance",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Custom MLflow + Airflow",
+          "delivery_days": 15,
+          "roles": {
+            "MLOps Engineer": 12,
+            "Data Engineer": 6
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 6,
+          "storage_gb": 100,
+          "pros": "Free, flexible, full control",
+          "cons": "Manual pipeline building, maintenance overhead",
+          "description": "Custom feedback loops with experiment tracking and retraining pipelines"
+        },
+        "Balanced": {
+          "technology": "Weights & Biases + Humanloop",
+          "delivery_days": 12,
+          "roles": {
+            "MLOps Engineer": 9,
+            "ML Engineer": 5
+          },
+          "licensing_monthly": 600,
+          "compute_vcpu": 4,
+          "storage_gb": 100,
+          "pros": "Integrated tracking, prompt optimization, good UI",
+          "cons": "Multiple platforms, coordination needed",
+          "description": "Experiment tracking with automated prompt optimization and feedback collection"
+        },
+        "Best-in-Class": {
+          "technology": "Arize AI + Scale AI RLHF",
+          "delivery_days": 10,
+          "roles": {
+            "MLOps Engineer": 7,
+            "ML Engineer": 4,
+            "Data Engineer": 2
+          },
+          "licensing_monthly": 1500,
+          "compute_vcpu": 4,
+          "storage_gb": 100,
+          "pros": "Advanced drift detection, human feedback loops, automated retraining",
+          "cons": "Premium cost, complex setup",
+          "description": "Enterprise ML observability with RLHF and automated model improvement"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "Semantic BI Layer",
+      "phase": "Phase 2",
+      "domain": "Analytics & Insights",
+      "implementation_options": {
+        "Cheapest": {
+          "technology": "Metabase + Custom NL2SQL",
+          "delivery_days": 12,
+          "roles": {
+            "Data Engineer": 10,
+            "ML Engineer": 4
+          },
+          "licensing_monthly": 0,
+          "compute_vcpu": 4,
+          "storage_gb": 50,
+          "pros": "Free, open-source, customizable",
+          "cons": "Manual NL2SQL development, limited AI features",
+          "description": "Open-source BI with custom natural language query layer"
+        },
+        "Balanced": {
+          "technology": "ThoughtSpot + OpenAI",
+          "delivery_days": 10,
+          "roles": {
+            "Data Engineer": 7,
+            "ML Engineer": 3
+          },
+          "licensing_monthly": 1000,
+          "compute_vcpu": 2,
+          "storage_gb": 50,
+          "pros": "AI-powered search, natural language, good UX",
+          "cons": "Higher cost, platform dependency",
+          "description": "AI-powered analytics with natural language search and insights"
+        },
+        "Best-in-Class": {
+          "technology": "Glean + Tableau + Custom Semantic Layer",
+          "delivery_days": 8,
+          "roles": {
+            "Data Engineer": 5,
+            "ML Engineer": 3,
+            "GenAI Architect": 2
+          },
+          "

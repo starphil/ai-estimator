@@ -1,0 +1,111 @@
+Generate a complete GenAI platform estimation JSON configuration based on this description:
+
+"{description}"
+
+Required structure:
+```json
+{
+  "roles": {
+    "GenAI Architect": {"day_rate": 1200, "description": "Solution design, technology selection, architecture governance"},
+    "ML Engineer": {"day_rate": 900, "description": "Model integration, prompt engineering, RAG pipeline development"},
+    "Data Engineer": {"day_rate": 800, "description": "Data pipelines, ingestion, transformation, data quality"},
+    "Platform Engineer": {"day_rate": 850, "description": "Infrastructure, Kubernetes, cloud services, scalability"},
+    "MLOps Engineer": {"day_rate": 900, "description": "CI/CD, model deployment, monitoring, cost optimization"},
+    "Backend Developer": {"day_rate": 700, "description": "API development, integration, service development"},
+    "QA/Test Engineer": {"day_rate": 650, "description": "Test automation, quality assurance, performance testing"},
+    "Technical Product Owner": {"day_rate": 950, "description": "Requirements, prioritization, stakeholder management"},
+    "DevOps Engineer": {"day_rate": 800, "description": "CI/CD, infrastructure as code, deployment automation"}
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.50,
+    "llm_output_default": 10.00,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 15,
+    "security_assessment_days": 8,
+    "compliance_documentation_days": 5,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 20,
+      "Phase 3": 25
+    }
+  },
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [1000000, 4000000, 10000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [0, 150000, 500000]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "End-to-end orchestration managing retrieval, ranking, prompt assembly, and generation with intelligent fallbacks.",
+      "key_features": [
+        "Multi-stage retrieval pipeline",
+        "Hybrid search orchestration",
+        "Dynamic prompt assembly"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + FastAPI + Cloud Run + Firestore",
+          "deployment": "Serverless GCP",
+          "base_effort_days": 75,
+          "roles": {
+            "ML Engineer": 42,
+            "Backend Developer": 22,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Medium",
+          "pros": ["No licensing", "GCP native"],
+          "cons": ["Custom orchestration", "Limited features"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI + Cloud Functions + Firestore",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 62,
+          "roles": {
+            "ML Engineer": 35,
+            "Backend Developer": 17
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Fully approved", "Enterprise support"],
+          "cons": ["Moderate cost"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Agent Builder + Vertex AI Search",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 48,
+          "roles": {
+            "ML Engineer": 28,
+            "Platform Engineer": 15
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 2200,
+          "complexity": "Simple",
+          "pros": ["Fastest deployment", "Full support"],
+          "cons": ["Highest cost", "GCP lock-in"]
+        }
+      }
+    }
+  ]
+}
+Generate realistic UK market rates and GCP pricing. Include all 17 capabilities with complete implementation options. Return ONLY valid JSON, no explanations.
+
+

@@ -1,0 +1,626 @@
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1320,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 990,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 880,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 935,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 990,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 770,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 715,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 1045,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 880,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.5,
+    "llm_output_default": 10.0,
+    "support_maintenance_pct": 0.15,
+    "infrastructure_setup_days": 15,
+    "security_assessment_days": 8,
+    "compliance_documentation_days": 5,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 1.5,
+      "Complex": 2.5
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 20,
+      "Phase 3": 25
+    }
+  },
+  "scaling_defaults": {
+    "active_users": [
+      5000,
+      15000,
+      35000
+    ],
+    "requests_per_month": [
+      1000000,
+      4000000,
+      10000000
+    ],
+    "document_corpus_gb": [
+      500,
+      2000,
+      5000
+    ],
+    "documents_per_day": [
+      10000,
+      40000,
+      100000
+    ],
+    "avg_prompt_tokens": [
+      2000,
+      2500,
+      3000
+    ],
+    "avg_completion_tokens": [
+      500,
+      600,
+      750
+    ],
+    "agent_workflows_per_month": [
+      0,
+      150000,
+      500000
+    ]
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "phase": "Phase 3",
+      "domain": "Orchestration",
+      "description": "End-to-end orchestration managing retrieval, ranking, prompt assembly, and generation with intelligent fallbacks.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query \u2192 retrieve \u2192 rerank \u2192 generate)",
+        "Hybrid search orchestration (vector + keyword fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery",
+        "Request/response validation and transformation"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Cloud Run scales 0\u21921000 instances automatically. Cost scales with request volume and LLM usage.",
+      "oss_recommendations": [
+        "LangChain (requires approval)"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "phase": "Phase 1",
+      "domain": "Data Layer",
+      "description": "Automated pipeline for multi-format document processing, text extraction, and intelligent chunking.",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, images with OCR)",
+        "Semantic chunking with overlap and boundary detection",
+        "Metadata enrichment (source, timestamp, permissions)",
+        "Data quality validation and monitoring",
+        "Incremental updates and versioning"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Document AI: \u00a31.50 per 1000 pages. Storage grows 1.5\u00d7 raw size. Chunking adds 10-15% processing time.",
+      "oss_recommendations": [
+        "Unstructured.io (requires approval)",
+        "LangChain text splitters"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "phase": "Phase 1",
+      "domain": "Retrieval & Indexing",
+      "description": "High-performance vector database with approximate nearest neighbor search for semantic retrieval.",
+      "key_features": [
+        "Sub-100ms p95 latency for similarity search",
+        "Metadata filtering and multi-tenancy",
+        "Real-time indexing and updates",
+        "Backup, replication, and disaster recovery",
+        "Integration with keyword search (hybrid)"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Storage: 500GB corpus \u2192 650M vectors (768 dim) = 4TB. Query cost: \u00a35 per million queries. BI Engine adds \u00a32000/month.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 4,
+      "name": "Embedding Service",
+      "phase": "Phase 1",
+      "domain": "Retrieval & Indexing",
+      "description": "Scalable embedding generation service with batching, caching, and multi-model support.",
+      "key_features": [
+        "Multi-model support (text, code, multilingual)",
+        "Automatic batching and rate limiting",
+        "Embedding cache for cost optimization",
+        "Model versioning and A/B testing",
+        "Usage tracking and cost allocation"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Embeddings API: \u00a30.025 per 1M tokens (\u00a30.13 per 1M chars). 10K docs/day \u00d7 2K tokens = 600M tokens/month = \u00a315/month base. Caching reduces by 60-70%.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 5,
+      "name": "Model Selection Gateway",
+      "phase": "Phase 1",
+      "domain": "Serving & Governance",
+      "description": "Unified gateway for multi-provider LLM access with intelligent routing, fallbacks, and cost optimization.",
+      "key_features": [
+        "Multi-provider routing (Vertex AI, Anthropic, OpenAI)",
+        "Intelligent model selection based on cost/latency/capability",
+        "Automatic fallback chains",
+        "Rate limiting and quota management",
+        "Usage analytics and cost tracking"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Apigee: \u00a30.0035 per API call. 1M requests/month = \u00a33.5K/month (half of original). Intelligent routing reduces LLM costs 25-35%.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 6,
+      "name": "Prompt Library",
+      "phase": "Phase 1",
+      "domain": "Orchestration",
+      "description": "Centralized prompt template repository with versioning, testing, and optimization capabilities.",
+      "key_features": [
+        "Template versioning with Git integration",
+        "Variable substitution and validation",
+        "Few-shot example management",
+        "A/B testing framework",
+        "Performance analytics and optimization"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Library: 50 templates (Year 1) \u2192 300 (Year 3). Optimized prompts reduce token usage 20-30%.",
+      "oss_recommendations": [
+        "LangChain (requires approval)"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 7,
+      "name": "Reranker",
+      "phase": "Phase 2",
+      "domain": "Retrieval & Indexing",
+      "description": "Advanced reranking service using cross-encoders and LLM scoring to improve retrieval relevance.",
+      "key_features": [
+        "Cross-encoder reranking models",
+        "LLM-as-judge scoring option",
+        "Configurable rerank depth",
+        "Score fusion strategies",
+        "Quality evaluation and A/B testing"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Reranking: 30-40% of queries. Adds 200-400ms latency. Improves relevance 15-25%. Vertex AI Ranking: \u00a32 per 1K requests.",
+      "oss_recommendations": [
+        "Sentence-Transformers (requires approval)"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework",
+      "phase": "Phase 2",
+      "domain": "Orchestration",
+      "description": "Framework for building autonomous agents with tool use, planning, memory, and safety controls.",
+      "key_features": [
+        "Tool/function calling with validation",
+        "Planning and reasoning (ReAct patterns)",
+        "Conversational memory management",
+        "Safety guardrails and sandboxes",
+        "Human-in-the-loop workflows"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Agent workflows: 0 (Phase 1) \u2192 150K/month (Phase 2) \u2192 500K/month (Phase 3). Avg 8 LLM calls per workflow. Uses Vertex AI Agent Builder license from Capability #1.",
+      "oss_recommendations": [
+        "LangGraph (requires approval)",
+        "LangChain"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 9,
+      "name": "Knowledge Graph",
+      "phase": "Phase 2",
+      "domain": "Data Storage & Reasoning",
+      "description": "Graph database for entities, relationships, and structured knowledge representation.",
+      "key_features": [
+        "Entity and relationship extraction",
+        "Ontology management",
+        "Graph traversal and pattern matching",
+        "Integration with vector search",
+        "Graph algorithms (PageRank, community detection)"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Year 2: 500K nodes, 2M edges. Year 3: 2M nodes, 10M edges. Neo4j: \u00a325/month per GB. BigQuery: \u00a320/TB query.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 10,
+      "name": "Control, Observability & Monitoring",
+      "phase": "Phase 2",
+      "domain": "Governance",
+      "description": "Comprehensive observability covering metrics, logs, traces, quality evaluation, and cost tracking.",
+      "key_features": [
+        "Distributed tracing (full request lifecycle)",
+        "Quality metrics (relevance, hallucination, safety)",
+        "Cost tracking and attribution",
+        "Performance monitoring (latency, throughput, errors)",
+        "Alerting and incident management"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Telemetry: 5-10GB/day logs. Traces: 30-day retention. Cloud Monitoring: \u00a30.25 per GB. Looker: \u00a350K/year (single license for all capabilities).",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 11,
+      "name": "Prompt/Response Caching",
+      "phase": "Phase 2",
+      "domain": "Orchestration",
+      "description": "Multi-tier caching system using exact match and semantic similarity to reduce LLM calls and costs.",
+      "key_features": [
+        "Exact match caching (prompt hash)",
+        "Semantic similarity caching (embedding-based)",
+        "Configurable TTL and invalidation policies",
+        "Cache hit rate monitoring",
+        "Cost savings analytics"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Cache: 40-60% hit rate achievable. Saves 40-50% on LLM costs. Memorystore: \u00a30.049/GB-hour (HA mode).",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 12,
+      "name": "Enhanced Agent Orchestration",
+      "phase": "Phase 3",
+      "domain": "Orchestration",
+      "description": "Advanced multi-agent coordination with autonomous planning, self-correction, and collaborative workflows.",
+      "key_features": [
+        "Multi-agent coordination and communication",
+        "Autonomous task delegation and planning",
+        "Self-correction and reflection loops",
+        "Consensus mechanisms",
+        "Advanced safety and oversight"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Multi-agent workflows: 10-20% of total agent volume. Avg 18 LLM calls per workflow. 35% orchestration overhead. Uses Vertex AI Agent Builder license from Capability #1.",
+      "oss_recommendations": [
+        "LangGraph (requires approval)"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 13,
+      "name": "Advanced GraphRAG",
+      "phase": "Phase 3",
+      "domain": "Retrieval & Reasoning",
+      "description": "Unified retrieval combining semantic search with graph traversal for explainable multi-hop reasoning.",
+      "key_features": [
+        "Unified vector + graph retrieval",
+        "Reasoning path extraction and explanation",
+        "Multi-hop query execution",
+        "Provenance and lineage tracking",
+        "Automated graph maintenance"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "GraphRAG: 30-40% of complex queries (Year 3). 3-4\u00d7 cost vs vector-only. Graph: 2M nodes, 10M edges. Uses Neo4j license from Capability #9 (Balanced only).",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 14,
+      "name": "Continuous Learning & Optimization",
+      "phase": "Phase 3",
+      "domain": "Governance",
+      "description": "Automated feedback loops and reinforcement learning to continuously improve system performance.",
+      "key_features": [
+        "Automated feedback collection",
+        "Model performance tracking and drift detection",
+        "Adaptive model routing",
+        "Automated prompt optimization",
+        "A/B testing and experimentation"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Feedback: 10-15% of requests. Retraining: Monthly \u2192 Weekly. A/B tests: 5-10 concurrent. ROI: 20-30% improvement. Uses Looker license from Capability #10.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 15,
+      "name": "Semantic BI Layer",
+      "phase": "Phase 2",
+      "domain": "Analytics & Insights",
+      "description": "Natural language interface to business data enabling conversational analytics with governance.",
+      "key_features": [
+        "Natural language to SQL translation",
+        "Context-aware query generation",
+        "Data visualization recommendations",
+        "Access control and data governance",
+        "Conversational follow-up queries"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "BI queries: 5-10% of total. BigQuery: \u00a35/TB scanned. Uses Looker license from Capability #10.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 16,
+      "name": "Autonomous Multiagent Systems",
+      "phase": "Phase 3",
+      "domain": "Orchestration",
+      "description": "Fully autonomous multi-agent systems with complex task decomposition and adaptive coordination.",
+      "key_features": [
+        "Autonomous task decomposition",
+        "Parallel agent execution",
+        "Dynamic resource allocation",
+        "Conflict resolution mechanisms",
+        "Performance-based agent selection"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Autonomous workflows: 15-20% of agent volume (Year 3). Avg 25 LLM calls. 70-80% reduction in human intervention. Uses Vertex AI Agent Builder license from Capability #1.",
+      "oss_recommendations": [
+        "LangGraph (requires approval)"
+      ],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    },
+    {
+      "id": 17,
+      "name": "Budget Guardrails + Alerts",
+      "phase": "Phase 2",
+      "domain": "Governance",
+      "description": "Real-time cost monitoring with automated budget enforcement and predictive alerting.",
+      "key_features": [
+        "Real-time cost tracking and attribution",
+        "Budget quotas and automatic throttling",
+        "Predictive cost alerting",
+        "Cost optimization recommendations",
+        "Chargeback and showback reporting"
+      ],
+      "tech_gaps": [],
+      "scaling_notes": "Prevents overruns (target: <5% variance). Automated throttling. Predictive alerts 48-72 hours ahead. Uses Looker license from Capability #10.",
+      "oss_recommendations": [],
+      "implementation_options": {
+        "Cheapest": {},
+        "Balanced": {},
+        "Best in Class": {}
+      }
+    }
+  ],
+  "_metadata": {
+    "last_modified": "2025-11-12T21:25:47.435151",
+    "selected_capabilities": [
+      {
+        "id": 1,
+        "name": "RAG Pipeline Orchestration",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 3"
+      },
+      {
+        "id": 2,
+        "name": "Document Ingestion & Chunking",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 1"
+      },
+      {
+        "id": 3,
+        "name": "Vector Database + Index",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 1"
+      },
+      {
+        "id": 4,
+        "name": "Embedding Service",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 1"
+      },
+      {
+        "id": 5,
+        "name": "Model Selection Gateway",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 1"
+      },
+      {
+        "id": 6,
+        "name": "Prompt Library",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 1"
+      },
+      {
+        "id": 7,
+        "name": "Reranker",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 8,
+        "name": "Agent Framework",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 9,
+        "name": "Knowledge Graph",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 10,
+        "name": "Control, Observability & Monitoring",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 11,
+        "name": "Prompt/Response Caching",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 12,
+        "name": "Enhanced Agent Orchestration",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 3"
+      },
+      {
+        "id": 13,
+        "name": "Advanced GraphRAG",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 3"
+      },
+      {
+        "id": 14,
+        "name": "Continuous Learning & Optimization",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 3"
+      },
+      {
+        "id": 15,
+        "name": "Semantic BI Layer",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      },
+      {
+        "id": 16,
+        "name": "Autonomous Multiagent Systems",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 3"
+      },
+      {
+        "id": 17,
+        "name": "Budget Guardrails + Alerts",
+        "included": true,
+        "implementation_option": "Balanced",
+        "phase": "Phase 2"
+      }
+    ],
+    "phases_included": {
+      "Phase 1": true,
+      "Phase 2": true,
+      "Phase 3": true
+    },
+    "cost_types_included": {
+      "delivery": true,
+      "licensing": true,
+      "infrastructure": true,
+      "llm_api": true,
+      "support_maintenance": true
+    }
+  }
+}

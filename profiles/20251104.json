@@ -1,0 +1,1142 @@
+{
+  "roles": {
+    "GenAI Architect": {
+      "day_rate": 1200,
+      "description": "Solution design, technology selection, architecture governance"
+    },
+    "ML Engineer": {
+      "day_rate": 900,
+      "description": "Model integration, prompt engineering, RAG pipeline development"
+    },
+    "Data Engineer": {
+      "day_rate": 800,
+      "description": "Data pipelines, ingestion, transformation, data quality"
+    },
+    "Platform Engineer": {
+      "day_rate": 850,
+      "description": "Infrastructure, Kubernetes, cloud services, scalability"
+    },
+    "MLOps Engineer": {
+      "day_rate": 900,
+      "description": "CI/CD, model deployment, monitoring, cost optimization"
+    },
+    "Backend Developer": {
+      "day_rate": 700,
+      "description": "API development, integration, service development"
+    },
+    "QA/Test Engineer": {
+      "day_rate": 650,
+      "description": "Test automation, quality assurance, performance testing"
+    },
+    "Technical Product Owner": {
+      "day_rate": 950,
+      "description": "Requirements, prioritization, stakeholder management"
+    },
+    "DevOps Engineer": {
+      "day_rate": 800,
+      "description": "CI/CD, infrastructure as code, deployment automation"
+    }
+  },
+  
+  "pricing_rules": {
+    "compute_vcpu_hour": 0.08,
+    "storage_gb_month": 0.02,
+    "vector_db_gb_month": 0.15,
+    "llm_input_default": 2.40,
+    "llm_output_default": 12.00,
+    "support_maintenance_pct": 0.20,
+    "infrastructure_setup_days": 15,
+    "llm_provisioning_days": 2,
+    "security_assessment_days": 5,
+    "compliance_documentation_days": 3,
+    "complexity_multipliers": {
+      "Simple": 1.0,
+      "Medium": 2.0,
+      "Complex": 4.0
+    },
+    "phase_overheads": {
+      "Phase 1": 25,
+      "Phase 2": 15,
+      "Phase 3": 20
+    }
+  },
+  
+  "scaling_defaults": {
+    "active_users": [5000, 15000, 35000],
+    "requests_per_month": [2000000, 8000000, 20000000],
+    "document_corpus_gb": [500, 2000, 5000],
+    "documents_per_day": [10000, 40000, 100000],
+    "avg_prompt_tokens": [2000, 2500, 3000],
+    "avg_completion_tokens": [500, 600, 750],
+    "agent_workflows_per_month": [0, 100000, 500000]
+  },
+  
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "RAG Pipeline Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "End-to-end orchestration layer managing retrieval workflows, ranking strategies, prompt assembly, and generation with intelligent fallbacks.",
+      "key_features": [
+        "Multi-stage retrieval pipeline (query → retrieve → rerank → generate)",
+        "Hybrid search orchestration (vector + BM25 fusion)",
+        "Dynamic prompt assembly with context optimization",
+        "Model fallback chains and error recovery",
+        "Request/response validation and transformation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangChain + custom Python orchestration",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 85,
+          "roles": {
+            "ML Engineer": 55,
+            "Backend Developer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Full control", "Community support"],
+          "cons": ["Higher maintenance", "Limited enterprise features", "DIY observability"]
+        },
+        "Balanced": {
+          "tools": "Cloud Composer (Airflow managed) + Vertex AI",
+          "deployment": "Fully managed GCP services",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 40,
+            "Platform Engineer": 20,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Medium",
+          "pros": ["Native GCP integration", "Enterprise support", "Approved stack"],
+          "cons": ["Higher cost", "Requires approval for prompt orchestration layer"]
+        },
+        "Best-in-Class": {
+          "tools": "Databricks GenAI or Azure AI Foundry",
+          "deployment": "Fully managed with enterprise SLAs",
+          "base_effort_days": 80,
+          "roles": {
+            "ML Engineer": 50,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Enterprise support", "Auto-scaling", "Integrated governance"],
+          "cons": ["Highest cost", "Potential vendor lock-in"]
+        }
+      },
+      "tech_gaps": ["Prompt orchestration framework"],
+      "oss_recommendations": ["LangChain", "LangGraph"],
+      "scaling_notes": "Compute scales linearly with request volume. Complexity increases cost 30% for multi-hop queries."
+    },
+    {
+      "id": 2,
+      "name": "Document Ingestion & Chunking",
+      "domain": "Data Layer",
+      "phase": "Phase 1",
+      "description": "Automated pipeline for ingesting multi-format documents, extracting text/metadata, normalizing content, and applying intelligent chunking strategies.",
+      "key_features": [
+        "Multi-format parsing (PDF, DOCX, HTML, JSON, OCR)",
+        "Semantic chunking with overlap and boundary detection",
+        "Metadata enrichment (source, timestamp, permissions)",
+        "Data quality validation and cleansing",
+        "Incremental update handling"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage + Cloud Dataflow + Custom Python parsers",
+          "deployment": "Self-managed on GCP",
+          "base_effort_days": 65,
+          "roles": {
+            "Data Engineer": 35,
+            "ML Engineer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["No OSS dependencies", "GCP native"],
+          "cons": ["Poor format support", "High maintenance", "Limited OCR"]
+        },
+        "Balanced": {
+          "tools": "Cloud Storage + Cloud Dataflow + Cloud Dataproc + Unstructured.io",
+          "deployment": "Managed GCP + OSS parsing",
+          "base_effort_days": 50,
+          "roles": {
+            "Data Engineer": 25,
+            "ML Engineer": 15,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 18000,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Best parsing quality", "Handles complex formats", "Scalable"],
+          "cons": ["OSS approval required"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Document Intelligence + Databricks Delta Live Tables",
+          "deployment": "Fully managed with auto-scaling",
+          "base_effort_days": 60,
+          "roles": {
+            "Data Engineer": 30,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 35000,
+          "base_monthly_infra_gbp": 1800,
+          "complexity": "Medium",
+          "pros": ["Advanced OCR", "Auto-chunking", "Lineage tracking"],
+          "cons": ["Highest cost", "Cloud-specific"]
+        }
+      },
+      "tech_gaps": ["Document parsing library", "Content cleansing"],
+      "oss_recommendations": ["Unstructured.io", "Apache Tika", "spaCy"],
+      "scaling_notes": "Processing cost: £0.002 per document. Storage: 1.5× raw document size. OCR adds £0.015 per page."
+    },
+    {
+      "id": 3,
+      "name": "Vector Database + Index",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "High-performance vector database with ANN indexing for semantic search. Supports hybrid search, filtered queries, and multi-tenancy.",
+      "key_features": [
+        "ANN search with sub-100ms p95 latency",
+        "Hybrid search (vector + BM25 fusion)",
+        "Metadata filtering and multi-tenancy",
+        "Real-time indexing and updates",
+        "Backup, replication, disaster recovery"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Qdrant or Milvus on Kubernetes",
+          "deployment": "Self-managed cluster (3-5 nodes)",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Platform Engineer": 25,
+            "Data Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Full control", "Good performance"],
+          "cons": ["Ops overhead", "Manual scaling", "DIY HA"]
+        },
+        "Balanced": {
+          "tools": "BigQuery Vector Search + Cloud Dataproc",
+          "deployment": "Fully managed BigQuery",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 15,
+            "Data Engineer": 15,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 1200,
+          "complexity": "Medium",
+          "pros": ["Native GCP", "Unified data platform", "SQL interface", "Approved"],
+          "cons": ["Newer feature", "Hybrid search requires custom code"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure AI Search or AWS OpenSearch with vector engine",
+          "deployment": "Fully managed with enterprise SLA",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 45000,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Medium",
+          "pros": ["Native cloud integration", "Advanced security", "Compliance"],
+          "cons": ["Highest cost", "Vendor lock-in"]
+        }
+      },
+      "tech_gaps": ["Hybrid search (BM25)"],
+      "oss_recommendations": ["Custom BM25 implementation"],
+      "scaling_notes": "Storage: Vectors × dimensions × 4 bytes × 1.3 (index overhead). Year 1: 500GB corpus → ~650M vectors → 4TB vector storage."
+    },
+    {
+      "id": 4,
+      "name": "Embedding Service",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 1",
+      "description": "Scalable service for generating vector embeddings from text, code, and images with automatic batching and caching.",
+      "key_features": [
+        "Multi-modal embeddings (text, code, image)",
+        "Batch processing with dynamic sizing",
+        "Model versioning and A/B testing",
+        "Embedding cache for deduplication",
+        "GPU acceleration and auto-scaling"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Sentence-Transformers on GPU instances",
+          "deployment": "Kubernetes with GPU node pools",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 25,
+            "MLOps Engineer": 15
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["No API costs", "Data privacy", "Customizable"],
+          "cons": ["GPU management", "Model updates", "Scaling complexity"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Text Embeddings API",
+          "deployment": "Fully managed Vertex AI",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 12,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 12000,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Approved", "Multilingual", "Auto-scaling"],
+          "cons": ["API costs scale with volume"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure OpenAI or AWS Bedrock (Titan Embeddings)",
+          "deployment": "Fully managed with enterprise SLA",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Simple",
+          "pros": ["Zero ops", "Enterprise support", "Compliance"],
+          "cons": ["Highest total cost", "Vendor dependency"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Year 1: 10K docs/day × 2K tokens = 600M tokens/month. GPU: 1× A100 processes ~50K embeddings/hour."
+    },
+    {
+      "id": 5,
+      "name": "Model Selection Gateway",
+      "domain": "Serving & Governance",
+      "phase": "Phase 1",
+      "description": "Unified API gateway providing single endpoint for multiple LLM providers with intelligent routing and quota management.",
+      "key_features": [
+        "Multi-provider routing and failover",
+        "Policy-based model selection (cost, latency, capability)",
+        "Rate limiting and quota management",
+        "API key rotation and security",
+        "Usage analytics and cost allocation"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LiteLLM + Kong Gateway",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 45,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 15,
+            "DevOps Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Flexible routing", "Community support"],
+          "cons": ["Manual provider integration", "DIY monitoring"]
+        },
+        "Balanced": {
+          "tools": "Cloud API Gateway + Cloud Functions + Vertex AI",
+          "deployment": "Fully managed GCP",
+          "base_effort_days": 35,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 12,
+            "Platform Engineer": 8
+          },
+          "annual_license_gbp": 12000,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Fully approved stack", "Native GCP integration"],
+          "cons": ["Custom routing logic required"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure API Management + AI Gateway",
+          "deployment": "Fully managed with enterprise SLA",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 20,
+            "Platform Engineer": 20
+          },
+          "annual_license_gbp": 40000,
+          "base_monthly_infra_gbp": 2000,
+          "complexity": "Medium",
+          "pros": ["Enterprise security", "Compliance", "Native cloud integration"],
+          "cons": ["Highest cost", "Cloud-specific"]
+        }
+      },
+      "tech_gaps": [],
+      "oss_recommendations": [],
+      "scaling_notes": "Gateway overhead: ~5ms per request. Intelligent routing can reduce LLM costs by 30-40%."
+    },
+    {
+      "id": 6,
+      "name": "Prompt Library",
+      "domain": "Orchestration",
+      "phase": "Phase 1",
+      "description": "Centralized repository for prompt templates with versioning, variable substitution, and optimization tools.",
+      "key_features": [
+        "Template versioning and rollback",
+        "Variable injection and validation",
+        "Few-shot example management",
+        "Prompt chaining and composition",
+        "A/B testing and analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Cloud Storage + Firestore + Jinja2",
+          "deployment": "GCP-native",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 25,
+            "Backend Developer": 15
+          },
+          "annual_license_gbp": 8000,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Simple",
+          "pros": ["Approved infrastructure", "Simple"],
+          "cons": ["Custom UI needed", "Limited features"]
+        },
+        "Balanced": {
+          "tools": "Cloud Storage + Firestore + LangChain PromptTemplate",
+          "deployment": "GCP + OSS framework",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 8000,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Simple",
+          "pros": ["Rich prompt features", "Community support"],
+          "cons": ["OSS approval required"]
+        },
+        "Best-in-Class": {
+          "tools": "Vertex AI Generative AI Studio",
+          "deployment": "Fully managed",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 25,
+            "Platform Engineer": 15
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Simple",
+          "pros": ["Fully managed", "Native", "Approved"],
+          "cons": ["Limited features vs. specialized tools"]
+        }
+      },
+      "tech_gaps": ["Prompt templating", "Prompt orchestration"],
+      "oss_recommendations": ["Jinja2", "LangChain"],
+      "scaling_notes": "Library grows to 200-500 templates by Year 2. Optimized prompts reduce token usage by 20-30%."
+    },
+    {
+      "id": 7,
+      "name": "Reranker",
+      "domain": "Retrieval & Indexing",
+      "phase": "Phase 2",
+      "description": "Advanced reranking service using cross-encoders or LLM-based scoring to improve relevance beyond vector similarity.",
+      "key_features": [
+        "Cross-encoder reranking models",
+        "LLM-as-judge scoring option",
+        "Configurable rerank depth (top-k)",
+        "Score fusion strategies",
+        "A/B testing framework"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Sentence-Transformers cross-encoder on CPU",
+          "deployment": "Self-hosted service",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 200,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Good quality", "Fast inference"],
+          "cons": ["Limited to text", "Manual model updates"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI Ranking API",
+          "deployment": "Fully managed",
+          "base_effort_days": 25,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 10000,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Medium",
+          "pros": ["Fully managed", "Approved", "High quality"],
+          "cons": ["API costs", "Regional availability"]
+        },
+        "Best-in-Class": {
+          "tools": "GPT-4 Turbo for reranking + cross-encoder fallback",
+          "deployment": "Orchestrated hybrid approach",
+          "base_effort_days": 80,
+          "roles": {
+            "ML Engineer": 50,
+            "MLOps Engineer": 30
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Complex",
+          "pros": ["Best relevance", "Explainable", "Adaptive"],
+          "cons": ["Highest cost", "Latency overhead"]
+        }
+      },
+      "tech_gaps": ["Search ranking optimization"],
+      "oss_recommendations": ["Sentence-Transformers cross-encoder"],
+      "scaling_notes": "Reranking applied to 30% of complex queries. Adds 200-500ms latency. Cost scales with query volume."
+    },
+    {
+      "id": 8,
+      "name": "Agent Framework",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Framework for building autonomous agents with tool use, planning, memory, and safety controls.",
+      "key_features": [
+        "Tool/function calling with validation",
+        "Planning and reasoning (ReAct, Chain-of-Thought)",
+        "Short and long-term memory",
+        "Safety sandboxes and guardrails",
+        "Human-in-the-loop workflows"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "LangGraph + custom tools",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 75,
+          "roles": {
+            "ML Engineer": 50,
+            "Backend Developer": 20,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 500,
+          "complexity": "Complex",
+          "pros": ["Full control", "Extensible", "No licensing"],
+          "cons": ["Complex development", "Limited pre-built tools"]
+        },
+        "Balanced": {
+          "tools": "Vertex AI + Cloud Workflows + Firestore + LangGraph",
+          "deployment": "GCP + OSS framework",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 35,
+            "Backend Developer": 15,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 18000,
+          "base_monthly_infra_gbp": 1100,
+          "complexity": "Complex",
+          "pros": ["Proven patterns", "Faster development", "State management"],
+          "cons": ["OSS approval required"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure AI Agent Service or AWS Bedrock Agents",
+          "deployment": "Fully managed with enterprise SLA",
+          "base_effort_days": 80,
+          "roles": {
+            "ML Engineer": 50,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Enterprise support", "Compliance", "Integrated security"],
+          "cons": ["Highest cost", "Vendor lock-in"]
+        }
+      },
+      "tech_gaps": ["Agent framework"],
+      "oss_recommendations": ["LangGraph", "AutoGen"],
+      "scaling_notes": "Agent workflows: 0 (Phase 1) → 100K/month (Phase 2) → 500K/month (Phase 3). Average 5 LLM calls per workflow."
+    },
+    {
+      "id": 9,
+      "name": "Knowledge Graph",
+      "domain": "Data Storage & Reasoning",
+      "phase": "Phase 2",
+      "description": "Graph database storing entities, relationships, and ontologies for structured knowledge representation and reasoning.",
+      "key_features": [
+        "Entity and relationship extraction",
+        "Ontology management and inference",
+        "Graph traversal and pattern matching",
+        "Integration with vector search",
+        "Graph algorithms (PageRank, community detection)"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Neo4j Community Edition on Kubernetes",
+          "deployment": "Self-managed cluster",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 30,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["No licensing", "Powerful query language", "Mature ecosystem"],
+          "cons": ["Manual scaling", "Limited enterprise features", "Not approved"]
+        },
+        "Balanced": {
+          "tools": "Neo4j on GKE + Cloud Storage",
+          "deployment": "Managed Neo4j on GCP",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 20,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 1400,
+          "complexity": "Complex",
+          "pros": ["Mature graph DB", "Rich query language", "Good performance"],
+          "cons": ["Requires approval", "Self-managed"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Cosmos DB (Gremlin API) or TigerGraph Cloud",
+          "deployment": "Fully managed with enterprise SLA",
+          "base_effort_days": 100,
+          "roles": {
+            "ML Engineer": 40,
+            "Data Engineer": 40,
+            "Platform Engineer": 20
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Multi-model support", "Global distribution", "Advanced analytics"],
+          "cons": ["Highest cost", "Complex pricing"]
+        }
+      },
+      "tech_gaps": ["Knowledge graph integration"],
+      "oss_recommendations": ["Neo4j", "Apache AGE"],
+      "scaling_notes": "Year 2: 500K nodes, 2M edges. Year 3: 2M nodes, 10M edges. Storage: ~100 bytes per node/edge."
+    },
+    {
+      "id": 10,
+      "name": "Control, Observability & Monitoring",
+      "domain": "Governance",
+      "phase": "Phase 2",
+      "description": "Comprehensive observability platform covering metrics, logs, traces, and cost tracking with quality evaluation.",
+      "key_features": [
+        "Distributed tracing (request → retrieval → generation)",
+        "Quality metrics (relevance, hallucination, toxicity)",
+        "Cost tracking and attribution",
+        "Performance monitoring (latency, throughput)",
+        "Alerting and incident management"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Prometheus + Grafana + Jaeger + custom evaluators",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 50,
+          "roles": {
+            "MLOps Engineer": 25,
+            "DevOps Engineer": 20,
+            "ML Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 400,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Full control", "Extensible"],
+          "cons": ["Complex setup", "Manual integration", "DIY LLM evaluation"]
+        },
+        "Balanced": {
+          "tools": "Grafana + Prometheus + Cloud Monitoring + Cloud Logging",
+          "deployment": "Managed + self-hosted Grafana",
+          "base_effort_days": 40,
+          "roles": {
+            "MLOps Engineer": 20,
+            "DevOps Engineer": 15,
+            "ML Engineer": 5
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Medium",
+          "pros": ["Mostly approved", "Comprehensive", "Good integration"],
+          "cons": ["Gaps require custom development or OSS approval"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Monitor + Application Insights or Databricks Lakehouse Monitoring",
+          "deployment": "Fully managed with native integration",
+          "base_effort_days": 50,
+          "roles": {
+            "MLOps Engineer": 30,
+            "Platform Engineer": 20
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Medium",
+          "pros": ["Native cloud integration", "Compliance", "Advanced analytics"],
+          "cons": ["Highest cost", "Platform-specific"]
+        }
+      },
+      "tech_gaps": ["LLM evaluation framework", "Model monitoring", "FinOps tooling"],
+      "oss_recommendations": ["RAGAS", "DeepEval", "Evidently AI"],
+      "scaling_notes": "Telemetry volume scales with request count. Evaluation: 5-10% of requests. 30-day retention for traces."
+    },
+    {
+      "id": 11,
+      "name": "Prompt/Response Caching",
+      "domain": "Orchestration",
+      "phase": "Phase 2",
+      "description": "Multi-tier caching system using exact match and semantic similarity to reduce LLM calls.",
+      "key_features": [
+        "Exact match caching (prompt hash)",
+        "Semantic similarity caching (embedding-based)",
+        "TTL and invalidation policies",
+        "Cache hit rate monitoring",
+        "Performance analytics"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Redis + custom semantic matching",
+          "deployment": "Self-managed Redis cluster",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 12
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 200,
+          "complexity": "Simple",
+          "pros": ["Simple", "Fast", "No licensing"],
+          "cons": ["Manual semantic matching", "Limited analytics"]
+        },
+        "Balanced": {
+          "tools": "Memorystore for Redis + BigQuery Vector Search",
+          "deployment": "Fully managed",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 18,
+            "Backend Developer": 12
+          },
+          "annual_license_gbp": 10000,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Medium",
+          "pros": ["Approved", "High performance", "Managed", "Full semantic + exact caching"],
+          "cons": ["Higher complexity", "Dual systems"]
+        },
+        "Best-in-Class": {
+          "tools": "GPTCache or Azure AI Cache",
+          "deployment": "Fully managed with native LLM integration",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 20,
+            "Backend Developer": 10
+          },
+          "annual_license_gbp": 25000,
+          "base_monthly_infra_gbp": 1500,
+          "complexity": "Medium",
+          "pros": ["Optimized for GenAI", "Advanced similarity", "Best hit rates"],
+          "cons": ["Highest cost", "Vendor dependency", "Not approved"]
+        }
+      },
+      "tech_gaps": ["Semantic similarity caching", "Cache management"],
+      "oss_recommendations": ["Custom cache logic"],
+      "scaling_notes": "Cache storage: 5-10% of total request volume. Reduces latency and API load."
+    },
+    {
+      "id": 12,
+      "name": "Enhanced Agent Orchestration",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Advanced multi-agent coordination with autonomous decision-making, self-correction loops, and collaborative workflows.",
+      "key_features": [
+        "Multi-agent coordination and communication",
+        "Autonomous task delegation",
+        "Self-correction and reflection loops",
+        "Consensus mechanisms",
+        "Advanced safety and oversight"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "AutoGen + LangGraph with custom orchestration",
+          "deployment": "Self-managed on Kubernetes",
+          "base_effort_days": 90,
+          "roles": {
+            "ML Engineer": 60,
+            "Backend Developer": 25,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Complex",
+          "pros": ["Full flexibility", "Cutting-edge capabilities", "No licensing"],
+          "cons": ["High complexity", "Experimental features", "Extensive testing needed"]
+        },
+        "Balanced": {
+          "tools": "CrewAI or Semantic Kernel with managed components",
+          "deployment": "Hybrid (managed + self-hosted)",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 35,
+            "Backend Developer": 15,
+            "MLOps Engineer": 10
+          },
+          "annual_license_gbp": 15000,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Complex",
+          "pros": ["Pre-built patterns", "Community support", "Moderate cost"],
+          "cons": ["Evolving ecosystem", "Some limitations"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure AI Multi-Agent Service or custom enterprise build",
+          "deployment": "Managed with enterprise support",
+          "base_effort_days": 150,
+          "roles": {
+            "ML Engineer": 90,
+            "Backend Developer": 40,
+            "Platform Engineer": 20
+          },
+          "annual_license_gbp": 75000,
+          "base_monthly_infra_gbp": 3500,
+          "complexity": "Complex",
+          "pros": ["Enterprise support", "Compliance", "Integrated governance"],
+          "cons": ["Highest cost", "Emerging technology"]
+        }
+      },
+      "tech_gaps": ["Multi-agent framework"],
+      "oss_recommendations": ["AutoGen", "LangGraph", "CrewAI"],
+      "scaling_notes": "Multi-agent workflows: 10-20% of total agent volume. Average 15 LLM calls per workflow. 30% coordination overhead."
+    },
+    {
+      "id": 13,
+      "name": "Advanced GraphRAG",
+      "domain": "Retrieval & Reasoning",
+      "phase": "Phase 3",
+      "description": "Unified retrieval combining semantic search with graph traversal for explainable reasoning with minimal human oversight.",
+      "key_features": [
+        "Unified vector + graph retrieval",
+        "Reasoning path extraction and explanation",
+        "Multi-hop query execution",
+        "Provenance and lineage tracking",
+        "Automated graph maintenance"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Existing vector DB + graph DB with custom orchestration",
+          "deployment": "Self-managed integration layer",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 40,
+            "Data Engineer": 25,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Complex",
+          "pros": ["Leverages existing systems", "No new licensing"],
+          "cons": ["Complex integration", "Manual optimization"]
+        },
+        "Balanced": {
+          "tools": "Microsoft GraphRAG or LlamaIndex with graph support",
+          "deployment": "Hybrid deployment",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 25,
+            "Data Engineer": 15,
+            "MLOps Engineer": 10
+          },
+          "annual_license_gbp": 10000,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Complex",
+          "pros": ["Pre-built patterns", "Good documentation", "Active development"],
+          "cons": ["Moderate cost", "Evolving framework"]
+        },
+        "Best-in-Class": {
+          "tools": "Neo4j + Vector Search or custom enterprise solution",
+          "deployment": "Fully integrated platform",
+          "base_effort_days": 120,
+          "roles": {
+            "ML Engineer": 60,
+            "Data Engineer": 40,
+            "Platform Engineer": 20
+          },
+          "annual_license_gbp": 50000,
+          "base_monthly_infra_gbp": 3000,
+          "complexity": "Complex",
+          "pros": ["Optimized performance", "Enterprise support", "Best explainability"],
+          "cons": ["Highest cost", "Complex deployment"]
+        }
+      },
+      "tech_gaps": ["GraphRAG framework"],
+      "oss_recommendations": ["Microsoft GraphRAG", "LlamaIndex"],
+      "scaling_notes": "GraphRAG applied to 40% of complex queries (Year 3). Average 3× more expensive than pure vector search."
+    },
+    {
+      "id": 14,
+      "name": "Continuous Learning & Optimization",
+      "domain": "Governance",
+      "phase": "Phase 3",
+      "description": "Automated feedback loops capturing user interactions and performance metrics to continuously improve system behavior.",
+      "key_features": [
+        "Automated feedback collection",
+        "Reinforcement learning from human feedback (RLHF)",
+        "Adaptive model routing based on performance",
+        "Automated prompt optimization",
+        "Continuous evaluation and benchmarking"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom Python pipeline + MLflow for tracking",
+          "deployment": "Self-managed on existing infrastructure",
+          "base_effort_days": 60,
+          "roles": {
+            "ML Engineer": 40,
+            "Data Engineer": 15,
+            "MLOps Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 300,
+          "complexity": "Complex",
+          "pros": ["Full control", "No licensing", "Tailored to needs"],
+          "cons": ["Manual optimization", "Limited automation"]
+        },
+        "Balanced": {
+          "tools": "Weights & Biases + Evidently AI + custom loops",
+          "deployment": "Hybrid (managed monitoring + self-hosted optimization)",
+          "base_effort_days": 40,
+          "roles": {
+            "ML Engineer": 22,
+            "Data Engineer": 10,
+            "MLOps Engineer": 8
+          },
+          "annual_license_gbp": 12000,
+          "base_monthly_infra_gbp": 600,
+          "complexity": "Complex",
+          "pros": ["Good tooling", "Faster deployment", "Community support"],
+          "cons": ["Moderate cost", "Some manual intervention"]
+        },
+        "Best-in-Class": {
+          "tools": "Databricks MLflow + AutoML or Azure ML with automated retraining",
+          "deployment": "Fully managed with automated pipelines",
+          "base_effort_days": 100,
+          "roles": {
+            "ML Engineer": 60,
+            "MLOps Engineer": 40
+          },
+          "annual_license_gbp": 60000,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Complex",
+          "pros": ["Full automation", "Enterprise support", "Integrated governance"],
+          "cons": ["Highest cost", "Platform-specific"]
+        }
+      },
+      "tech_gaps": ["Feedback loop framework", "Model monitoring"],
+      "oss_recommendations": ["MLflow", "Evidently AI", "Weights & Biases"],
+      "scaling_notes": "Feedback collection: 10% of requests. Model retraining: Monthly → Weekly. Optimization yields 15-25% improvement."
+    },
+    {
+      "id": 15,
+      "name": "Semantic BI Layer",
+      "domain": "Retrieval & Reasoning",
+      "phase": "Phase 3",
+      "description": "Natural language interface to business intelligence data, enabling conversational analytics with data governance.",
+      "key_features": [
+        "Natural language to SQL translation",
+        "Context-aware query generation",
+        "Data visualization recommendations",
+        "Access control and data governance",
+        "Conversational follow-up queries"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Vanna.ai + custom integration with data warehouse",
+          "deployment": "Self-managed service",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 20,
+            "Data Engineer": 25,
+            "Backend Developer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Medium",
+          "pros": ["No licensing", "Flexible integration", "Good for structured data"],
+          "cons": ["Limited to SQL", "Manual schema management"]
+        },
+        "Balanced": {
+          "tools": "ThoughtSpot or Tableau with GenAI integration",
+          "deployment": "Managed BI platform with AI layer",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 15,
+            "Data Engineer": 15
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 750,
+          "complexity": "Medium",
+          "pros": ["Pre-built BI features", "Good UX", "Faster deployment"],
+          "cons": ["Moderate cost", "BI platform dependency"]
+        },
+        "Best-in-Class": {
+          "tools": "Microsoft Fabric with Copilot or Databricks AI/BI",
+          "deployment": "Fully managed with native integration",
+          "base_effort_days": 80,
+          "roles": {
+            "ML Engineer": 40,
+            "Data Engineer": 30,
+            "Platform Engineer": 10
+          },
+          "annual_license_gbp": 70000,
+          "base_monthly_infra_gbp": 2500,
+          "complexity": "Medium",
+          "pros": ["Native cloud integration", "Governance", "Best UX"],
+          "cons": ["Highest cost", "Platform lock-in"]
+        }
+      },
+      "tech_gaps": ["NL2SQL framework"],
+      "oss_recommendations": ["Vanna.ai"],
+      "scaling_notes": "BI queries: 5-10% of total request volume. Reduces analyst workload by 40-50%."
+    },
+    {
+      "id": 16,
+      "name": "Autonomous Multiagent Systems",
+      "domain": "Orchestration",
+      "phase": "Phase 3",
+      "description": "Fully autonomous multi-agent systems capable of complex task decomposition and adaptive coordination without human intervention.",
+      "key_features": [
+        "Autonomous task decomposition",
+        "Parallel agent execution",
+        "Dynamic resource allocation",
+        "Conflict resolution mechanisms",
+        "Performance-based agent selection"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "AutoGen + custom orchestration",
+          "deployment": "Self-managed experimental platform",
+          "base_effort_days": 100,
+          "roles": {
+            "ML Engineer": 65,
+            "Backend Developer": 30,
+            "Platform Engineer": 5
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 1000,
+          "complexity": "Complex",
+          "pros": ["Cutting-edge capabilities", "Full control", "No licensing"],
+          "cons": ["High risk", "Experimental", "Extensive testing"]
+        },
+        "Balanced": {
+          "tools": "LangGraph Cloud Multi-Agent or Fixie.ai",
+          "deployment": "Managed with custom extensions",
+          "base_effort_days": 70,
+          "roles": {
+            "ML Engineer": 40,
+            "Backend Developer": 20,
+            "MLOps Engineer": 10
+          },
+          "annual_license_gbp": 20000,
+          "base_monthly_infra_gbp": 1250,
+          "complexity": "Complex",
+          "pros": ["Faster deployment", "Some support", "Moderate cost"],
+          "cons": ["Evolving technology", "Limited enterprise features"]
+        },
+        "Best-in-Class": {
+          "tools": "Custom-built on enterprise platform (Azure/AWS)",
+          "deployment": "Fully managed with enterprise support",
+          "base_effort_days": 180,
+          "roles": {
+            "ML Engineer": 100,
+            "Backend Developer": 50,
+            "Platform Engineer": 30
+          },
+          "annual_license_gbp": 80000,
+          "base_monthly_infra_gbp": 4000,
+          "complexity": "Complex",
+          "pros": ["Tailored to needs", "Enterprise support", "Full governance"],
+          "cons": ["Highest cost", "Longest development time"]
+        }
+      },
+      "tech_gaps": ["Autonomous multi-agent framework"],
+      "oss_recommendations": ["AutoGen", "LangGraph"],
+      "scaling_notes": "Autonomous workflows: 20% of agent volume (Year 3). Average 25 LLM calls per workflow. Reduces human intervention by 70-80%."
+    },
+    {
+      "id": 17,
+      "name": "Budget Guardrails + Alerts",
+      "domain": "Governance",
+      "phase": "Phase 3",
+      "description": "Real-time cost monitoring and control system with automated budget enforcement and predictive alerting.",
+      "key_features": [
+        "Real-time cost tracking and attribution",
+        "Budget quotas and automatic throttling",
+        "Predictive cost alerting",
+        "Cost optimization recommendations",
+        "Chargeback and showback reporting"
+      ],
+      "implementations": {
+        "Cheapest": {
+          "tools": "Custom dashboard + cloud cost APIs",
+          "deployment": "Self-managed monitoring",
+          "base_effort_days": 30,
+          "roles": {
+            "ML Engineer": 15,
+            "Backend Developer": 12,
+            "DevOps Engineer": 3
+          },
+          "annual_license_gbp": 0,
+          "base_monthly_infra_gbp": 100,
+          "complexity": "Simple",
+          "pros": ["No licensing", "Tailored to needs", "Simple"],
+          "cons": ["Manual threshold management", "Limited automation"]
+        },
+        "Balanced": {
+          "tools": "CloudHealth or Vantage + custom GenAI extensions",
+          "deployment": "Managed cost platform with integrations",
+          "base_effort_days": 20,
+          "roles": {
+            "ML Engineer": 10,
+            "DevOps Engineer": 10
+          },
+          "annual_license_gbp": 9000,
+          "base_monthly_infra_gbp": 250,
+          "complexity": "Simple",
+          "pros": ["Good cloud integration", "Automated alerts", "Faster deployment"],
+          "cons": ["Moderate cost", "Limited GenAI-specific features"]
+        },
+        "Best-in-Class": {
+          "tools": "Azure Cost Management + AI extensions or Databricks Cost Control",
+          "deployment": "Fully managed with native integration",
+          "base_effort_days": 50,
+          "roles": {
+            "ML Engineer": 25,
+            "Platform Engineer": 25
+          },
+          "annual_license_gbp": 35000,
+          "base_monthly_infra_gbp": 800,
+          "complexity": "Simple",
+          "pros": ["Native cloud integration", "Predictive analytics", "Best automation"],
+          "cons": ["Highest cost", "Platform-specific"]
+        }
+      },
+      "tech_gaps": ["FinOps & Quota Management"],
+      "oss_recommendations": ["Cloud Billing API + custom"],
+      "scaling_notes": "Prevents cost overruns (target: <5% budget variance). Automated throttling during peak usage."
+    }
+  ]
+}
